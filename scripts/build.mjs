@@ -66,6 +66,6 @@ catch (e) { fail(`JSX compile error: ${e.message}`); }
 html = html.replace(m[0], () => `<script>\n${code.replace(/<\/script/gi, '<\\/script')}\n</script>`);
 
 writeFileSync('dist/index.html', html);
-copyFileSync('sw.js', 'dist/sw.js');
+for (const f of ['sw.js', 'manifest.json', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) copyFileSync(f, `dist/${f}`);
 try { rmSync('dist/.gitkeep'); } catch (e) {}
 console.log(`✓ DayFlow built → dist/  (${localOnly && !key ? 'local-only' : 'accounts + sync: ' + url})`);

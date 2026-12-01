@@ -45,6 +45,12 @@ npx serve dist        # or any static server
 
 Opening `index.html` directly (no build) runs DayFlow in **local-only mode**: no accounts, data in this browser's `localStorage` (`dayflow:v1`). `DAYFLOW_LOCAL_ONLY=1 npm run build` builds that mode on purpose.
 
+## Home screen app
+
+`apple-touch-icon.png` (180×180) and `icon-192.png` / `icon-512.png` (in `manifest.json`) are full-bleed terracotta squares with the cream checkmark — iPhone rounds the corners itself. If DayFlow is already on a home screen with the old gray icon, delete it and add it again (Share → Add to Home Screen); iOS only reads the icon when the shortcut is created.
+
+When you change anything in the page's `<head>`, bump `CACHE` in `sw.js` so installed copies drop the old cached page.
+
 ## How sync works
 
 - Every change updates the screen first, then is written to a durable **outbox** in `localStorage` and sent to Supabase. If you're offline or a save fails, it stays queued and retries automatically (with backoff, and immediately when you're back online). The header shows **saved ✓**, **saving…** or **offline, will sync**.
