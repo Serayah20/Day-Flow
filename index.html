@@ -1,0 +1,1597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DayFlow</title>
+<meta name="description" content="DayFlow — a fluid daily task and habit timeline.">
+<meta name="theme-color" content="#FAF5F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E8997B'/%3E%3Cpath d='M9 17.5l4.5 4.5L23 11' fill='none' stroke='%23FFFDFB' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#FAF5F0; --card:#FFFDFB; --line:#EDE2D9; --ink:#3B2B23; --mocha:#857065;
+  --peach:#E8997B; --peach-h:#DF8665; --blush:#F3D5CE; --cocoa:#A87C63; --almond:#F5ECE6; --gold:#D9B27C;
+  --shadow:0 1px 2px rgba(59,43,35,.04), 0 8px 24px -12px rgba(59,43,35,.14);
+  --shadow-lg:0 2px 6px rgba(59,43,35,.06), 0 24px 48px -20px rgba(59,43,35,.28);
+  --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.22,1,.36,1);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--canvas);color:var(--ink)}
+body{font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;letter-spacing:-.011em;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+input::placeholder{color:var(--mocha);opacity:.75}
+:focus-visible{outline:2px solid var(--peach);outline-offset:2px;border-radius:12px}
+h1,h2,h3,p{margin:0}
+.app{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 200px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:40px;height:40px;border-radius:13px;background:var(--peach);display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -8px var(--peach);animation:logoIn .9s var(--spring) both}
+.brand h1{font-size:21px;font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.brand p{font-size:13px;color:var(--mocha);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:6px;flex:none}
+.icon-btn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink);border:1px solid transparent;transition:background .2s,transform .35s var(--spring),border-color .2s;position:relative}
+.icon-btn:hover{background:var(--card);border-color:var(--line)}
+.icon-btn:active{transform:scale(.9)}
+.pill-btn{height:44px;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;transition:transform .35s var(--spring),box-shadow .25s,background .2s}
+.pill-btn:hover{box-shadow:var(--shadow)}
+.pill-btn:active{transform:scale(.94)}
+.streak-chip{height:32px;padding:0 10px;border-radius:999px;background:var(--almond);color:var(--cocoa);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+@media (max-width:420px){.pill-btn .lbl{display:none}.pill-btn{width:44px;padding:0;justify-content:center}.streak-chip{display:none}}
+
+/* ---------- day switcher ---------- */
+.switcher{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px;box-shadow:var(--shadow)}
+.strip{position:relative;display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;min-width:0}
+.strip::-webkit-scrollbar{display:none}
+.ind{position:absolute;top:0;bottom:0;left:0;border-radius:15px;background:var(--peach);box-shadow:0 6px 16px -8px var(--peach-h);transition:transform .55s var(--spring),width .55s var(--spring),opacity .25s;z-index:0}
+.day-pill{position:relative;z-index:1;flex:1 0 auto;min-height:48px;padding:4px 12px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:color .3s,transform .3s var(--spring);white-space:nowrap}
+.day-pill .l{font-size:13px;font-weight:600;letter-spacing:-.02em}
+.day-pill .d{font-size:11px;color:var(--mocha);transition:color .3s}
+.day-pill:active{transform:scale(.94)}
+.day-pill.on{color:var(--card)}
+.day-pill.on .d{color:var(--blush)}
+.day-pill.jump{background:var(--ink);color:var(--card);animation:popIn .5s var(--spring) both}
+.day-pill.jump .d{color:var(--blush)}
+.sw-btn{width:44px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;color:var(--mocha);transition:background .2s,color .2s,transform .35s var(--spring)}
+.sw-btn:hover{background:var(--almond);color:var(--ink)}
+.sw-btn:active{transform:scale(.88)}
+.cal{position:relative;overflow:hidden}
+.cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0}
+.cal .cal-l{display:none}
+@media (max-width:520px){
+  .switcher{flex-wrap:wrap;row-gap:2px}
+  .strip{order:-1;flex:1 1 100%}
+  .day-pill{flex:1 0 auto;padding:4px 6px}
+  .day-pill .l{font-size:12.5px}
+  .sw-btn{flex:1;height:44px;width:auto}
+  .cal{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600}
+  .cal .cal-l{display:inline}
+  .sw-btn.nx{order:2}
+}
+
+/* ---------- day panel ---------- */
+.viewport{overflow-x:clip;margin:0 -16px;padding:18px 16px 0}
+.panel{will-change:transform}
+.panel.next{animation:slideNext .6s var(--spring) both}
+.panel.prev{animation:slidePrev .6s var(--spring) both}
+.panel.none{animation:fadeUp .5s var(--ease) both}
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px 18px 22px;box-shadow:var(--shadow)}
+.day-head h2{font-size:28px;font-weight:700;letter-spacing:-.045em;line-height:1.05}
+.day-head .sub{font-size:13px;color:var(--mocha);margin-top:4px}
+.day-head .count{margin-top:12px;font-size:14px;font-weight:600;display:flex;align-items:baseline;gap:5px}
+.count b{display:inline-block;font-weight:700;color:var(--ink);animation:countPop .5s var(--spring)}
+.count .muted{color:var(--mocha);font-weight:400}
+.ring{flex:none;position:relative;width:84px;height:84px}
+.ring svg{transform:rotate(-90deg)}
+.ring .arc{transition:stroke-dashoffset .9s var(--spring),stroke .4s}
+.ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;letter-spacing:-.04em}
+.ring.full{animation:ringPop .7s var(--spring)}
+.section-t{display:flex;align-items:center;gap:10px;margin:26px 4px 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mocha)}
+.section-t::after{content:'';flex:1;height:1px;background:var(--line)}
+.section-t .n{background:var(--almond);color:var(--cocoa);border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:0}
+
+/* ---------- cards ---------- */
+.shell{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s var(--ease),opacity .3s var(--ease),transform .38s var(--ease)}
+.shell>.inner{min-height:0;padding-bottom:10px}
+.shell.leaving{grid-template-rows:0fr;opacity:0;transform:translateY(16px) scale(.97)}
+.shell.leaving>.inner{overflow:hidden}
+.shell.dragging{z-index:5;position:relative;transition:none}
+.shell.shifting{transition:transform .28s var(--ease)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:cardIn .6s var(--spring) both;transition:box-shadow .25s,transform .3s var(--spring),background .4s,border-color .4s}
+.card:hover{box-shadow:var(--shadow-lg)}
+.dragging .card{box-shadow:var(--shadow-lg);transform:scale(1.025) rotate(-.4deg)}
+.card.done{background:var(--almond);border-color:var(--almond);box-shadow:none}
+.card.checking{overflow:hidden}
+.card.checking::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(217,178,124,.38) 45%,rgba(243,213,206,.6) 52%,transparent 66%);transform:translateX(-100%);animation:shimmer .8s var(--ease) forwards;pointer-events:none}
+.row{display:flex;align-items:flex-start;gap:2px;padding:6px 4px 6px 4px}
+.check{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px}
+.box{width:26px;height:26px;border-radius:9px;border:1.5px solid #D9C7BA;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .45s var(--spring)}
+.check:hover .box{border-color:var(--peach)}
+.check:active .box{transform:scale(.82)}
+.box svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s var(--ease) .08s}
+.box.on{background:var(--cocoa);border-color:var(--cocoa);transform:scale(1.08)}
+.box.on svg path{stroke-dashoffset:0}
+.body{flex:1;min-width:0;padding:10px 4px 6px}
+.title-line{display:flex;align-items:flex-start;gap:10px}
+.dot{width:44px;height:44px;margin:-13px -14px -13px -12px;flex:none;display:grid;place-items:center;border-radius:12px}
+.dot i{width:10px;height:10px;border-radius:50%;display:block;transition:background .3s,transform .45s var(--spring)}
+.dot:active i{transform:scale(1.8)}
+.dot i.pop{animation:dotPop .5s var(--spring)}
+.text{font-size:15.5px;font-weight:600;letter-spacing:-.02em;word-break:break-word;cursor:text;flex:1;min-height:22px}
+.done .text{color:var(--cocoa);text-decoration:line-through;text-decoration-color:rgba(168,124,99,.45);text-decoration-thickness:1.5px}
+.edit-input{width:100%;border:0;border-bottom:1.5px solid var(--peach);background:transparent;font-size:15.5px;font-weight:600;padding:0 0 2px;outline:none;border-radius:0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.chip{position:relative;height:30px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--mocha);background:transparent;border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s,transform .35s var(--spring),opacity .25s}
+.chip::before{content:'';position:absolute;inset:-7px -2px}
+.chip:active{transform:scale(.92)}
+.chip:hover{background:var(--almond);color:var(--ink)}
+.chip.solid{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+.chip.time{background:var(--almond);border-color:var(--almond);color:var(--ink)}
+.chip.peach{background:var(--peach);border-color:var(--peach);color:var(--card)}
+.chip.peach:hover{background:var(--peach-h)}
+.chip.ghost{opacity:.5;border-style:dashed}
+.card:hover .chip.ghost,.card:focus-within .chip.ghost,.chip.ghost:focus-visible{opacity:1}
+@media (hover:none){.chip.ghost{opacity:.8}}
+.countdown{height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;background:var(--blush);color:var(--ink);font-variant-numeric:tabular-nums}
+.countdown.soon{background:var(--peach);color:var(--card);animation:breathe 1.6s ease-in-out infinite}
+.countdown.past{background:transparent;color:var(--mocha);font-weight:600;padding:0 2px}
+.countdown .pulse{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.6s ease-in-out infinite}
+.streak{height:24px;padding:0 8px;border-radius:999px;background:var(--almond);color:var(--cocoa);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:3px}
+.done .streak{background:var(--card)}
+.grip{width:40px;height:44px;flex:none;display:grid;place-items:center;color:#CDBBAE;cursor:grab;touch-action:none;border-radius:12px;margin-top:6px}
+.grip:hover{color:var(--mocha)}
+.grip:active{cursor:grabbing}
+.expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--spring)}
+.expand.open{grid-template-rows:1fr}
+.expand>div{min-height:0;overflow:hidden}
+.drawer-in{padding:4px 14px 14px 50px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--almond);border-radius:13px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:38px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mocha);transition:background .25s,color .25s,transform .3s var(--spring)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px rgba(59,43,35,.25)}
+.seg button:active{transform:scale(.92)}
+.dows{display:flex;gap:4px;flex-wrap:wrap}
+.dows button{width:38px;height:38px;border-radius:12px;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--mocha);transition:all .25s var(--spring)}
+.dows button.on{background:var(--peach);border-color:var(--peach);color:var(--card);transform:scale(1.04)}
+.time-input{height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px;font-weight:600;font-size:14px;color:var(--ink)}
+.small-btn{min-height:40px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;background:var(--almond);color:var(--ink);transition:transform .3s var(--spring),background .2s}
+.small-btn:active{transform:scale(.92)}
+.small-btn.primary{background:var(--peach);color:var(--card)}
+.small-btn.primary:hover{background:var(--peach-h)}
+.small-btn.ink{background:var(--ink);color:var(--card)}
+.confirm{padding:2px 14px 14px 50px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--mocha)}
+.confirm span{flex:1 0 100%;margin-bottom:2px}
+
+.empty{text-align:center;padding:34px 20px 10px;color:var(--mocha);animation:fadeUp .6s var(--ease) both}
+.empty .art{width:112px;height:76px;margin:0 auto 14px;position:relative}
+.empty .art i{position:absolute;border-radius:50%;animation:float 5s ease-in-out infinite}
+.empty h3{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.03em;margin-bottom:4px}
+.empty p{font-size:14px}
+.allclear{display:flex;align-items:center;gap:10px;justify-content:center;padding:18px;color:var(--cocoa);font-weight:600;font-size:14px;animation:popIn .6s var(--spring) both}
+
+/* ---------- composer ---------- */
+.composer-wrap{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 12px max(14px,env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(to top,var(--canvas) 55%,rgba(250,245,240,0))}
+.composer{max-width:616px;margin:0 auto;position:relative;pointer-events:auto;padding-top:26px}
+.bar{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:var(--shadow-lg);transition:border-color .25s,box-shadow .25s}
+.bar:focus-within{border-color:var(--peach);box-shadow:var(--shadow-lg),0 0 0 4px rgba(232,153,123,.14)}
+.bar.snap{animation:snap .55s var(--spring)}
+.bar.shake{animation:shake .4s ease}
+.bar input.main{flex:1;min-width:0;height:44px;border:0;outline:none;background:transparent;font-size:16px;font-weight:600;padding:0 6px;letter-spacing:-.02em}
+.bar .opt{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:var(--mocha);transition:background .2s,color .2s,transform .35s var(--spring);position:relative}
+.bar .opt:hover{background:var(--almond);color:var(--ink)}
+.bar .opt.on{background:var(--blush);color:var(--ink)}
+.bar .opt:active{transform:scale(.88)}
+.bar .opt .tag{position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--peach);border:2px solid var(--card)}
+.add{width:48px;height:44px;border-radius:15px;background:var(--peach);color:var(--card);display:grid;place-items:center;flex:none;transition:background .2s,transform .4s var(--spring),opacity .2s}
+.add:hover{background:var(--peach-h)}
+.add:active{transform:scale(.86)}
+.add:disabled{opacity:.45;cursor:default}
+.add.pop{animation:addPop .5s var(--spring)}
+.opts{margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);transform-origin:bottom center;animation:sheetUp .45s var(--spring) both}
+.opts .inner{padding:12px;display:flex;flex-direction:column;gap:10px}
+.opts .lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mocha);margin-bottom:6px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tray{position:absolute;bottom:calc(100% - 18px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;transition:left .3s var(--spring);max-width:calc(100% - 8px);z-index:2}
+.cue{min-height:40px;max-width:100%;padding:0 8px 0 14px;border-radius:999px;background:var(--blush);color:var(--ink);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 20px -10px rgba(59,43,35,.35);animation:cueIn .45s var(--spring) both;transition:transform .3s var(--spring),background .2s,box-shadow .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cue:hover{transform:translateY(-2px) scale(1.02)}
+.cue:active{transform:scale(.94)}
+.cue.hl{background:var(--peach);color:var(--card)}
+.cue .k{font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;background:rgba(255,253,251,.6);color:var(--ink)}
+.cue.hl .k{background:rgba(255,253,251,.25);color:var(--card)}
+.cue .yours{font-size:11px;font-weight:600;opacity:.8}
+.cue .cd{width:8px;height:8px;border-radius:50%;flex:none}
+.cue .txt{overflow:hidden;text-overflow:ellipsis}
+.cue.out{animation:cueOut .2s ease forwards}
+.ctx{font-size:12px;color:var(--mocha);text-align:center;margin-top:7px;min-height:18px}
+
+/* ---------- overlay / drawer / sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(59,43,35,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:50;animation:fade .3s ease both}
+.scrim.out{animation:fadeOut .3s ease forwards}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--canvas);z-index:51;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:drawerIn .55s var(--spring) both;border-left:1px solid var(--line)}
+.drawer.out{animation:drawerOut .32s var(--ease) forwards}
+.sheet{position:fixed;left:50%;bottom:0;width:min(560px,100vw);max-height:88vh;background:var(--canvas);z-index:51;border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:sheetIn .55s var(--spring) both;border:1px solid var(--line);border-bottom:0}
+.sheet.out{animation:sheetOut .3s var(--ease) forwards}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 16px 12px 22px}
+.d-head h2{font-size:22px;font-weight:700;letter-spacing:-.04em}
+.d-body{overflow-y:auto;padding:4px 16px max(28px,env(safe-area-inset-bottom));flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;animation:cardIn .55s var(--spring) both}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.04em}
+.stat span{font-size:12px;color:var(--mocha)}
+.spark{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-sizing:content-box}
+.spark i{flex:1;border-radius:5px;background:var(--almond);min-height:4px;transform-origin:bottom;animation:grow .7s var(--spring) both;position:relative}
+.spark i.hit{background:var(--peach)}
+.spark i.today{background:var(--ink)}
+.blk{margin-top:22px}
+.blk h3{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mocha);margin:0 4px 10px}
+.log{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;animation:cardIn .55s var(--spring) both}
+.log-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.log-top b{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.log-top .r{font-size:13px;color:var(--mocha);font-weight:600}
+.bar-track{height:6px;border-radius:99px;background:var(--almond);margin:10px 0 10px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--peach);transform-origin:left;animation:barGrow .9s var(--spring) both}
+.bar-fill.full{background:var(--ink)}
+.done-list{display:flex;flex-wrap:wrap;gap:6px}
+.done-chip{font-size:12.5px;font-weight:600;color:var(--cocoa);background:var(--almond);border-radius:999px;padding:4px 10px 4px 7px;display:inline-flex;align-items:center;gap:5px}
+.log .open{margin-top:10px}
+.habit-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;animation:cardIn .55s var(--spring) both}
+.habit-row .t{flex:1;min-width:0;font-weight:600;font-size:14.5px}
+.habit-row .s{font-size:12px;color:var(--mocha);font-weight:400}
+.muted-note{color:var(--mocha);font-size:13.5px;padding:6px 4px}
+.cue-list{display:flex;flex-wrap:wrap;gap:6px}
+.cue-chip{height:36px;padding:0 4px 0 12px;border-radius:999px;background:var(--blush);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;animation:popIn .4s var(--spring) both}
+.cue-chip .n{font-size:11px;color:var(--mocha)}
+.cue-chip button{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--mocha);position:relative}
+.cue-chip button::before{content:'';position:absolute;inset:-6px}
+.cue-chip button:hover{background:rgba(255,253,251,.7);color:var(--ink)}
+.cue-chip.out{animation:cueOut .25s ease forwards}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 16px;margin-bottom:8px}
+.set-row .t{font-weight:600;font-size:14.5px}
+.set-row .s{font-size:12.5px;color:var(--mocha)}
+.toggle{width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .3s}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--card);box-shadow:0 2px 6px rgba(59,43,35,.2);transition:transform .45s var(--spring)}
+.toggle.on{background:var(--peach)}
+.toggle.on::after{transform:translateX(20px)}
+
+/* ---------- banners & toasts ---------- */
+.banners{position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;pointer-events:none}
+.banner{pointer-events:auto;width:min(480px,100%);background:var(--ink);color:var(--card);border-radius:20px;padding:14px 14px 14px 16px;box-shadow:var(--shadow-lg);display:flex;gap:12px;align-items:flex-start;animation:dropIn .6s var(--spring) both}
+.banner.out{animation:liftOut .3s var(--ease) forwards}
+.banner .bell{width:38px;height:38px;border-radius:12px;background:var(--peach);display:grid;place-items:center;flex:none;animation:ring 1.2s ease .25s 2}
+.banner .bt{flex:1;min-width:0}
+.banner .bt b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.banner .bt span{font-size:13px;color:var(--blush)}
+.banner ul{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}
+.banner li{padding:3px 0;display:flex;gap:8px}
+.banner li em{font-style:normal;color:var(--blush);font-variant-numeric:tabular-nums;flex:none}
+.banner .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.banner .acts button{min-height:36px;padding:0 12px;border-radius:11px;font-size:13px;font-weight:600;background:rgba(255,253,251,.12);transition:background .2s,transform .3s var(--spring)}
+.banner .acts button:active{transform:scale(.92)}
+.banner .acts button.p{background:var(--peach)}
+.toasts{position:fixed;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.toast{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--card);border-radius:16px;padding:6px 6px 6px 16px;min-height:48px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:600;max-width:min(440px,100%);animation:toastIn .5s var(--spring) both}
+.toast.out{animation:toastOut .25s var(--ease) forwards}
+.toast .msg{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 0}
+.toast button{min-height:36px;padding:0 14px;border-radius:11px;background:var(--peach);font-weight:700;font-size:13px;flex:none;transition:transform .3s var(--spring)}
+.toast button:active{transform:scale(.9)}
+.toast .timer{position:absolute;left:0;bottom:0;height:3px;background:var(--peach);animation:timer linear forwards;transform-origin:left;width:100%}
+
+/* ---------- confetti ---------- */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+.fx i{position:absolute;display:block;animation:burst var(--t,.9s) cubic-bezier(.12,.75,.3,1) forwards}
+.fx .halo{position:absolute;width:20px;height:20px;border-radius:50%;border:2px solid var(--gold);transform:translate(-50%,-50%);animation:halo .7s var(--ease) forwards}
+
+/* ---------- keyframes ---------- */
+@keyframes logoIn{from{transform:scale(.4) rotate(-30deg);opacity:0}}
+@keyframes popIn{from{transform:scale(.7);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes slideNext{from{opacity:0;transform:translateX(64px) scale(.985)}}
+@keyframes slidePrev{from{opacity:0;transform:translateX(-64px) scale(.985)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes countPop{from{transform:scale(1.6) translateY(-3px);color:var(--peach)}}
+@keyframes ringPop{40%{transform:scale(1.1)}}
+@keyframes shimmer{to{transform:translateX(100%)}}
+@keyframes dotPop{0%{transform:scale(.2)}60%{transform:scale(1.6)}100%{transform:scale(1)}}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes blink{50%{opacity:.3}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes snap{0%{transform:scale(1)}30%{transform:scale(1.035,.94)}60%{transform:scale(.985,1.03)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes addPop{40%{transform:scale(1.18) rotate(90deg)}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes cueIn{from{opacity:0;transform:translateY(12px) scale(.6)}}
+@keyframes cueOut{to{opacity:0;transform:scale(.7)}}
+@keyframes drawerIn{from{transform:translateX(100%)}}
+@keyframes drawerOut{to{transform:translateX(100%)}}
+@keyframes sheetIn{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+@keyframes sheetOut{from{transform:translate(-50%,0)}to{transform:translate(-50%,100%)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes barGrow{from{transform:scaleX(0)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-40px) scale(.9)}}
+@keyframes liftOut{to{opacity:0;transform:translateY(-24px) scale(.95)}}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.9)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.95)}}
+@keyframes timer{to{transform:scaleX(0)}}
+@keyframes burst{0%{transform:translate(-50%,-50%) rotate(0) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.5);opacity:0}}
+@keyframes halo{to{width:120px;height:120px;opacity:0;border-width:1px}}
+
+/* ---------- reduced motion: springs & confetti become simple fades ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.15s!important;transition-timing-function:ease!important}
+  .panel.next,.panel.prev,.panel.none,.card,.cue,.opts,.stat,.log,.habit-row,.cue-chip,.empty,.allclear,.day-pill.jump,.logo,.toast,.banner{animation:fade .25s ease both!important}
+  .drawer{animation:fade .25s ease both!important}
+  .sheet{animation:fade .25s ease both!important;transform:translateX(-50%)}
+  .drawer.out,.sheet.out,.scrim.out,.toast.out,.banner.out,.cue.out,.cue-chip.out{animation:fadeOut .2s ease forwards!important}
+  .bar.snap,.bar.shake,.add.pop,.ring.full,.count b,.dot i.pop,.countdown.soon,.countdown .pulse,.empty .art i,.banner .bell,.spark i,.bar-fill{animation:none!important}
+  .card.checking::after{display:none}
+  .fx{display:none}
+  .shell.leaving{transform:none}
+  .dragging .card{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript>DayFlow needs JavaScript enabled.</noscript>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js" crossorigin></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo, useCallback, useLayoutEffect } = React;
+
+/* =========================================================================
+   Date helpers — day keys are ALWAYS built from LOCAL time (never UTC/ISO)
+   ========================================================================= */
+const pad = n => String(n).padStart(2, '0');
+const keyOf = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return keyOf(d); };
+const diffDays = (a, b) => Math.round((parseKey(a) - parseKey(b)) / 86400000);
+const isKey = k => /^\d{4}-\d{2}-\d{2}$/.test(k);
+const fmtTime = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${pad(m)} ${h >= 12 ? 'PM' : 'AM'}`; };
+const dueAt = (k, t) => { const d = parseKey(k); const [h, m] = t.split(':').map(Number); d.setHours(h, m, 0, 0); return d.getTime(); };
+const fmtClock = ts => new Date(ts).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+const fmtCountdown = ms => {
+  const s = Math.ceil(ms / 1000);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m}m ${pad(s % 60)}s`;
+  const h = Math.floor(m / 60);
+  return `${h}h ${pad(m % 60)}m`;
+};
+const shortDate = k => parseKey(k).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+const longDate = k => parseKey(k).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+const REL = { '-1': 'Yesterday', '0': 'Today', '1': 'Tomorrow', '2': 'Next Tomorrow' };
+const relLabel = (k, today) => REL[String(diffDays(k, today))] || parseKey(k).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+const DOW = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const DOW_LONG = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =========================================================================
+   Categories & starter cue dictionary
+   ========================================================================= */
+const CATS = {
+  life:    { name: 'Life',    color: '#E8997B' },
+  fitness: { name: 'Fitness', color: '#A87C63' },
+  content: { name: 'Content', color: '#F3D5CE' },
+  study:   { name: 'Study',   color: '#3B2B23' },
+  other:   { name: 'Other',   color: '#857065' },
+};
+const CAT_ORDER = Object.keys(CATS);
+const dotStyle = cat => ({ background: CATS[cat]?.color || CATS.other.color, boxShadow: cat === 'content' ? 'inset 0 0 0 1.5px #E8997B' : 'none' });
+
+const D = (label, cat, keys) => ({ label, cat, keys });
+const DICT = [
+  // everyday life
+  D('Cooking / Meal Prep', 'life', ['cook', 'meal', 'prep', 'dinner', 'lunch', 'breakfast', 'food', 'recipe']),
+  D('Grocery Run', 'life', ['grocer', 'shop', 'market', 'store']),
+  D('Laundry', 'life', ['laundry', 'wash', 'clothes', 'fold']),
+  D('Clean the Apartment', 'life', ['clean', 'tidy', 'house', 'vacuum', 'apartment']),
+  D('Call Mom', 'life', ['call', 'mom', 'family', 'phone']),
+  D('Pay Bills', 'life', ['bill', 'pay', 'rent', 'budget']),
+  D('Water the Plants', 'life', ['water', 'plant']),
+  D('Journal / Morning Pages', 'life', ['journal', 'pages', 'diary']),
+  D('Skincare Routine', 'life', ['skin', 'skincare', 'routine']),
+  D('Drink 2L Water', 'life', ['drink', 'hydrate', 'water']),
+  D('Read 20 Pages', 'life', ['read', 'book', 'novel']),
+  D('Meditate 10 min', 'life', ['medit', 'mindful', 'breath']),
+  D('Walk the Dog', 'life', ['dog', 'walk', 'pet']),
+  D('Doctor Appointment', 'life', ['doctor', 'appoint', 'dentist']),
+  D('Coffee with a Friend', 'life', ['coffee', 'friend', 'catch']),
+  D('Early Night / Sleep by 11', 'life', ['sleep', 'bed', 'early', 'night']),
+  // fitness
+  D('Gym Session', 'fitness', ['gym', 'lift', 'workout', 'weights', 'train']),
+  D('Morning Run', 'fitness', ['run', 'jog', 'cardio']),
+  D('Yoga Flow', 'fitness', ['yoga', 'flow']),
+  D('Pilates Class', 'fitness', ['pilates', 'reformer']),
+  D('10k Steps', 'fitness', ['steps', '10k']),
+  D('Leg Day', 'fitness', ['leg', 'squat', 'glute']),
+  D('Upper Body', 'fitness', ['upper', 'arms', 'back', 'chest']),
+  D('Stretch & Mobility', 'fitness', ['stretch', 'mobility']),
+  D('Cycling / Spin', 'fitness', ['cycl', 'bike', 'spin']),
+  D('Swim Laps', 'fitness', ['swim', 'pool', 'laps']),
+  // content
+  D('Film / Edit Video', 'content', ['vid', 'video', 'film', 'edit', 'record', 'shoot']),
+  D('Content & Posts', 'content', ['con', 'content', 'post', 'instagram', 'tiktok']),
+  D('Write Captions', 'content', ['caption', 'copy']),
+  D('Plan Content Calendar', 'content', ['calendar', 'plan', 'schedule']),
+  D('Reply to Comments & DMs', 'content', ['reply', 'comment', 'dms', 'inbox']),
+  D('Photo Shoot', 'content', ['photo', 'pics', 'camera']),
+  D('Brand Pitch / Emails', 'content', ['brand', 'pitch', 'email', 'collab']),
+  D('Batch Reels', 'content', ['reel', 'batch', 'short']),
+  D('Newsletter Draft', 'content', ['newsletter', 'blog', 'draft']),
+  D('Story Updates', 'content', ['story', 'stories']),
+  // study
+  D('Study Session', 'study', ['study', 'focus', 'deep']),
+  D('Revise Notes', 'study', ['revis', 'notes', 'review']),
+  D('Practice Problems', 'study', ['practice', 'problem', 'exercise', 'math']),
+  D('Flashcards Review', 'study', ['flash', 'cards', 'anki']),
+  D('Lecture Catch-up', 'study', ['lecture', 'class', 'course']),
+  D('Assignment Due', 'study', ['assign', 'homework', 'essay', 'due']),
+  D('Read Research Paper', 'study', ['paper', 'research', 'article']),
+  D('Language Practice', 'study', ['language', 'spanish', 'french', 'duolingo', 'vocab']),
+  D('Exam Prep', 'study', ['exam', 'test', 'quiz']),
+];
+
+const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+const wordsOf = s => norm(s).split(/[\s/&,\-]+/).filter(Boolean);
+
+function suggest(query, learned) {
+  const q = norm(query);
+  if (q.length < 2) return [];
+  const qWords = q.split(' ');
+  const last = qWords[qWords.length - 1];
+  const out = new Map();
+  const consider = (label, cat, keys, count, isLearned) => {
+    const L = norm(label);
+    if (L === q) return;
+    let score = 0;
+    if (L.startsWith(q)) score = 100;
+    else if (wordsOf(L).some(w => w.startsWith(q))) score = 85;
+    else if (keys.some(k => k.startsWith(q) || (q.length >= 3 && q.startsWith(k)))) score = 72;
+    else if (q.length >= 3 && L.includes(q)) score = 55;
+    else if (qWords.length > 1 && last.length >= 2 && (keys.some(k => k.startsWith(last)) || wordsOf(L).some(w => w.startsWith(last)))) score = 35;
+    if (!score) return;
+    score += Math.min(count, 40) * 8; // frequently used cues float to the top
+    const prev = out.get(L);
+    if (!prev || prev.score < score) out.set(L, { label, cat, score, count, learned: isLearned || (prev && prev.learned) });
+  };
+  for (const e of DICT) { const l = learned[norm(e.label)]; consider(e.label, l?.cat || e.cat, e.keys, l?.count || 0, !!l); }
+  for (const l of Object.values(learned)) consider(l.label, l.cat, [], l.count, true);
+  return [...out.values()].sort((a, b) => b.score - a.score || b.count - a.count).slice(0, 4);
+}
+
+function inferCat(text, learned) {
+  const q = norm(text);
+  if (!q) return 'life';
+  if (learned[q]) return learned[q].cat;
+  const exact = DICT.find(e => norm(e.label) === q);
+  if (exact) return exact.cat;
+  const ws = wordsOf(q);
+  for (const e of DICT) if (e.keys.some(k => k.length >= 3 && ws.some(w => w.startsWith(k)))) return e.cat;
+  return 'life';
+}
+
+/* =========================================================================
+   Storage
+   ========================================================================= */
+const STORE = 'dayflow:v1';
+const emptyData = () => ({ days: {}, habits: {}, learned: {}, notify: false, lastSeen: null });
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    if (raw) return sanitize(JSON.parse(raw));
+  } catch (e) {}
+  return null;
+}
+function sanitize(p) {
+  const d = emptyData();
+  if (!p || typeof p !== 'object') throw new Error('Not a DayFlow file');
+  const src = p.data && p.data.days ? p.data : p;
+  if (!src.days || typeof src.days !== 'object') throw new Error('Not a DayFlow file');
+  for (const [k, list] of Object.entries(src.days)) if (isKey(k) && Array.isArray(list)) d.days[k] = list.filter(t => t && t.id && typeof t.text === 'string');
+  if (src.habits && typeof src.habits === 'object') d.habits = src.habits;
+  if (src.learned && typeof src.learned === 'object') d.learned = src.learned;
+  d.notify = !!src.notify;
+  d.lastSeen = typeof src.lastSeen === 'number' ? src.lastSeen : null;
+  return d;
+}
+function seedData(today) {
+  const d = emptyData();
+  const now = Date.now();
+  d.days[today] = [
+    { id: uid(), text: 'Morning Run', cat: 'fitness', time: null, done: true, doneAt: now - 3600e3, createdAt: now - 7200e3 },
+    { id: uid(), text: 'Content & Posts', cat: 'content', time: '17:00', done: false, createdAt: now - 5000 },
+    { id: uid(), text: 'Read 20 Pages', cat: 'life', time: null, done: false, createdAt: now - 4000 },
+  ];
+  d.days[addDays(today, -1)] = [
+    { id: uid(), text: 'Gym Session', cat: 'fitness', time: null, done: true, doneAt: now - 86400e3, createdAt: now - 90000e3 },
+    { id: uid(), text: 'Revise Notes', cat: 'study', time: null, done: true, doneAt: now - 86000e3, createdAt: now - 90000e3 },
+    { id: uid(), text: 'Grocery Run', cat: 'life', time: null, done: false, createdAt: now - 90000e3 },
+  ];
+  return d;
+}
+
+/* =========================================================================
+   Habits (recurring tasks)
+   ========================================================================= */
+function habitOn(h, key) {
+  if (!h || key < h.start) return false;
+  if (h.skip && h.skip.includes(key)) return false;
+  const dow = parseKey(key).getDay();
+  if (h.repeat.type === 'daily') return true;
+  if (h.repeat.type === 'weekdays') return dow >= 1 && dow <= 5;
+  return (h.repeat.days || []).includes(dow);
+}
+function materialize(d, key) {
+  const list = d.days[key] || [];
+  const add = [];
+  for (const h of Object.values(d.habits)) {
+    if (!habitOn(h, key) || list.some(t => t.habitId === h.id)) continue;
+    add.push({ id: uid(), text: h.text, cat: h.cat, time: h.time || null, done: false, createdAt: Date.now(), habitId: h.id });
+  }
+  return add.length ? { ...d, days: { ...d.days, [key]: [...list, ...add] } } : d;
+}
+function habitStreak(d, h, today) {
+  let s = 0, k = today, guard = 0;
+  while (k >= h.start && guard++ < 1500) {
+    if (habitOn(h, k)) {
+      const t = (d.days[k] || []).find(x => x.habitId === h.id);
+      if (t && t.done) s++;
+      else if (k !== today) break; // today still in progress doesn't break a streak
+    }
+    k = addDays(k, -1);
+  }
+  return s;
+}
+const repeatLabel = r => !r ? 'Once' : r.type === 'daily' ? 'Daily' : r.type === 'weekdays' ? 'Weekdays' : (r.days || []).slice().sort().map(i => DOW_LONG[i]).join(' · ') || 'Custom';
+function dayStreak(days, today) {
+  const hit = k => (days[k] || []).some(t => t.done);
+  let k = hit(today) ? today : addDays(today, -1), s = 0;
+  while (hit(k) && s < 3650) { s++; k = addDays(k, -1); }
+  return s;
+}
+
+/* =========================================================================
+   Sound (soft chime) & confetti
+   ========================================================================= */
+let actx = null;
+const unlockAudio = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} };
+function chime() {
+  try {
+    unlockAudio(); if (!actx) return;
+    const t = actx.currentTime;
+    [[659.25, 0], [987.77, 0.14], [1318.5, 0.28]].forEach(([f, dt]) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t + dt);
+      g.gain.linearRampToValueAtTime(0.1, t + dt + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dt + 1.4);
+      o.connect(g).connect(actx.destination); o.start(t + dt); o.stop(t + dt + 1.5);
+    });
+  } catch (e) {}
+}
+const FX_COLORS = ['#E8997B', '#F3D5CE', '#D9B27C', '#E8997B', '#D9B27C'];
+
+function Confetti({ bursts }) {
+  return (
+    <div className="fx" aria-hidden="true">
+      {bursts.map(b => (
+        <React.Fragment key={b.id}>
+          <span className="halo" style={{ left: b.x, top: b.y }} />
+          {b.parts.map((p, i) => <i key={i} style={p} />)}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+function makeBurst(x, y) {
+  const parts = Array.from({ length: 22 }, (_, i) => {
+    const a = (Math.PI * 2 * i) / 22 + Math.random() * 0.4;
+    const dist = 38 + Math.random() * 58;
+    const size = 4 + Math.random() * 5;
+    const round = Math.random() > 0.5;
+    return {
+      left: x, top: y, width: round ? size : size * 0.6, height: round ? size : size * 1.6,
+      borderRadius: round ? '50%' : 2, background: FX_COLORS[i % FX_COLORS.length],
+      '--dx': `${Math.cos(a) * dist}px`, '--dy': `${Math.sin(a) * dist + 26}px`,
+      '--rot': `${Math.random() * 540 - 270}deg`, '--t': `${0.7 + Math.random() * 0.45}s`,
+    };
+  });
+  return { id: uid(), x, y, parts };
+}
+
+/* =========================================================================
+   Icons
+   ========================================================================= */
+const I = ({ d, size = 20, sw = 1.8, fill = 'none', children }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d ? <path d={d} /> : children}</svg>
+);
+const Ico = {
+  left: p => <I {...p} d="M15 18l-6-6 6-6" />,
+  right: p => <I {...p} d="M9 18l6-6-6-6" />,
+  cal: p => <I {...p}><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /></I>,
+  clock: p => <I {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></I>,
+  bell: p => <I {...p}><path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15L6 16zM10 20.5a2 2 0 004 0" /></I>,
+  book: p => <I {...p}><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5v-15zM4 20.5A2.5 2.5 0 006.5 23H20" /><path d="M8.5 8h7" /></I>,
+  gear: p => <I {...p}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" /></I>,
+  x: p => <I {...p} d="M6 6l12 12M18 6L6 18" />,
+  plus: p => <I {...p} sw={2.2} d="M12 5v14M5 12h14" />,
+  trash: p => <I {...p} d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" />,
+  repeat: p => <I {...p}><path d="M17 2.5l3 3-3 3" /><path d="M4 11.5v-1a5 5 0 015-5h11M7 21.5l-3-3 3-3" /><path d="M20 12.5v1a5 5 0 01-5 5H4" /></I>,
+  grip: p => <I {...p} fill="currentColor" sw={0}><circle cx="9" cy="6" r="1.6" /><circle cx="15" cy="6" r="1.6" /><circle cx="9" cy="12" r="1.6" /><circle cx="15" cy="12" r="1.6" /><circle cx="9" cy="18" r="1.6" /><circle cx="15" cy="18" r="1.6" /></I>,
+  arrowUp: p => <I {...p} d="M12 19V5M5.5 11.5L12 5l6.5 6.5" />,
+  download: p => <I {...p} d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
+  upload: p => <I {...p} d="M12 16V5M7 9.5l5-5 5 5M5 20h14" />,
+  check: p => <I {...p} sw={2.4} d="M5 12.5l4.5 4.5L19 7.5" />,
+  sparkle: p => <I {...p} fill="currentColor" sw={0}><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9-1.9 6.1-1.9-6.1L4 10.5l6.1-1.9z" /><circle cx="19" cy="18.5" r="1.6" /></I>,
+};
+
+/* =========================================================================
+   Progress ring
+   ========================================================================= */
+function ProgressRing({ done, total }) {
+  const r = 34, C = 2 * Math.PI * r;
+  const pct = total ? done / total : 0;
+  const full = total > 0 && done === total;
+  return (
+    <div className={`ring ${full ? 'full' : ''}`} role="img" aria-label={`${done} of ${total} achieved`}>
+      <svg width="84" height="84" viewBox="0 0 84 84">
+        <circle cx="42" cy="42" r={r} fill="none" stroke="#F5ECE6" strokeWidth="9" />
+        <circle className="arc" cx="42" cy="42" r={r} fill="none" stroke={full ? '#3B2B23' : '#E8997B'} strokeWidth="9" strokeLinecap="round"
+          strokeDasharray={C} strokeDashoffset={C * (1 - pct)} />
+      </svg>
+      <div className="pct">{Math.round(pct * 100)}<span style={{ fontSize: 11, fontWeight: 600, color: '#857065', marginLeft: 1 }}>%</span></div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   Day switcher
+   ========================================================================= */
+function DaySwitcher({ today, selected, onSelect }) {
+  const rel = [-1, 0, 1, 2].map(n => addDays(today, n));
+  const refs = useRef({});
+  const [ind, setInd] = useState(null);
+  const outside = !rel.includes(selected);
+
+  const measure = useCallback(() => {
+    const el = refs.current[outside ? 'jump' : selected];
+    if (el) setInd({ x: el.offsetLeft, w: el.offsetWidth });
+  }, [selected, outside]);
+
+  useLayoutEffect(() => {
+    measure();
+    const el = refs.current[outside ? 'jump' : selected];
+    if (el && el.scrollIntoView) el.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
+  }, [measure, today]);
+  useEffect(() => {
+    window.addEventListener('resize', measure);
+    document.fonts && document.fonts.ready.then(measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [measure]);
+
+  const openPicker = e => { try { e.currentTarget.showPicker(); } catch (err) {} };
+
+  return (
+    <nav className="switcher" aria-label="Choose day">
+      <button className="sw-btn" onClick={() => onSelect(addDays(selected, -1))} aria-label="Previous day"><Ico.left /></button>
+      <div className="strip">
+        {ind && <span className="ind" style={{ transform: `translateX(${ind.x}px)`, width: ind.w, opacity: outside ? 0 : 1 }} />}
+        {rel.map(k => (
+          <button key={k} ref={el => (refs.current[k] = el)} className={`day-pill ${k === selected ? 'on' : ''}`}
+            onClick={() => onSelect(k)} aria-pressed={k === selected}>
+            <span className="l">{REL[String(diffDays(k, today))]}</span>
+            <span className="d">{shortDate(k)}</span>
+          </button>
+        ))}
+        {outside && (
+          <button key={selected} ref={el => (refs.current.jump = el)} className="day-pill jump" aria-pressed="true">
+            <span className="l">{parseKey(selected).toLocaleDateString(undefined, { weekday: 'short' })}</span>
+            <span className="d">{parseKey(selected).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: parseKey(selected).getFullYear() !== parseKey(today).getFullYear() ? 'numeric' : undefined })}</span>
+          </button>
+        )}
+      </div>
+      <button className="sw-btn nx" onClick={() => onSelect(addDays(selected, 1))} aria-label="Next day"><Ico.right /></button>
+      <label className="sw-btn cal" aria-label="Jump to a date" title="Jump to any date">
+        <Ico.cal /><span className="cal-l">Any date</span>
+        <input type="date" value={selected} onClick={openPicker} onChange={e => e.target.value && onSelect(e.target.value)} />
+      </label>
+    </nav>
+  );
+}
+
+/* =========================================================================
+   Task card
+   ========================================================================= */
+function RepeatPicker({ value, onChange }) {
+  const type = value ? value.type : 'once';
+  const days = value && value.type === 'custom' ? value.days || [] : [];
+  return (
+    <>
+      <div className="seg" role="group" aria-label="Repeat">
+        {[['once', 'Once'], ['daily', 'Daily'], ['weekdays', 'Weekdays'], ['custom', 'Days']].map(([k, l]) => (
+          <button key={k} className={type === k ? 'on' : ''} onClick={() => onChange(k === 'once' ? null : k === 'custom' ? { type: 'custom', days: days.length ? days : [parseKey(keyOf()).getDay()] } : { type: k })}>{l}</button>
+        ))}
+      </div>
+      {type === 'custom' && (
+        <div className="dows" role="group" aria-label="Repeat on days">
+          {DOW.map((l, i) => (
+            <button key={i} className={days.includes(i) ? 'on' : ''} aria-label={DOW_LONG[i]} aria-pressed={days.includes(i)}
+              onClick={() => { const nd = days.includes(i) ? days.filter(x => x !== i) : [...days, i]; if (nd.length) onChange({ type: 'custom', days: nd }); }}>{l}</button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+function TaskCard({ task, dayKey, today, now, habit, streak, delay, act, burst, onGripDown, dragStyle, dragging, shifting, shellRef }) {
+  const [phase, setPhase] = useState('idle');
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(task.text);
+  const [panel, setPanel] = useState(null); // 'time' | 'repeat' | 'delete'
+  const [dotPop, setDotPop] = useState(0);
+  const boxRef = useRef();
+  const isPast = dayKey < today;
+  const isToday = dayKey === today;
+  const timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const check = () => {
+    if (phase !== 'idle') return;
+    if (!task.done) {
+      setPhase('checking'); setPanel(null);
+      if (!REDUCED) { const r = boxRef.current.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); }
+      timers.current.push(setTimeout(() => setPhase('leaving'), REDUCED ? 150 : 560));
+      timers.current.push(setTimeout(() => act.toggle(dayKey, task.id), REDUCED ? 320 : 920));
+    } else {
+      setPhase('leaving');
+      timers.current.push(setTimeout(() => act.toggle(dayKey, task.id), 340));
+    }
+  };
+  const saveEdit = () => {
+    const v = draft.trim();
+    if (v && v !== task.text) act.update(dayKey, task.id, { text: v });
+    else setDraft(task.text);
+    setEditing(false);
+  };
+  const cycleCat = () => {
+    const next = CAT_ORDER[(CAT_ORDER.indexOf(task.cat) + 1) % CAT_ORDER.length];
+    act.update(dayKey, task.id, { cat: next }); setDotPop(p => p + 1);
+  };
+  const togglePanel = p => setPanel(cur => (cur === p ? null : p));
+
+  let countdown = null;
+  if (task.time && !task.done) {
+    const due = dueAt(dayKey, task.time);
+    const ms = due - now;
+    if (isToday && ms > 0) countdown = <span className={`countdown ${ms < 5 * 60e3 ? 'soon' : ''}`} aria-live="off"><span className="pulse" />in {fmtCountdown(ms)}</span>;
+    else if (isToday && ms <= 0 && ms > -5 * 60e3) countdown = <span className="countdown soon">now</span>;
+    else if (ms <= 0 && dayKey >= addDays(today, -1)) countdown = <span className="countdown past">passed</span>;
+  }
+  const checked = task.done || phase === 'checking';
+
+  return (
+    <div ref={shellRef} className={`shell ${phase === 'leaving' ? 'leaving' : ''} ${dragging ? 'dragging' : ''} ${shifting ? 'shifting' : ''}`} style={dragStyle}>
+      <div className="inner">
+        <article className={`card ${task.done ? 'done' : ''} ${phase === 'checking' ? 'checking' : ''}`} style={{ animationDelay: `${delay}ms` }}>
+          <div className="row">
+            <button className="check" onClick={check} role="checkbox" aria-checked={checked} aria-label={`${checked ? 'Unmark' : 'Mark'} “${task.text}” as achieved`}>
+              <span ref={boxRef} className={`box ${checked ? 'on' : ''}`}>
+                <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFDFB" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
+            </button>
+            <div className="body">
+              <div className="title-line">
+                <button className="dot" onClick={cycleCat} aria-label={`Category: ${CATS[task.cat]?.name || 'Other'}. Tap to change`} title={CATS[task.cat]?.name}>
+                  <i key={dotPop} className={dotPop ? 'pop' : ''} style={dotStyle(task.cat)} />
+                </button>
+                {editing ? (
+                  <input className="edit-input" autoFocus value={draft} onChange={e => setDraft(e.target.value)} onBlur={saveEdit}
+                    onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { setDraft(task.text); setEditing(false); } }} aria-label="Edit task" />
+                ) : (
+                  <span className="text" onClick={() => { setDraft(task.text); setEditing(true); }} title="Tap to edit">{task.text}</span>
+                )}
+              </div>
+              <div className="meta">
+                {habit && streak > 0 && <span className="streak" title={`${streak} scheduled days in a row`}>🔥 {streak}</span>}
+                {task.done ? (
+                  <span style={{ fontSize: 12.5, color: '#A87C63', fontWeight: 600 }}>Achieved{task.doneAt ? ` · ${fmtClock(task.doneAt)}` : ''}</span>
+                ) : (
+                  <>
+                    <button className={`chip ${task.time ? 'time' : 'ghost'}`} onClick={() => togglePanel('time')} aria-expanded={panel === 'time'}>
+                      <Ico.clock size={14} />{task.time ? fmtTime(task.time) : 'Time'}
+                    </button>
+                    {countdown}
+                    <button className={`chip ${habit ? 'solid' : 'ghost'}`} onClick={() => togglePanel('repeat')} aria-expanded={panel === 'repeat'}>
+                      <Ico.repeat size={14} />{habit ? repeatLabel(habit.repeat) : 'Repeat'}
+                    </button>
+                    {isPast && !habit && (
+                      <button className="chip peach" onClick={() => act.moveToToday(dayKey, task.id)}><Ico.arrowUp size={14} />Move to today</button>
+                    )}
+                  </>
+                )}
+                <button className="chip ghost" onClick={() => togglePanel('delete')} aria-label="Delete task" style={{ padding: '0 9px' }}><Ico.trash size={14} /></button>
+              </div>
+            </div>
+            {!task.done && onGripDown && (
+              <span className="grip" onPointerDown={onGripDown} aria-label="Drag to reorder" title="Drag to reorder"><Ico.grip size={18} /></span>
+            )}
+          </div>
+
+          <div className={`expand ${panel === 'time' ? 'open' : ''}`}><div>
+            <div className="drawer-in">
+              <input className="time-input" type="time" value={task.time || ''} aria-label="Task time"
+                onChange={e => act.update(dayKey, task.id, { time: e.target.value || null, reminded: false })} />
+              {['09:00', '12:30', '17:00', '20:00'].map(t => (
+                <button key={t} className="small-btn" onClick={() => { act.update(dayKey, task.id, { time: t, reminded: false }); setPanel(null); }}>{fmtTime(t)}</button>
+              ))}
+              {task.time && <button className="small-btn" onClick={() => { act.update(dayKey, task.id, { time: null }); setPanel(null); }}>Clear</button>}
+            </div>
+          </div></div>
+
+          <div className={`expand ${panel === 'repeat' ? 'open' : ''}`}><div>
+            <div className="drawer-in">
+              <RepeatPicker value={habit ? habit.repeat : null} onChange={r => act.setRepeat(dayKey, task.id, r)} />
+            </div>
+          </div></div>
+
+          <div className={`expand ${panel === 'delete' ? 'open' : ''}`}><div>
+            <div className="confirm">
+              <span>{habit ? 'Remove this habit from this day only? It keeps repeating elsewhere.' : 'Delete this task for good?'}</span>
+              <button className="small-btn" onClick={() => setPanel(null)}>Keep it</button>
+              <button className="small-btn ink" onClick={() => { setPhase('leaving'); setTimeout(() => act.remove(dayKey, task.id), 340); }}>{habit ? 'Remove today' : 'Delete'}</button>
+            </div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   Pending list with pointer-based drag reordering (works on touch + mouse)
+   ========================================================================= */
+function PendingList({ tasks, renderCard, onReorder }) {
+  const refs = useRef({});
+  const [drag, setDrag] = useState(null);
+  const [settling, setSettling] = useState(false);
+  const dragRef = useRef(null);
+
+  const onGripDown = (id, idx) => e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    const rects = tasks.map(t => refs.current[t.id]?.getBoundingClientRect());
+    if (rects.some(r => !r)) return;
+    const st = { id, from: idx, to: idx, startY: e.clientY, dy: 0, rects, pointerId: e.pointerId };
+    dragRef.current = st; setDrag(st);
+    const move = ev => {
+      const s = dragRef.current; if (!s) return;
+      const dy = ev.clientY - s.startY;
+      const r = s.rects[s.from];
+      const center = r.top + r.height / 2 + dy;
+      let to = s.from;
+      s.rects.forEach((rc, i) => {
+        const mid = rc.top + rc.height / 2;
+        if (i > s.from && center > mid) to = Math.max(to, i);
+        if (i < s.from && center < mid) to = Math.min(to, i);
+      });
+      dragRef.current = { ...s, dy, to }; setDrag(dragRef.current);
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      const s = dragRef.current; dragRef.current = null;
+      if (s && s.to !== s.from) {
+        const ids = tasks.map(t => t.id);
+        const [m] = ids.splice(s.from, 1); ids.splice(s.to, 0, m);
+        setSettling(true); onReorder(ids);
+        requestAnimationFrame(() => requestAnimationFrame(() => setSettling(false)));
+      }
+      setDrag(null);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  };
+
+  return tasks.map((t, i) => {
+    let style, shifting = !!drag && !settling;
+    if (drag) {
+      const h = drag.rects[drag.from].height;
+      if (t.id === drag.id) style = { transform: `translateY(${drag.dy}px)` };
+      else if (i > drag.from && i <= drag.to) style = { transform: `translateY(${-h}px)` };
+      else if (i < drag.from && i >= drag.to) style = { transform: `translateY(${h}px)` };
+    }
+    return renderCard(t, i, {
+      shellRef: el => (refs.current[t.id] = el),
+      onGripDown: tasks.length > 1 ? onGripDown(t.id, i) : null,
+      dragStyle: style, dragging: drag && drag.id === t.id, shifting: shifting && !(drag && drag.id === t.id),
+    });
+  });
+}
+
+/* =========================================================================
+   Day panel
+   ========================================================================= */
+function DayPanel({ dayKey, today, tasks, habits, data, now, dir, act, burst, onSwipe }) {
+  const mountedAt = useRef(Date.now());
+  const touch = useRef(null);
+  const pending = tasks.filter(t => !t.done);
+  const achieved = tasks.filter(t => t.done).sort((a, b) => (a.doneAt || 0) - (b.doneAt || 0));
+  const total = tasks.length, done = achieved.length;
+  const diff = diffDays(dayKey, today);
+  const delayFor = i => (Date.now() - mountedAt.current < 800 ? Math.min(i, 10) * 55 + 80 : 0);
+  const streaks = useMemo(() => {
+    const m = {};
+    for (const t of tasks) if (t.habitId && habits[t.habitId]) m[t.habitId] = habitStreak(data, habits[t.habitId], today);
+    return m;
+  }, [tasks, habits, data.days, today]);
+
+  const card = (t, i, extra = {}) => (
+    <TaskCard key={t.id} task={t} dayKey={dayKey} today={today} now={now} habit={t.habitId ? habits[t.habitId] : null}
+      streak={streaks[t.habitId] || 0} delay={delayFor(i)} act={act} burst={burst} {...extra} />
+  );
+
+  return (
+    <section className={`panel ${dir}`}
+      onTouchStart={e => { if (e.target.closest('.grip,input,.strip')) return; const p = e.touches[0]; touch.current = { x: p.clientX, y: p.clientY }; }}
+      onTouchEnd={e => {
+        const s = touch.current; touch.current = null; if (!s) return;
+        const p = e.changedTouches[0]; const dx = p.clientX - s.x, dy = p.clientY - s.y;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) onSwipe(dx < 0 ? 1 : -1);
+      }}>
+      <div className="day-head">
+        <div style={{ minWidth: 0 }}>
+          <h2>{relLabel(dayKey, today)}</h2>
+          <p className="sub">{longDate(dayKey)}{diff < -1 ? ` · ${-diff} days ago` : diff > 2 ? ` · in ${diff} days` : ''}</p>
+          <p className="count">
+            {total ? <><b key={done}>{done}</b><span>of {total} achieved</span></> : <span className="muted">Nothing planned yet</span>}
+          </p>
+        </div>
+        <ProgressRing done={done} total={total} />
+      </div>
+
+      {total === 0 && (
+        <div className="empty">
+          <div className="art" aria-hidden="true">
+            <i style={{ width: 54, height: 54, left: 8, top: 14, background: '#F3D5CE' }} />
+            <i style={{ width: 38, height: 38, left: 52, top: 4, background: '#E8997B', opacity: .85, animationDelay: '-1.5s' }} />
+            <i style={{ width: 22, height: 22, left: 80, top: 44, background: '#A87C63', opacity: .7, animationDelay: '-3s' }} />
+          </div>
+          <h3>{diff < 0 ? 'A quiet day in the log' : diff === 0 ? 'A blank, calm canvas' : 'Room to plan ahead'}</h3>
+          <p>{diff < 0 ? 'Log something you did — it stays here forever.' : 'Type below — try “gym”, “coo” or “vid”.'}</p>
+        </div>
+      )}
+
+      {pending.length > 0 && <h3 className="section-t">{diff < 0 ? 'Unfinished' : 'Flow'}<span className="n">{pending.length}</span></h3>}
+      <PendingList tasks={pending} onReorder={ids => act.reorder(dayKey, ids)} renderCard={card} />
+      {total > 0 && pending.length === 0 && (
+        <div className="allclear"><Ico.sparkle size={18} />Everything achieved. Beautiful.</div>
+      )}
+
+      {achieved.length > 0 && <h3 className="section-t">{diff === 0 ? 'Achieved Today' : 'Achieved'}<span className="n">{achieved.length}</span></h3>}
+      {achieved.map((t, i) => card(t, pending.length + i))}
+    </section>
+  );
+}
+
+/* =========================================================================
+   Composer — floating input with predictive cue pills
+   ========================================================================= */
+let measureCtx = null;
+function Composer({ dayKey, today, learned, onAdd }) {
+  const [text, setText] = useState('');
+  const [time, setTime] = useState(null);
+  const [repeat, setRepeat] = useState(null);
+  const [catOverride, setCatOverride] = useState(null);
+  const [showOpts, setShowOpts] = useState(false);
+  const [hl, setHl] = useState(0);
+  const [caretX, setCaretX] = useState(0);
+  const [hideCues, setHideCues] = useState(false);
+  const inputRef = useRef(), barRef = useRef(), addRef = useRef(), trayRef = useRef(), wrapRef = useRef();
+  const [trayLeft, setTrayLeft] = useState(0);
+
+  const cues = useMemo(() => (hideCues ? [] : suggest(text, learned)), [text, learned, hideCues]);
+  const cat = catOverride || inferCat(text, learned);
+  useEffect(() => setHl(0), [text]);
+
+  const updateCaret = () => {
+    const el = inputRef.current; if (!el) return;
+    try {
+      measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
+      const cs = getComputedStyle(el);
+      measureCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const w = measureCtx.measureText(el.value.slice(0, el.selectionStart ?? el.value.length)).width;
+      setCaretX(el.offsetLeft + parseFloat(cs.paddingLeft) + w - el.scrollLeft);
+    } catch (e) {}
+  };
+  useLayoutEffect(() => {
+    if (!trayRef.current || !wrapRef.current) return;
+    const max = wrapRef.current.offsetWidth - trayRef.current.offsetWidth - 4;
+    setTrayLeft(Math.max(4, Math.min(caretX - 22, max)));
+  }, [caretX, cues.length, text]);
+
+  const animate = (el, cls) => { if (!el || REDUCED) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+
+  const accept = c => {
+    setText(c.label); setCatOverride(c.cat); setHideCues(true);
+    animate(barRef.current, 'snap');
+    requestAnimationFrame(() => { const el = inputRef.current; if (el) { el.focus(); el.setSelectionRange(c.label.length, c.label.length); updateCaret(); } });
+  };
+  const submit = () => {
+    const v = text.trim();
+    if (!v) { animate(barRef.current, 'shake'); inputRef.current?.focus(); return; }
+    onAdd({ text: v, cat, time, repeat });
+    setText(''); setTime(null); setRepeat(null); setCatOverride(null); setHideCues(false); setShowOpts(false);
+    animate(addRef.current, 'pop');
+    inputRef.current?.focus();
+  };
+  const onKey = e => {
+    if (e.key === 'Tab' && cues.length && !e.shiftKey) { e.preventDefault(); accept(cues[hl]); }
+    else if (e.key === 'ArrowDown' && cues.length) { e.preventDefault(); setHl(h => (h + 1) % cues.length); }
+    else if (e.key === 'ArrowUp' && cues.length) { e.preventDefault(); setHl(h => (h - 1 + cues.length) % cues.length); }
+    else if (e.key === 'Enter') { e.preventDefault(); submit(); }
+    else if (e.key === 'Escape') { if (cues.length) setHideCues(true); else setShowOpts(false); }
+  };
+  const nextHour = () => { const d = new Date(Date.now() + 3600e3); d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5); return `${pad(d.getHours() % 24)}:${pad(d.getMinutes() % 60)}`; };
+  const diff = diffDays(dayKey, today);
+  const placeholder = diff === 0 ? "Add to today's flow…" : diff < 0 ? `Log something for ${relLabel(dayKey, today)}…` : `Plan for ${relLabel(dayKey, today)}…`;
+  // Hidden cues reappear as soon as the user keeps typing beyond the accepted text
+  const onChange = e => { setText(e.target.value); setHideCues(false); if (!e.target.value) setCatOverride(null); };
+
+  return (
+    <div className="composer-wrap">
+      <div className="composer" ref={wrapRef}>
+        {cues.length > 0 && (
+          <div className="tray" ref={trayRef} style={{ left: trayLeft }} role="listbox" aria-label="Suggestions">
+            {cues.map((c, i) => (
+              <button key={c.label} className={`cue ${i === hl ? 'hl' : ''}`} style={{ animationDelay: `${i * 45}ms` }} role="option" aria-selected={i === hl}
+                onMouseDown={e => e.preventDefault()} onClick={() => accept(c)}>
+                <span className="cd" style={dotStyle(c.cat)} />
+                <span className="txt">{c.label}</span>
+                {c.learned && c.count > 0 && <span className="yours">×{c.count}</span>}
+                {i === hl && <span className="k">Tab</span>}
+              </button>
+            ))}
+          </div>
+        )}
+        {showOpts && (
+          <div className="opts">
+            <div className="inner">
+              <div>
+                <div className="lab">Time & reminder</div>
+                <div className="quick">
+                  <input className="time-input" type="time" value={time || ''} onChange={e => setTime(e.target.value || null)} aria-label="Time" />
+                  {diff === 0 && <button className="small-btn" onClick={() => setTime(nextHour())}>In 1 hr</button>}
+                  <button className="small-btn" onClick={() => setTime('09:00')}>9:00 AM</button>
+                  <button className="small-btn" onClick={() => setTime('18:00')}>6:00 PM</button>
+                  {time && <button className="small-btn" onClick={() => setTime(null)}>Clear</button>}
+                </div>
+              </div>
+              <div>
+                <div className="lab">Repeat</div>
+                <div className="quick"><RepeatPicker value={repeat} onChange={setRepeat} /></div>
+              </div>
+            </div>
+          </div>
+        )}
+        <div className="bar" ref={barRef} onAnimationEnd={e => e.currentTarget.classList.remove('snap', 'shake')}>
+          <button className="opt" onClick={() => { const c = CAT_ORDER[(CAT_ORDER.indexOf(cat) + 1) % CAT_ORDER.length]; setCatOverride(c); }}
+            aria-label={`Category: ${CATS[cat].name}. Tap to change`} title={CATS[cat].name}>
+            <i key={cat} style={{ width: 12, height: 12, borderRadius: '50%', display: 'block', animation: REDUCED ? 'none' : 'dotPop .45s var(--spring)', ...dotStyle(cat) }} />
+          </button>
+          <input ref={inputRef} className="main" value={text} placeholder={placeholder} onChange={onChange} onKeyDown={onKey}
+            onKeyUp={updateCaret} onClick={updateCaret} onSelect={updateCaret} onInput={updateCaret}
+            onBlur={() => setTimeout(() => setHideCues(true), 120)} onFocus={() => setHideCues(false)}
+            aria-label="New task" autoComplete="off" enterKeyHint="done" />
+          <button className={`opt ${showOpts ? 'on' : ''}`} onClick={() => setShowOpts(s => !s)} aria-label="Time & repeat options" aria-expanded={showOpts}>
+            <Ico.clock />{(time || repeat) && <span className="tag" />}
+          </button>
+          <button ref={addRef} className="add" onClick={submit} aria-label="Add task" onAnimationEnd={e => e.currentTarget.classList.remove('pop')}>
+            <Ico.plus />
+          </button>
+        </div>
+        <p className="ctx">
+          {time || repeat ? <>{time ? fmtTime(time) : ''}{time && repeat ? ' · ' : ''}{repeat ? `Repeats ${repeatLabel(repeat).toLowerCase()}` : ''}</>
+            : <><span style={{ fontWeight: 600 }}>Enter</span> to add · <span style={{ fontWeight: 600 }}>Tab</span> accepts a cue · <span style={{ fontWeight: 600 }}>← →</span> switch days</>}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* =========================================================================
+   Overlay wrapper with exit animation
+   ========================================================================= */
+function useClosable(open, ms = 320) {
+  const [render, setRender] = useState(open);
+  const [closing, setClosing] = useState(false);
+  useEffect(() => {
+    if (open) { setRender(true); setClosing(false); }
+    else if (render) { setClosing(true); const t = setTimeout(() => { setRender(false); setClosing(false); }, ms); return () => clearTimeout(t); }
+  }, [open]);
+  useEffect(() => {
+    if (!render) return;
+    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [render]);
+  return [render, closing];
+}
+
+/* =========================================================================
+   Past Logs drawer
+   ========================================================================= */
+function PastLogs({ open, onClose, data, today, onJump }) {
+  const [render, closing] = useClosable(open);
+  if (!render) return null;
+  const days = data.days;
+  const keys = Object.keys(days).filter(k => k <= today && days[k].length).sort().reverse();
+  const totalDone = keys.reduce((s, k) => s + days[k].filter(t => t.done).length, 0);
+  const rates = keys.map(k => days[k].filter(t => t.done).length / days[k].length);
+  const avg = rates.length ? Math.round((rates.reduce((a, b) => a + b, 0) / rates.length) * 100) : 0;
+  const streak = dayStreak(days, today);
+  const last14 = Array.from({ length: 14 }, (_, i) => addDays(today, i - 13));
+  const habits = Object.values(data.habits).map(h => ({ h, s: habitStreak(data, h, today) })).sort((a, b) => b.s - a.s);
+
+  return (
+    <>
+      <div className={`scrim ${closing ? 'out' : ''}`} onClick={onClose} />
+      <aside className={`drawer ${closing ? 'out' : ''}`} role="dialog" aria-modal="true" aria-label="Past logs">
+        <div className="d-head">
+          <h2>Past Logs</h2>
+          <button className="icon-btn" onClick={onClose} aria-label="Close"><Ico.x /></button>
+        </div>
+        <div className="d-body">
+          <div className="stats">
+            <div className="stat" style={{ animationDelay: '60ms' }}><b>{streak}</b><span>day streak</span></div>
+            <div className="stat" style={{ animationDelay: '110ms' }}><b>{totalDone}</b><span>achieved</span></div>
+            <div className="stat" style={{ animationDelay: '160ms' }}><b>{avg}%</b><span>avg. per day</span></div>
+          </div>
+          <div className="spark" aria-label="Completion over the last 14 days">
+            {last14.map((k, i) => {
+              const l = days[k] || []; const r = l.length ? l.filter(t => t.done).length / l.length : 0;
+              return <i key={k} className={k === today ? 'today' : r > 0 ? 'hit' : ''} style={{ height: `${Math.max(6, r * 100)}%`, animationDelay: `${180 + i * 30}ms` }} title={`${shortDate(k)} · ${Math.round(r * 100)}%`} />;
+            })}
+          </div>
+
+          {habits.length > 0 && (
+            <div className="blk">
+              <h3>Habit streaks</h3>
+              {habits.map(({ h, s }, i) => (
+                <div className="habit-row" key={h.id} style={{ animationDelay: `${220 + i * 50}ms` }}>
+                  <i style={{ width: 10, height: 10, borderRadius: '50%', flex: 'none', ...dotStyle(h.cat) }} />
+                  <div className="t">{h.text}<div className="s">{repeatLabel(h.repeat)}</div></div>
+                  <span className="streak">🔥 {s}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="blk">
+            <h3>Every day, kept</h3>
+            {keys.length === 0 && <p className="muted-note">Your history will build up here as you go.</p>}
+            {keys.map((k, i) => {
+              const l = days[k]; const d = l.filter(t => t.done); const r = d.length / l.length;
+              return (
+                <div className="log" key={k} style={{ animationDelay: `${Math.min(i, 12) * 45 + 240}ms` }}>
+                  <div className="log-top">
+                    <b>{relLabel(k, today)}{Math.abs(diffDays(k, today)) <= 2 ? <span style={{ color: '#857065', fontWeight: 400 }}> · {shortDate(k)}</span> : ''}</b>
+                    <span className="r">{d.length} of {l.length} · {Math.round(r * 100)}%</span>
+                  </div>
+                  <div className="bar-track"><div className={`bar-fill ${r === 1 ? 'full' : ''}`} style={{ width: `${r * 100}%`, animationDelay: `${Math.min(i, 12) * 45 + 320}ms` }} /></div>
+                  {d.length > 0 ? (
+                    <div className="done-list">{d.map(t => <span className="done-chip" key={t.id}><Ico.check size={13} />{t.text}</span>)}</div>
+                  ) : <p className="muted-note" style={{ padding: 0 }}>Nothing ticked off — that's okay.</p>}
+                  <button className="small-btn open" onClick={() => onJump(k)}>Open day</button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+/* =========================================================================
+   Settings sheet
+   ========================================================================= */
+function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toast, today }) {
+  const [render, closing] = useClosable(open);
+  const [pendingImport, setPendingImport] = useState(null);
+  const [leaving, setLeaving] = useState({});
+  const fileRef = useRef();
+  if (!render) return null;
+
+  const learned = Object.entries(data.learned).sort((a, b) => b[1].count - a[1].count);
+  const habits = Object.values(data.habits);
+  const removeCue = k => {
+    setLeaving(l => ({ ...l, [k]: true }));
+    setTimeout(() => {
+      setData(d => { const n = { ...d.learned }; delete n[k]; return { ...d, learned: n }; });
+      setLeaving(l => { const n = { ...l }; delete n[k]; return n; });
+    }, 240);
+  };
+  const stopHabit = id => setData(d => {
+    const habits = { ...d.habits }; delete habits[id];
+    const days = {};
+    for (const [k, l] of Object.entries(d.days)) days[k] = k > today ? l.filter(t => !(t.habitId === id && !t.done)) : l;
+    return { ...d, habits, days };
+  });
+  const exportData = () => {
+    const blob = new Blob([JSON.stringify({ app: 'DayFlow', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `dayflow-backup-${keyOf()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('Backup downloaded');
+  };
+  const pickFile = e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try { const d = sanitize(JSON.parse(r.result)); setPendingImport(d); }
+      catch (err) { toast('That file doesn’t look like a DayFlow backup'); }
+    };
+    r.readAsText(f);
+  };
+
+  return (
+    <>
+      <div className={`scrim ${closing ? 'out' : ''}`} onClick={onClose} />
+      <div className={`sheet ${closing ? 'out' : ''}`} role="dialog" aria-modal="true" aria-label="Settings">
+        <div className="d-head">
+          <h2>Settings</h2>
+          <button className="icon-btn" onClick={onClose} aria-label="Close"><Ico.x /></button>
+        </div>
+        <div className="d-body">
+          <div className="set-row">
+            <div><div className="t">Browser notifications</div><div className="s">Alerts for task times while DayFlow is open</div></div>
+            <button className={`toggle ${notifyOn ? 'on' : ''}`} onClick={onToggleNotify} role="switch" aria-checked={notifyOn} aria-label="Browser notifications" />
+          </div>
+
+          <div className="blk">
+            <h3>Data safety</h3>
+            <div className="set-row">
+              <div><div className="t">Export</div><div className="s">Download every day, habit and cue as JSON</div></div>
+              <button className="small-btn primary" onClick={exportData}><span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Ico.download size={16} />Export</span></button>
+            </div>
+            <div className="set-row" style={{ flexWrap: 'wrap' }}>
+              <div><div className="t">Import</div><div className="s">Restore from a DayFlow backup file</div></div>
+              <button className="small-btn" onClick={() => fileRef.current.click()}><span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Ico.upload size={16} />Import</span></button>
+              <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={pickFile} />
+              {pendingImport && (
+                <div className="confirm" style={{ padding: '10px 0 0', width: '100%' }}>
+                  <span>Replace current data with {Object.keys(pendingImport.days).length} days, {Object.keys(pendingImport.habits).length} habits and {Object.keys(pendingImport.learned).length} cues from this backup?</span>
+                  <button className="small-btn" onClick={() => setPendingImport(null)}>Cancel</button>
+                  <button className="small-btn ink" onClick={() => { setData({ ...pendingImport, notify: data.notify, lastSeen: Date.now() }); setPendingImport(null); toast('Backup restored'); }}>Replace</button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="blk">
+            <h3>Habits</h3>
+            {habits.length === 0 && <p className="muted-note">No habits yet. Set any task to repeat from its card.</p>}
+            {habits.map(h => (
+              <div className="habit-row" key={h.id}>
+                <i style={{ width: 10, height: 10, borderRadius: '50%', flex: 'none', ...dotStyle(h.cat) }} />
+                <div className="t">{h.text}<div className="s">{repeatLabel(h.repeat)} · since {shortDate(h.start)}</div></div>
+                <button className="small-btn" onClick={() => stopHabit(h.id)}>Stop</button>
+              </div>
+            ))}
+          </div>
+
+          <div className="blk">
+            <h3>Learned cues</h3>
+            {learned.length === 0 ? <p className="muted-note">Cues you type will be learned and show up here.</p> : (
+              <div className="cue-list">
+                {learned.map(([k, l]) => (
+                  <span className={`cue-chip ${leaving[k] ? 'out' : ''}`} key={k}>
+                    <i style={{ width: 8, height: 8, borderRadius: '50%', ...dotStyle(l.cat) }} />
+                    {l.label}<span className="n">×{l.count}</span>
+                    <button onClick={() => removeCue(k)} aria-label={`Forget ${l.label}`}><Ico.x size={14} /></button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* =========================================================================
+   Banners (reminders) & toasts
+   ========================================================================= */
+function Banner({ b, onClose, onDone }) {
+  const [out, setOut] = useState(false);
+  const close = () => { setOut(true); setTimeout(onClose, 280); };
+  useEffect(() => { const t = setTimeout(close, b.missed ? 30000 : 15000); return () => clearTimeout(t); }, []);
+  return (
+    <div className={`banner ${out ? 'out' : ''}`} role="alert">
+      <div className="bell"><Ico.bell size={20} /></div>
+      <div className="bt">
+        {b.missed ? (
+          <>
+            <b>While you were away</b>
+            <span>{b.items.length} reminder{b.items.length > 1 ? 's' : ''} passed since your last visit</span>
+            <ul>{b.items.slice(0, 5).map(it => <li key={it.id}><em>{relLabel(it.dayKey, keyOf())}, {fmtTime(it.time)}</em>{it.text}</li>)}</ul>
+            {b.items.length > 5 && <span>+{b.items.length - 5} more</span>}
+            <div className="acts"><button className="p" onClick={close}>Got it</button></div>
+          </>
+        ) : (
+          <>
+            <b>{b.text}</b>
+            <span>It's {fmtTime(b.time)} — time for this one.</span>
+            <div className="acts">
+              <button className="p" onClick={() => { onDone(b); close(); }}>Mark achieved</button>
+              <button onClick={close}>Dismiss</button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Toast({ t, onClose }) {
+  const [out, setOut] = useState(false);
+  const close = () => { setOut(true); setTimeout(() => onClose(t.id), 240); };
+  useEffect(() => { const x = setTimeout(close, t.ms); return () => clearTimeout(x); }, []);
+  return (
+    <div className={`toast ${out ? 'out' : ''}`} role="status">
+      <span className="msg">{t.text}</span>
+      {t.action && <button onClick={() => { t.action.fn(); close(); }}>{t.action.label}</button>}
+      {t.action && <span className="timer" style={{ animationDuration: `${t.ms}ms` }} />}
+    </div>
+  );
+}
+
+/* =========================================================================
+   App
+   ========================================================================= */
+function App() {
+  const [today, setToday] = useState(keyOf());
+  const [data, setData] = useState(() => loadData() || seedData(keyOf()));
+  const [selected, setSelected] = useState(today);
+  const [dir, setDir] = useState('none');
+  const [now, setNow] = useState(Date.now());
+  const [bursts, setBursts] = useState([]);
+  const [banners, setBanners] = useState([]);
+  const [toasts, setToasts] = useState([]);
+  const [logsOpen, setLogsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [perm, setPerm] = useState(() => ('Notification' in window ? Notification.permission : 'unsupported'));
+  const lastSeen = useRef(data.lastSeen);       // last time the app was open (from the previous session)
+  const sessionStart = useRef(Date.now());
+  const missedBuf = useRef([]);
+  const dataRef = useRef(data); dataRef.current = data;
+
+  // persist
+  useEffect(() => { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} }, [data]);
+  // keep lastSeen fresh (every 30s and when leaving)
+  useEffect(() => {
+    const stamp = () => setData(d => ({ ...d, lastSeen: Date.now() }));
+    const id = setInterval(stamp, 30000);
+    const onHide = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...dataRef.current, lastSeen: Date.now() })); } catch (e) {} };
+    window.addEventListener('pagehide', onHide);
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && onHide());
+    stamp();
+    return () => { clearInterval(id); window.removeEventListener('pagehide', onHide); };
+  }, []);
+  // unlock audio on first gesture
+  useEffect(() => { const u = () => unlockAudio(); window.addEventListener('pointerdown', u, { once: true }); window.addEventListener('keydown', u, { once: true }); }, []);
+  // clock
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+
+  // midnight roll-over
+  useEffect(() => {
+    const k = keyOf(new Date(now));
+    if (k !== today) { setSelected(s => (s === today ? k : s)); setToday(k); }
+  }, [now]);
+
+  // habits appear on matching days (only the days the user looks at, plus today)
+  useEffect(() => { setData(d => materialize(materialize(d, today), selected)); }, [today, selected, data.habits]);
+
+  const toast = useCallback((text, action, ms = 2600) => setToasts(t => [...t.slice(-2), { id: uid(), text, action, ms }]), []);
+  const burst = useCallback((x, y) => {
+    const b = makeBurst(x, y);
+    setBursts(s => [...s, b]);
+    setTimeout(() => setBursts(s => s.filter(z => z.id !== b.id)), 1300);
+  }, []);
+
+  /* ---------- actions ---------- */
+  const updateDay = (k, fn) => setData(d => ({ ...d, days: { ...d.days, [k]: fn(d.days[k] || []) } }));
+  const learn = (d, text, cat) => {
+    const k = norm(text); const prev = d.learned[k];
+    return { ...d.learned, [k]: { label: text.trim(), cat, count: (prev ? prev.count : 0) + 1, last: Date.now() } };
+  };
+  const act = {
+    add: ({ text, cat, time, repeat }) => setData(d => {
+      const k = selected;
+      const learned = learn(d, text, cat);
+      const task = { id: uid(), text, cat, time: time || null, done: false, createdAt: Date.now() };
+      let habits = d.habits;
+      if (repeat) {
+        const h = { id: uid(), text, cat, time: time || null, repeat, start: k, skip: [] };
+        habits = { ...habits, [h.id]: h };
+        if (!habitOn(h, k)) return { ...d, learned, habits }; // will appear on the next matching day
+        task.habitId = h.id;
+      }
+      return { ...d, learned, habits, days: { ...d.days, [k]: [...(d.days[k] || []), task] } };
+    }),
+    toggle: (k, id) => {
+      const t = (dataRef.current.days[k] || []).find(x => x.id === id);
+      if (!t) return;
+      const done = !t.done;
+      updateDay(k, l => l.map(x => (x.id === id ? { ...x, done, doneAt: done ? Date.now() : null } : x)));
+      if (done) toast(`Achieved “${t.text}”`, { label: 'Undo', fn: () => updateDay(k, l => l.map(x => (x.id === id ? { ...x, done: false, doneAt: null } : x))) }, 4000);
+    },
+    update: (k, id, patch) => setData(d => {
+      const list = d.days[k] || []; const t = list.find(x => x.id === id); if (!t) return d;
+      let habits = d.habits;
+      if (t.habitId && habits[t.habitId]) {
+        const hp = {}; ['text', 'cat', 'time'].forEach(f => f in patch && (hp[f] = patch[f]));
+        if (Object.keys(hp).length) habits = { ...habits, [t.habitId]: { ...habits[t.habitId], ...hp } };
+      }
+      const learned = patch.text ? learn(d, patch.text, patch.cat || t.cat) : d.learned;
+      return { ...d, habits, learned, days: { ...d.days, [k]: list.map(x => (x.id === id ? { ...x, ...patch } : x)) } };
+    }),
+    remove: (k, id) => setData(d => {
+      const t = (d.days[k] || []).find(x => x.id === id); if (!t) return d;
+      let habits = d.habits;
+      if (t.habitId && habits[t.habitId]) { const h = habits[t.habitId]; habits = { ...habits, [h.id]: { ...h, skip: [...(h.skip || []), k] } }; }
+      return { ...d, habits, days: { ...d.days, [k]: d.days[k].filter(x => x.id !== id) } };
+    }),
+    reorder: (k, ids) => updateDay(k, l => [...ids.map(id => l.find(t => t.id === id)).filter(Boolean), ...l.filter(t => !ids.includes(t.id))]),
+    moveToToday: (k, id) => {
+      setData(d => {
+        const t = (d.days[k] || []).find(x => x.id === id); if (!t) return d;
+        return { ...d, days: { ...d.days, [k]: d.days[k].filter(x => x.id !== id), [today]: [...(d.days[today] || []), { ...t, reminded: false, movedFrom: k }] } };
+      });
+      toast('Moved to today', { label: 'Open', fn: () => goTo(today) }, 3500);
+    },
+    setRepeat: (k, id, repeat) => setData(d => {
+      const list = d.days[k] || []; const t = list.find(x => x.id === id); if (!t) return d;
+      const existing = t.habitId && d.habits[t.habitId];
+      if (!repeat) {
+        if (!existing) return d;
+        const habits = { ...d.habits }; delete habits[t.habitId];
+        const days = {};
+        for (const [dk, l] of Object.entries(d.days)) days[dk] = dk > today ? l.filter(x => !(x.habitId === t.habitId && !x.done)) : l;
+        days[k] = (days[k] || []).map(x => (x.id === id ? { ...x, habitId: undefined } : x));
+        return { ...d, habits, days };
+      }
+      if (existing) return { ...d, habits: { ...d.habits, [existing.id]: { ...existing, repeat } } };
+      const h = { id: uid(), text: t.text, cat: t.cat, time: t.time || null, repeat, start: k, skip: [] };
+      return { ...d, habits: { ...d.habits, [h.id]: h }, days: { ...d.days, [k]: list.map(x => (x.id === id ? { ...x, habitId: h.id } : x)) } };
+    }),
+  };
+
+  const goTo = useCallback(k => {
+    setSelected(cur => { if (k === cur) return cur; setDir(k > cur ? 'next' : 'prev'); return k; });
+  }, []);
+
+  // ← / → keyboard switching (when not typing)
+  useEffect(() => {
+    const onKey = e => {
+      if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+      if (logsOpen || settingsOpen) { if (e.key === 'Escape') { setLogsOpen(false); setSettingsOpen(false); } return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setSelected(s => { setDir('prev'); return addDays(s, -1); }); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setSelected(s => { setDir('next'); return addDays(s, 1); }); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [logsOpen, settingsOpen]);
+
+  /* ---------- reminders: only while open; missed ones are summarised honestly ---------- */
+  const notifyOn = data.notify && perm === 'granted';
+  useEffect(() => {
+    const d = dataRef.current;
+    const fired = [], missed = [], silent = [];
+    for (let i = 0; i < 7; i++) {
+      const k = addDays(today, -i);
+      for (const t of d.days[k] || []) {
+        if (!t.time || t.done || t.reminded) continue;
+        const due = dueAt(k, t.time);
+        if (due > now) continue;
+        if (due >= sessionStart.current - 2000) fired.push({ k, t });
+        else if (lastSeen.current && due > lastSeen.current) missed.push({ k, t });
+        else silent.push({ k, t });
+      }
+    }
+    if (!fired.length && !missed.length && !silent.length) return;
+    const ids = new Set([...fired, ...missed, ...silent].map(x => x.t.id));
+    setData(dd => {
+      const days = { ...dd.days };
+      for (let i = 0; i < 7; i++) { const k = addDays(today, -i); if (days[k]) days[k] = days[k].map(t => (ids.has(t.id) ? { ...t, reminded: true } : t)); }
+      return { ...dd, days };
+    });
+    for (const { k, t } of fired) {
+      setBanners(b => [...b, { id: uid(), taskId: t.id, dayKey: k, text: t.text, time: t.time }]);
+      chime();
+      if (notifyOn) { try { new Notification(`DayFlow · ${fmtTime(t.time)}`, { body: t.text, tag: t.id }); } catch (e) {} }
+    }
+    if (missed.length) {
+      missedBuf.current.push(...missed.map(({ k, t }) => ({ id: t.id, dayKey: k, text: t.text, time: t.time })));
+      setBanners(b => [...b.filter(x => !x.missed), { id: 'missed', missed: true, items: [...missedBuf.current] }]);
+    }
+  }, [now, today]);
+
+  const toggleNotify = async () => {
+    if (perm === 'unsupported') return toast('Notifications aren’t supported in this browser');
+    if (notifyOn) return setData(d => ({ ...d, notify: false }));
+    let p = perm;
+    if (p === 'default') { try { p = await Notification.requestPermission(); } catch (e) {} setPerm(p); }
+    if (p === 'granted') { setData(d => ({ ...d, notify: true })); toast('Reminders will also pop up as notifications'); }
+    else toast('Notifications are blocked — enable them in browser settings');
+  };
+
+  const tasks = data.days[selected] || [];
+  const streak = useMemo(() => dayStreak(data.days, today), [data.days, today]);
+
+  return (
+    <div className="app">
+      <header className="top">
+        <div className="brand">
+          <div className="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDFB" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+          <div style={{ minWidth: 0 }}>
+            <h1>DayFlow</h1>
+            <p>{longDate(today)}</p>
+          </div>
+        </div>
+        <div className="top-actions">
+          {streak > 0 && <span className="streak-chip" title="Days in a row with something achieved">🔥 {streak}</span>}
+          <button className="pill-btn" onClick={() => setLogsOpen(true)} aria-label="Past logs"><Ico.book size={18} /><span className="lbl">Past Logs</span></button>
+          <button className="icon-btn" onClick={() => setSettingsOpen(true)} aria-label="Settings"><Ico.gear /></button>
+        </div>
+      </header>
+
+      <DaySwitcher today={today} selected={selected} onSelect={goTo} />
+
+      <div className="viewport">
+        <DayPanel key={selected} dayKey={selected} today={today} tasks={tasks} habits={data.habits} data={data} now={now} dir={dir}
+          act={act} burst={burst} onSwipe={n => goTo(addDays(selected, n))} />
+      </div>
+
+      <Composer dayKey={selected} today={today} learned={data.learned} onAdd={act.add} />
+
+      <PastLogs open={logsOpen} onClose={() => setLogsOpen(false)} data={data} today={today} onJump={k => { setLogsOpen(false); goTo(k); }} />
+      <Settings open={settingsOpen} onClose={() => setSettingsOpen(false)} data={data} setData={setData} notifyOn={notifyOn} onToggleNotify={toggleNotify} toast={toast} today={today} />
+
+      <div className="banners">
+        {banners.map(b => (
+          <Banner key={b.id} b={b}
+            onClose={() => { setBanners(s => s.filter(x => x.id !== b.id)); if (b.missed) missedBuf.current = []; }}
+            onDone={x => { const t = (dataRef.current.days[x.dayKey] || []).find(y => y.id === x.taskId); if (t && !t.done) act.toggle(x.dayKey, x.taskId); }} />
+        ))}
+      </div>
+      <div className="toasts">{toasts.map(t => <Toast key={t.id} t={t} onClose={id => setToasts(s => s.filter(x => x.id !== id))} />)}</div>
+      <Confetti bursts={bursts} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
