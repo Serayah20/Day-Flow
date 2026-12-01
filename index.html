@@ -142,7 +142,7 @@ h1,h2,h3,p{margin:0}
 .box svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s var(--ease) .08s}
 .box.on{background:var(--cocoa);border-color:var(--cocoa);transform:scale(1.08);animation:boxPop .45s var(--spring)}
 .box.on svg path{stroke-dashoffset:0}
-.body{flex:1;min-width:0;padding:10px 4px 6px}
+.body{flex:1;min-width:0;padding:11px 4px 6px}
 .title-line{display:flex;align-items:flex-start;gap:10px}
 .dot{width:44px;height:44px;margin:-13px -14px -13px -12px;flex:none;display:grid;place-items:center;border-radius:12px}
 .dot i{width:10px;height:10px;border-radius:50%;display:block;transition:background .3s,transform .45s var(--spring)}
@@ -175,7 +175,7 @@ h1,h2,h3,p{margin:0}
 .expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--spring)}
 .expand.open{grid-template-rows:1fr}
 .expand>div{min-height:0;overflow:hidden}
-.drawer-in{padding:4px 14px 14px 50px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drawer-in{padding:4px 14px 14px 98px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg{display:inline-flex;background:var(--almond);border-radius:13px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{min-height:38px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mocha);transition:background .25s,color .25s,transform .3s var(--spring)}
 .seg button.on{background:var(--card);color:var(--sienna);box-shadow:0 4px 12px -4px rgba(201,111,79,.45);animation:chipPop .4s var(--spring)}
@@ -189,7 +189,7 @@ h1,h2,h3,p{margin:0}
 .small-btn.primary{background:var(--grad);color:var(--card);box-shadow:var(--glow)}
 .small-btn.primary:hover{box-shadow:var(--glow-lg)}
 .small-btn.ink{background:var(--ink);color:var(--card)}
-.confirm{padding:2px 14px 14px 50px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--mocha)}
+.confirm{padding:2px 14px 14px 98px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--mocha)}
 .confirm span{flex:1 0 100%;margin-bottom:2px}
 
 .empty{text-align:center;padding:34px 20px 10px;color:var(--mocha);animation:fadeUp .6s var(--ease) both}
@@ -321,7 +321,234 @@ h1,h2,h3,p{margin:0}
 .fx i{position:absolute;display:block;animation:burst var(--t,.9s) cubic-bezier(.12,.75,.3,1) forwards}
 .fx .halo{position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid var(--gold);transform:translate(-50%,-50%);animation:halo .7s var(--ease) forwards}
 
+
+/* ---------- animated task illustrations ---------- */
+.ticon{--ink:#3B2B23;--a:#F2D7A7;--b:#E8997B;--iv:#FFFDFB;--dk:#2E211B;--tile:rgba(242,215,167,.3);background:var(--tile);display:grid;place-items:center;flex:none;position:relative;transition:background .4s}
+.ticon svg{overflow:visible;display:block}
+.ticon .st{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ticon .st-a{fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ticon .st-b{fill:none;stroke:var(--b);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ticon .stroke{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ticon .fa{fill:var(--a)}.ticon .fb{fill:var(--b)}.ticon .fi{fill:var(--ink)}.ticon .fv{fill:var(--iv)}.ticon .fd{fill:var(--dk)}
+.ticon .main{transform-origin:22px 22px}
+.ticon .spk,.ticon .z,.ticon .star,.ticon .glow,.ticon .td,.ticon .cspk path{transform-box:fill-box;transform-origin:center}
+.ticon .w{transform-box:fill-box;transform-origin:left bottom}
+.ticon .cspk path{opacity:0}
+.ticon.morph{animation:morph .42s var(--spring)}
+.k-run{--a:#A3A57C;--tile:rgba(163,165,124,.24)}
+.k-gym{--a:#8C5C6B;--b:#A3A57C;--tile:rgba(140,92,107,.14)}
+.k-cook{--a:#C96F4F;--b:#857065;--tile:rgba(201,111,79,.14)}
+.k-read{--a:#F2D7A7;--b:#8C5C6B;--tile:rgba(140,92,107,.13)}
+.k-video{--a:#D8A39D;--b:#C96F4F;--tile:rgba(216,163,157,.26)}
+.k-write{--a:#F2D7A7;--b:#D8A39D;--tile:rgba(216,163,157,.2)}
+.k-code{--a:#E8997B;--b:#F2D7A7;--tile:rgba(201,111,79,.13)}
+.k-water{--a:#D8A39D;--b:#E8997B;--tile:rgba(243,213,206,.55)}
+.k-sleep{--a:#F2D7A7;--b:#8C5C6B;--tile:rgba(140,92,107,.15)}
+.k-clean{--a:#F2D7A7;--b:#E8997B;--tile:rgba(242,215,167,.36)}
+.k-calm{--a:#E8997B;--b:#F2D7A7;--iv:#F3D5CE;--tile:rgba(242,215,167,.36)}
+.k-call{--a:#A3A57C;--b:#C96F4F;--tile:rgba(163,165,124,.2)}
+.k-star{--a:#F2D7A7;--b:#C96F4F;--tile:rgba(242,215,167,.4)}
+.ticon.done{--ink:#A87C63;--a:rgba(168,124,99,.22);--b:#A87C63;--iv:#FFFDFB;--dk:rgba(168,124,99,.3);--tile:rgba(255,253,251,.75)}
+
+/* runner */
+.k-run .a1,.k-run .a2{transform-origin:23px 15.5px}
+.k-run .l1,.k-run .l2{transform-origin:20.5px 24px}
+.k-run .rib-l{transform-origin:31px 19px}.k-run .rib-r{transform-origin:42px 19px}
+.k-run .ribbon{opacity:0}
+.live.k-run .a1,.live.k-run .l2{animation:swing .55s ease-in-out infinite alternate}
+.live.k-run .a2,.live.k-run .l1{animation:swing .55s ease-in-out infinite alternate-reverse}
+.live.k-run .runner{animation:bob .275s ease-in-out infinite alternate}
+.live.k-run .ground{animation:dashMove .55s linear infinite}
+.celebrate.k-run .runner{animation:runIn .55s var(--spring)}
+.celebrate.k-run .ribbon{animation:ribShow 1.4s ease}
+.celebrate.k-run .rib-l{animation:ribL .45s ease-out .3s both}
+.celebrate.k-run .rib-r{animation:ribR .45s ease-out .3s both}
+/* dumbbell */
+.k-gym .shadow{transform-origin:22px 38px}
+.live.k-gym .bell{animation:lift 1.4s cubic-bezier(.45,0,.3,1) infinite}
+.live.k-gym .shadow{animation:shadowS 1.4s cubic-bezier(.45,0,.3,1) infinite}
+/* pot */
+.k-cook .lid{transform-origin:22px 22px}.k-cook .heart{transform-origin:22px 15px;opacity:0}
+.k-cook .steam path{opacity:0}
+.live.k-cook .lid{animation:jiggle 1.8s ease-in-out infinite}
+.live.k-cook .steam path{animation:steam 2.2s ease-in-out infinite}
+.live.k-cook .steam path:nth-child(2){animation-delay:.7s}.live.k-cook .steam path:nth-child(3){animation-delay:1.4s}
+.celebrate.k-cook .lid{animation:lidPop .7s var(--spring)}
+.celebrate.k-cook .heart{animation:heartUp 1.3s ease-out .15s}
+/* book */
+.k-read .lp,.k-read .flip{transform-origin:22px 22px}.k-read .book{transform-origin:22px 30px}
+.live.k-read .flip{animation:flip 3s ease-in-out infinite}
+.done.k-read .flip{display:none}
+.done.k-read .lp{transform:scaleX(0)}
+.done.k-read .book{transform:translateX(-7.5px)}
+.celebrate.k-read .lp{animation:closeBook .4s ease-in}
+.celebrate.k-read .book{animation:bookBounce .55s var(--spring) .38s}
+/* camera */
+.k-video .cam{transform-origin:22px 23px}.k-video .flash{transform-origin:17.5px 23px;opacity:0}
+.live.k-video .rec{animation:blinkHard 1.1s steps(1) infinite}
+.celebrate.k-video .flash{animation:flash .65s ease-out}
+.celebrate.k-video .cam{animation:camBump .5s var(--spring)}
+/* pencil */
+.k-write .squig{stroke-dasharray:40;stroke-dashoffset:0}
+.live.k-write .squig{animation:squig 2.6s ease-in-out infinite}
+.live.k-write .pencil{animation:pencil 2.6s ease-in-out infinite}
+/* laptop */
+.k-code .td{opacity:0}.done.k-code .td{opacity:1}
+.live.k-code .cursor{animation:blinkHard .9s steps(1) infinite}
+.live.k-code .td{animation:typeDot 1.8s ease infinite}
+/* water */
+.k-water .fill{transform:translateY(13px)}
+.live.k-water .fill{animation:fillUp 4s ease-in-out infinite}
+.live.k-water .wave{animation:waveX 1.2s linear infinite}
+/* moon */
+.k-sleep .moon{transform-origin:24px 21px}
+.k-sleep .z{opacity:0;font-weight:700;fill:var(--b)}
+.live.k-sleep .moon{animation:rock 4s ease-in-out infinite}
+.live.k-sleep .z{animation:zz 2.7s ease-in-out infinite}
+/* broom */
+.k-clean .broom{transform-origin:31px 5px}
+.live.k-clean .broom{animation:sweep 1.3s ease-in-out infinite alternate}
+.live.k-clean .spk{animation:twinkle 1.6s ease-in-out infinite}
+/* candle */
+.k-calm .flame{transform-origin:22px 16px}
+.live.k-calm .flame{animation:flicker2 1.2s ease-in-out infinite}
+.live.k-calm .glow{animation:glowP 1.2s ease-in-out infinite alternate}
+/* phone */
+.k-call .phone{transform-origin:22px 20px}
+.live.k-call .w{animation:waveOut 1.4s ease-out infinite}
+.live.k-call .phone{animation:ringPh 2.4s ease-in-out infinite}
+/* star */
+.live.k-star .star{animation:starP 2s ease-in-out infinite}
+/* generic done moment: spin + sparkle */
+.celebrate.gen .main{animation:spinOnce .6s var(--spring)}
+.celebrate .cspk path{animation:spkPop .7s ease-out .3s}
+.celebrate .cspk path:nth-child(2){animation-delay:.4s}.celebrate .cspk path:nth-child(3){animation-delay:.5s}
+
+.ibtn{width:44px;height:44px;flex:none;margin-right:6px;border-radius:14px;display:grid;place-items:center;transition:transform .3s var(--spring)}
+.ibtn:active{transform:scale(.88)}
+.bar .opt.ic{padding:0}
+.bar .opt.ic:hover{background:transparent}
+
+/* ---------- long-press quick actions ---------- */
+.card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.card input{-webkit-user-select:text;user-select:text}
+.card.menu-open{z-index:20}
+.card.bounce{animation:cardBounce .45s var(--spring)!important}
+.qmenu{position:absolute;right:10px;top:10px;z-index:21;background:var(--espresso);border-radius:18px;padding:6px;display:flex;flex-direction:column;min-width:180px;box-shadow:var(--shadow-lg);transform-origin:top right;animation:menuPop .35s var(--spring) both}
+.qmenu button{min-height:44px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;color:var(--canvas);font-weight:600;font-size:14px;text-align:left;transition:background .2s;animation:fadeUp .3s var(--ease) both}
+.qmenu button:nth-child(2){animation-delay:.04s}.qmenu button:nth-child(3){animation-delay:.08s}
+.qmenu button:hover{background:rgba(250,245,240,.1)}
+.qmenu button.danger{color:var(--peach)}
+
+/* ---------- streak flame ---------- */
+.fl{display:inline-block}
+.hot{background:linear-gradient(135deg,rgba(242,215,167,.75),rgba(232,153,123,.38))!important;color:var(--sienna)!important}
+.hot .fl{animation:flame 1s ease-in-out infinite;transform-origin:50% 90%;filter:drop-shadow(0 0 4px rgba(232,153,123,.85))}
+
+/* ---------- greeting ---------- */
+.greet{display:flex;align-items:center;gap:14px;margin:18px 2px 0;animation:fadeUp .45s var(--ease) both}
+.scene{width:84px;height:60px;border-radius:18px;overflow:hidden;flex:none;box-shadow:var(--shadow);border:1px solid var(--line);animation:popIn .45s var(--spring) both}
+.scene svg{display:block;width:100%;height:100%}
+.greet h2{font-size:20px;font-weight:700;letter-spacing:-.035em;line-height:1.15}
+.greet p{font-size:13px;color:var(--mocha);margin-top:2px}
+
+.sc-rays{animation:spin 14s linear infinite}
+.sc-rise{animation:rise 1.2s var(--spring) both}
+.sc-cloud{animation:cloud 14s linear infinite}
+.sc-cloud.c2{animation-duration:20s;animation-delay:-9s}
+.sc-bird{animation:glide 8s linear infinite}
+.sc-bird.b2{animation-duration:11s;animation-delay:-4s}
+.sc-wing{transform-box:fill-box;transform-origin:center;animation:flap .45s ease-in-out infinite alternate}
+.sc-star{transform-box:fill-box;transform-origin:center;animation:twinkle 2.2s ease-in-out infinite}
+.sc-moon{animation:rock 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* ---------- empty state tea ---------- */
+.tea{width:150px;height:112px;margin:0 auto 6px;display:block}
+.tea .stm{opacity:0;animation:steam 2.6s ease-in-out infinite}
+.tea .stm:nth-child(2){animation-delay:.85s}.tea .stm:nth-child(3){animation-delay:1.7s}
+.tea .cup{animation:cupBob 3s ease-in-out infinite}
+.empty h3{text-transform:none}
+
+/* ---------- welcome ---------- */
+.welcome{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(250,245,240,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:fade .35s ease both}
+.welcome.out{animation:welcomeOut .38s var(--ease) forwards}
+.w-card{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 24px 18px;text-align:center;box-shadow:var(--shadow-lg);animation:popIn .5s var(--spring) both}
+.wave-hand{font-size:54px;line-height:1;display:inline-block;transform-origin:70% 80%;animation:waveHand 1.8s ease-in-out infinite}
+.w-card h1{font-size:28px;font-weight:700;letter-spacing:-.045em;margin-top:12px;min-height:38px;word-break:break-word}
+.w-card h1 .lt{display:inline-block;color:var(--sienna);animation:letterPop .4s var(--spring) both}
+.w-card p{color:var(--mocha);margin:6px 0 18px}
+.w-input{width:100%;height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--canvas);padding:0 16px;font-size:17px;font-weight:600;text-align:center;outline:none;transition:border-color .25s,box-shadow .25s}
+.w-input:focus{border-color:var(--peach);box-shadow:0 0 0 4px rgba(232,153,123,.18)}
+.w-go{margin-top:14px;width:100%;height:52px;border-radius:16px;background:var(--grad);color:var(--card);font-weight:700;font-size:16px;box-shadow:var(--glow);transition:transform .3s var(--spring),box-shadow .25s}
+.w-go:hover{box-shadow:var(--glow-lg);transform:translateY(-1px)}
+.w-go:active{transform:scale(.96)}
+.w-skip{margin-top:6px;min-height:44px;padding:0 12px;color:var(--mocha);font-size:13.5px;font-weight:600}
+.name-input{margin-top:8px;width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--canvas);padding:0 12px;font-weight:600;font-size:15px;outline:none;transition:border-color .25s}
+.name-input:focus{border-color:var(--peach)}
+
+/* ---------- day complete ---------- */
+.complete{position:fixed;inset:0;z-index:75;display:grid;place-items:center;padding:20px;background:rgba(46,33,27,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fade .3s ease both;cursor:pointer}
+.complete.out{animation:fadeOut .3s ease forwards}
+.cp-card{background:var(--espresso);color:var(--canvas);border-radius:28px;padding:28px 30px 26px;text-align:center;box-shadow:var(--shadow-lg);animation:cpIn .5s var(--spring) both;max-width:360px;position:relative;overflow:hidden}
+.cp-card::before{content:'';position:absolute;width:220px;height:220px;left:50%;top:-120px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,rgba(232,153,123,.5),rgba(232,153,123,0) 70%)}
+.cp-card>*{position:relative}
+.cp-badge{width:72px;height:72px;margin:0 auto 16px;border-radius:24px;background:var(--grad);color:var(--card);display:grid;place-items:center;box-shadow:var(--glow-lg);animation:badgeSpin .6s var(--spring) .12s both}
+.cp-card .big{font-size:26px;font-weight:700;letter-spacing:-.04em;line-height:1.15}
+.cp-card p{color:rgba(250,245,240,.7);margin-top:8px;font-size:14px}
+
+@media (max-width:520px){.drawer-in,.confirm{padding-left:14px}}
+
 /* ---------- keyframes ---------- */
+@keyframes morph{0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
+@keyframes swing{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+@keyframes bob{to{transform:translateY(-1.6px)}}
+@keyframes dashMove{to{stroke-dashoffset:-9}}
+@keyframes runIn{from{transform:translateX(-8px)}}
+@keyframes ribShow{0%,65%{opacity:1}100%{opacity:0}}
+@keyframes ribL{to{transform:rotate(70deg)}}
+@keyframes ribR{to{transform:rotate(-70deg)}}
+@keyframes lift{0%,100%{transform:translateY(5px)}45%,55%{transform:translateY(-6px)}}
+@keyframes shadowS{0%,100%{transform:scaleX(1);opacity:.25}50%{transform:scaleX(.55);opacity:.08}}
+@keyframes jiggle{0%,58%,100%{transform:none}64%{transform:translateY(-1.5px) rotate(-7deg)}70%{transform:translateY(-1.5px) rotate(7deg)}76%{transform:translateY(-1px) rotate(-4deg)}82%{transform:none}}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes lidPop{0%{transform:none}35%{transform:translateY(-10px) rotate(-18deg)}100%{transform:none}}
+@keyframes heartUp{0%{opacity:0;transform:translateY(6px) scale(.4)}25%{opacity:1;transform:translateY(-2px) scale(1.2)}100%{opacity:0;transform:translateY(-17px) scale(1)}}
+@keyframes flip{0%,55%{transform:scaleX(1);opacity:1}78%{transform:scaleX(-1)}92%{transform:scaleX(-1);opacity:1}100%{transform:scaleX(-1);opacity:0}}
+@keyframes closeBook{from{transform:scaleX(1)}}
+@keyframes bookBounce{0%{transform:none}40%{transform:translate(-4px,-6px) scale(1.08)}100%{transform:translateX(-7.5px)}}
+@keyframes blinkHard{50%{opacity:.12}}
+@keyframes flash{0%{opacity:0;transform:scale(.3)}20%{opacity:1}100%{opacity:0;transform:scale(3.2)}}
+@keyframes camBump{30%{transform:scale(.88)}65%{transform:scale(1.08)}}
+@keyframes squig{0%{stroke-dashoffset:40;opacity:1}70%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pencil{0%{transform:translate(-15px,0)}17%{transform:translate(-8px,-2px)}35%{transform:translate(-1px,1px)}52%{transform:translate(6px,-2px)}70%,90%{transform:translate(13px,0)}100%{transform:translate(-15px,0)}}
+@keyframes typeDot{0%,10%{opacity:0;transform:translateY(1.5px)}25%,70%{opacity:1;transform:none}85%,100%{opacity:0}}
+@keyframes fillUp{0%{transform:translateY(34px)}60%,90%{transform:translateY(13px)}100%{transform:translateY(34px)}}
+@keyframes waveX{from{transform:translateX(0)}to{transform:translateX(22px)}}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,4px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-8px) scale(1.15)}}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes twinkle{0%,100%{transform:scale(.3);opacity:.3}50%{transform:scale(1.15);opacity:1}}
+@keyframes flicker2{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.9,1.1) skewX(5deg)}50%{transform:scale(1.05,.93) skewX(-4deg)}75%{transform:scale(.95,1.06) skewX(3deg)}}
+@keyframes glowP{from{opacity:.3;transform:scale(.85)}to{opacity:.75;transform:scale(1.15)}}
+@keyframes waveOut{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+@keyframes ringPh{0%,68%,100%{transform:none}74%{transform:rotate(-10deg)}80%{transform:rotate(10deg)}86%{transform:rotate(-6deg)}92%{transform:none}}
+@keyframes starP{0%,100%{transform:scale(.9) rotate(0)}50%{transform:scale(1.12) rotate(10deg)}}
+@keyframes spinOnce{from{transform:rotate(-320deg) scale(.5)}}
+@keyframes spkPop{0%{opacity:0;transform:scale(0)}40%{opacity:1;transform:scale(1.35)}100%{opacity:0;transform:scale(.4)}}
+@keyframes cardBounce{0%{transform:scale(1)}30%{transform:scale(.93)}65%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes menuPop{from{opacity:0;transform:scale(.6)}}
+@keyframes flame{0%,100%{transform:scale(1) rotate(-5deg)}25%{transform:scale(1.14,.94) rotate(4deg) translateY(-1px)}50%{transform:scale(.93,1.12) rotate(-2deg)}75%{transform:scale(1.08,1) rotate(6deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(20px)}}
+@keyframes cloud{from{transform:translateX(-36px)}to{transform:translateX(92px)}}
+@keyframes glide{0%{transform:translate(-16px,22px)}50%{transform:translate(38px,13px)}100%{transform:translate(96px,20px)}}
+@keyframes flap{to{transform:scaleY(.35)}}
+@keyframes cupBob{50%{transform:translateY(-2.5px)}}
+@keyframes welcomeOut{to{opacity:0;transform:scale(1.05)}}
+@keyframes waveHand{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}20%{transform:rotate(-8deg)}30%{transform:rotate(18deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+@keyframes letterPop{0%{opacity:0;transform:translateY(12px) scale(.3) rotate(-14deg)}100%{opacity:1;transform:none}}
+@keyframes cpIn{0%{opacity:0;transform:scale(.6) translateY(30px)}100%{opacity:1;transform:none}}
+@keyframes badgeSpin{from{transform:rotate(-180deg) scale(0)}}
 @keyframes logoIn{from{transform:scale(.4) rotate(-30deg);opacity:0}}
 @keyframes popIn{from{transform:scale(.7);opacity:0}}
 @keyframes fade{from{opacity:0}}
@@ -369,6 +596,10 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:.15s!important;transition-timing-function:ease!important}
   .blobs i,.day-head::before{animation:none!important}
+  .ticon *,.scene *,.tea *,.fl,.wave-hand,.card.bounce{animation:none!important}
+  .k-sleep .z{opacity:.8}.k-cook .steam path{opacity:.6}.k-code .td{opacity:1}.tea .stm{opacity:.6}
+  .ticon.morph,.w-card,.cp-card,.cp-badge,.welcome,.greet,.scene,.qmenu,.qmenu button,.w-card h1 .lt{animation:fade .25s ease both!important}
+  .welcome.out,.complete.out{animation:fadeOut .2s ease forwards!important}
   .panel.exit-next,.panel.exit-prev{animation:fadeOut .2s ease forwards!important}
   .card.fresh{animation:fade .25s ease both!important}
   .cat.on,.dows button.on,.seg button.on,.box.on{animation:none!important}
@@ -543,7 +774,7 @@ function inferCat(text, learned) {
    Storage
    ========================================================================= */
 const STORE = 'dayflow:v1';
-const emptyData = () => ({ days: {}, habits: {}, learned: {}, notify: false, lastSeen: null });
+const emptyData = () => ({ days: {}, habits: {}, learned: {}, notify: false, lastSeen: null, name: null, welcomed: false, sound: false });
 function loadData() {
   try {
     const raw = localStorage.getItem(STORE);
@@ -561,6 +792,9 @@ function sanitize(p) {
   if (src.learned && typeof src.learned === 'object') d.learned = src.learned;
   d.notify = !!src.notify;
   d.lastSeen = typeof src.lastSeen === 'number' ? src.lastSeen : null;
+  d.name = typeof src.name === 'string' && src.name.trim() ? src.name.trim().slice(0, 30) : null;
+  d.welcomed = !!src.welcomed || !!d.name;
+  d.sound = !!src.sound;
   return d;
 }
 function seedData(today) {
@@ -638,6 +872,26 @@ function chime() {
     });
   } catch (e) {}
 }
+const SOUND = { on: false };
+function tone(freq, at, dur, o = {}) {
+  try {
+    unlockAudio(); if (!actx) return;
+    const t = actx.currentTime + at;
+    const osc = actx.createOscillator(), g = actx.createGain();
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + dur * 0.6);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(o.vol || 0.12, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g).connect(actx.destination); osc.start(t); osc.stop(t + dur + 0.05);
+  } catch (e) {}
+}
+const sfx = {
+  pop: (force) => { if (!SOUND.on && !force) return; tone(420, 0, 0.16, { type: 'triangle', to: 900, vol: 0.16 }); },
+  tick: () => { if (!SOUND.on) return; tone(1046.5, 0, 0.22, { vol: 0.11 }); tone(1568, 0.09, 0.4, { vol: 0.1 }); },
+  complete: () => { if (!SOUND.on) return; [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * 0.11, 0.5, { vol: 0.1, type: i % 2 ? 'triangle' : 'sine' })); },
+};
 const FX_COLORS = ['#E8997B', '#F3D5CE', '#D9B27C', '#E8997B', '#D9B27C'];
 
 function Confetti({ bursts }) {
@@ -683,6 +937,7 @@ const Ico = {
   book: p => <I {...p}><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5v-15zM4 20.5A2.5 2.5 0 006.5 23H20" /><path d="M8.5 8h7" /></I>,
   gear: p => <I {...p}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" /></I>,
   x: p => <I {...p} d="M6 6l12 12M18 6L6 18" />,
+  edit: p => <I {...p} d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />,
   plus: p => <I {...p} sw={2.2} d="M12 5v14M5 12h14" />,
   trash: p => <I {...p} d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" />,
   repeat: p => <I {...p}><path d="M17 2.5l3 3-3 3" /><path d="M4 11.5v-1a5 5 0 015-5h11M7 21.5l-3-3 3-3" /><path d="M20 12.5v1a5 5 0 01-5 5H4" /></I>,
@@ -693,6 +948,288 @@ const Ico = {
   check: p => <I {...p} sw={2.4} d="M5 12.5l4.5 4.5L19 7.5" />,
   sparkle: p => <I {...p} fill="currentColor" sw={0}><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9-1.9 6.1-1.9-6.1L4 10.5l6.1-1.9z" /><circle cx="19" cy="18.5" r="1.6" /></I>,
 };
+
+
+/* =========================================================================
+   Animated task illustrations (inline SVG + CSS keyframes)
+   ========================================================================= */
+const ICON_RULES = [
+  ['run',   /\b(run|jog|walk|cardio)/],
+  ['gym',   /\b(gym|workout|lift|weights?)/],
+  ['cook',  /\b(cook|meal|prep|food|eat)/],
+  ['read',  /\b(read|book|pages?|study)/],
+  ['video', /\b(vid|film|edit|record|photo|shoot|reel)/],
+  ['write', /\b(content|post|tweet|writ|thread|caption)/],
+  ['code',  /\b(code|coding|build|ship|deploy)/],
+  ['water', /\b(water|drink|hydrat)/],
+  ['sleep', /\b(sleep|nap|rest|bed)/],
+  ['clean', /\b(clean|clearance|tidy|laundry)/],
+  ['calm',  /\b(pray|meditat|journal)/],
+  ['call',  /\b(call|meet|chat)/],
+];
+const CAT_ICON = { fitness: 'gym', content: 'write', build: 'code', study: 'read' };
+function iconFor(text, cat) {
+  const t = (text || '').toLowerCase();
+  for (const [k, re] of ICON_RULES) if (re.test(t)) return k;
+  return CAT_ICON[cat] || 'star';
+}
+const star4 = (cx, cy, r) => `M${cx} ${cy - r}Q${cx} ${cy} ${cx + r} ${cy}Q${cx} ${cy} ${cx} ${cy + r}Q${cx} ${cy} ${cx - r} ${cy}Q${cx} ${cy} ${cx} ${cy - r}Z`;
+const star5 = (cx, cy, R, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return d + 'Z'; };
+
+const ICON_ART = {
+  run: () => <>
+    <path className="ground st" d="M5 38H39" strokeDasharray="4 5" style={{ opacity: .4 }} />
+    <g className="runner">
+      <circle className="fi" cx="24.5" cy="9" r="3.6" />
+      <path className="st" d="M23.5 13.5L20.5 24" style={{ strokeWidth: 2.8 }} />
+      <g className="a1"><path className="st" d="M23 15.5L16.5 20" /></g>
+      <g className="a2"><path className="st" d="M23 15.5L29.5 19.5" /></g>
+      <g className="l1"><path className="st" d="M20.5 24L15 33" /></g>
+      <g className="l2"><path className="st" d="M20.5 24L27 32.5" /></g>
+    </g>
+    <g className="ribbon">
+      <path d="M31 12V37M42 12V37" stroke="#857065" strokeWidth="1.5" strokeLinecap="round" />
+      <path className="rib-l" d="M31 19H36.5" stroke="#C96F4F" strokeWidth="2.6" strokeLinecap="round" />
+      <path className="rib-r" d="M36.5 19H42" stroke="#C96F4F" strokeWidth="2.6" strokeLinecap="round" />
+    </g>
+  </>,
+  gym: () => <>
+    <ellipse className="shadow fi" cx="22" cy="38.5" rx="11" ry="2.2" style={{ opacity: .2 }} />
+    <g className="bell">
+      <path className="st" d="M11 22H33" style={{ strokeWidth: 3 }} />
+      <rect className="fa stroke" x="7.5" y="14" width="5.5" height="16" rx="2" />
+      <rect className="fa stroke" x="31" y="14" width="5.5" height="16" rx="2" />
+      <rect className="fb" x="4" y="17.5" width="3.5" height="9" rx="1.5" />
+      <rect className="fb" x="36.5" y="17.5" width="3.5" height="9" rx="1.5" />
+    </g>
+  </>,
+  cook: () => <>
+    <g className="steam">
+      <path className="st-b" d="M16 14c-2.2-2 2.2-4 0-6.5" />
+      <path className="st-b" d="M22 13c-2.2-2 2.2-4 0-6.5" />
+      <path className="st-b" d="M28 14c-2.2-2 2.2-4 0-6.5" />
+    </g>
+    <path className="fa stroke" d="M9.5 23H34.5V30.5A5.5 5.5 0 0 1 29 36H15A5.5 5.5 0 0 1 9.5 30.5Z" />
+    <path className="st" d="M9.5 26.5H6M34.5 26.5H38" />
+    <g className="lid">
+      <path className="fv stroke" d="M10 22.5C10 17 34 17 34 22.5Z" />
+      <circle className="fi" cx="22" cy="16.6" r="1.9" />
+    </g>
+    <path className="heart" d="M22 18.5c-3-2.5-6.5-5-4.2-7.4 1.4-1.4 3.3-.6 4.2.7.9-1.3 2.8-2.1 4.2-.7 2.3 2.4-1.2 4.9-4.2 7.4z" fill="#C96F4F" />
+  </>,
+  read: () => <g className="book">
+    <path className="fv stroke" d="M22 13C27 10 33 10 37 12V32C33 30 27 30 22 33Z" />
+    <path className="st" d="M26 17H33M26 21H33M26 25H31" style={{ strokeWidth: 1.4, opacity: .45 }} />
+    <g className="lp">
+      <path className="fv stroke" d="M22 13C17 10 11 10 7 12V32C11 30 17 30 22 33Z" />
+      <path className="st" d="M11 17H18M11 21H18M11 25H16" style={{ strokeWidth: 1.4, opacity: .45 }} />
+    </g>
+    <path className="flip fa stroke" d="M22 13.5C26.5 11 32 11 35.5 12.8V31.5C32 30 26.5 30 22 32.5Z" />
+  </g>,
+  video: () => <>
+    <g className="cam">
+      <rect className="fa stroke" x="5" y="14" width="25" height="18" rx="4" />
+      <path className="fa stroke" d="M30 20.5L38.5 15.5V30.5L30 25.5Z" />
+      <circle className="fv stroke" cx="17.5" cy="23" r="4.8" />
+      <circle className="fi" cx="17.5" cy="23" r="1.8" />
+      <circle className="rec fb" cx="10" cy="18.2" r="2.1" />
+    </g>
+    <circle className="flash" cx="17.5" cy="23" r="7" fill="#F2D7A7" />
+  </>,
+  write: () => <>
+    <path className="squig st-b" d="M7 33c2.5-5 4.5-5 7 0s4.5 5 7 0 4.5-5 7 0 4.5 5 7 0" pathLength="40" style={{ strokeWidth: 2.4 }} />
+    <g className="pencil">
+      <path className="fa stroke" d="M23 29L33 12.5L37.5 15.2L27.5 31.7Z" />
+      <path className="fv stroke" d="M23 29L22 34.2L27.5 31.7Z" />
+      <path className="fb" d="M33 12.5L35 9.3L39.5 12L37.5 15.2Z" />
+    </g>
+  </>,
+  code: () => <>
+    <rect className="fd stroke" x="8" y="8" width="28" height="21.5" rx="3" />
+    <path className="st-a" d="M12.5 13l3 2.5-3 2.5" />
+    <rect className="cursor fb" x="17.5" y="16.6" width="5" height="2" rx="1" />
+    <circle className="td fa" cx="14" cy="24" r="1.4" />
+    <circle className="td fa" cx="18.5" cy="24" r="1.4" style={{ animationDelay: '.3s' }} />
+    <circle className="td fa" cx="23" cy="24" r="1.4" style={{ animationDelay: '.6s' }} />
+    <path className="fv stroke" d="M5 30H39L36.5 34.5H7.5Z" />
+  </>,
+  water: id => <>
+    <defs><clipPath id={id}><path d="M12 9H32L29.5 37H14.5Z" /></clipPath></defs>
+    <g clipPath={`url(#${id})`}>
+      <g className="fill"><path className="wave fa" d="M-22 0q5.5-2.5 11 0t11 0t11 0t11 0t11 0t11 0t11 0V40H-22Z" /></g>
+    </g>
+    <path className="st" d="M12 9H32L29.5 37H14.5Z" />
+    <path d="M15.5 13V20" stroke="#FFFDFB" strokeWidth="1.8" strokeLinecap="round" opacity=".85" />
+  </>,
+  sleep: () => <>
+    <path className="moon fa stroke" d="M25 7A14 14 0 1 0 37 29A11 11 0 0 1 25 7Z" />
+    <text className="z" x="28" y="18" fontSize="10">z</text>
+    <text className="z" x="33" y="11.5" fontSize="8.5" style={{ animationDelay: '.9s' }}>z</text>
+    <text className="z" x="37.5" y="5" fontSize="7" style={{ animationDelay: '1.8s' }}>z</text>
+  </>,
+  clean: () => <>
+    <g className="broom">
+      <path d="M31 5L21.5 24" stroke="#A87C63" strokeWidth="2.6" strokeLinecap="round" />
+      <path className="fa stroke" d="M17 23L26 27.5L21.5 38L9 32.5Z" />
+      <path className="st" d="M14 30l-2.5 4M17.5 31.5l-2 4.5M21 33l-1.5 4" style={{ strokeWidth: 1.3, opacity: .6 }} />
+    </g>
+    <path className="spk fb" d={star4(8, 11, 4.5)} />
+    <path className="spk fb" d={star4(37, 19, 3.5)} style={{ animationDelay: '.5s' }} />
+    <path className="spk fb" d={star4(35, 36, 4)} style={{ animationDelay: '1s' }} />
+  </>,
+  calm: () => <>
+    <circle className="glow fb" cx="22" cy="11" r="8.5" style={{ opacity: .5 }} />
+    <path className="flame fa" d="M22 3.5C26 8.5 26.2 12.5 22 16 17.8 12.5 18 8.5 22 3.5Z" />
+    <path className="st" d="M22 16V19.5" />
+    <rect className="fv stroke" x="15.5" y="19.5" width="13" height="17.5" rx="2.5" />
+    <path className="st" d="M15.5 24c2 1.6 4 1.6 6.5 0s4.5-1.6 6.5 0" style={{ strokeWidth: 1.5 }} />
+  </>,
+  call: () => <>
+    <path className="phone fa stroke" d="M14 7.5c1.2 0 2 .7 2.3 1.8l1.2 4.6c.3 1-.1 2-1 2.6l-2.2 1.5c1.6 3.6 4.4 6.4 8 8l1.5-2.2c.6-.9 1.6-1.3 2.6-1l4.6 1.2c1.1.3 1.8 1.1 1.8 2.3v3.2c0 2-1.6 3.6-3.6 3.6C17.6 33.1 8.9 24.4 8.9 13.1V11c0-2 1.6-3.5 3.6-3.5Z" />
+    <path className="w st-b" d="M26 9.5a8 8 0 0 1 7 7" />
+    <path className="w st-b" d="M27 4a13 13 0 0 1 12.5 12.5" style={{ animationDelay: '.35s' }} />
+  </>,
+  star: () => <>
+    <circle className="fb" cx="22" cy="22" r="14" style={{ opacity: .14 }} />
+    <path className="star fa stroke" d={star5(22, 22.5, 13, 6)} />
+  </>,
+};
+const SPECIAL_DONE = new Set(['run', 'cook', 'read', 'video']);
+
+function TaskIcon({ kind, done, celebrate, morph, size = 44 }) {
+  const id = 'i' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const art = (ICON_ART[kind] || ICON_ART.star)(id);
+  const gen = !SPECIAL_DONE.has(kind);
+  return (
+    <span className={`ticon k-${kind} ${done ? 'done' : 'live'} ${celebrate ? 'celebrate' : ''} ${gen ? 'gen' : ''} ${morph ? 'morph' : ''}`}
+      style={{ width: size, height: size, borderRadius: Math.round(size * 0.32) }} aria-hidden="true">
+      <svg viewBox="0 0 44 44" style={{ width: size * 0.82, height: size * 0.82 }}>
+        <g className="main">{art}</g>
+        {gen && <g className="cspk">{[[5, 7, 4], [39, 9, 3.5], [37, 39, 4]].map(([x, y, r], i) => <path key={i} d={star4(x, y, r)} fill={i === 1 ? '#E8997B' : '#D9B27C'} />)}</g>}
+      </svg>
+    </span>
+  );
+}
+
+const Flame = ({ n, chip, title }) => (
+  <span className={`${chip ? 'streak-chip' : 'streak'} ${n >= 3 ? 'hot' : ''}`} title={title}><span className="fl">🔥</span> {n}</span>
+);
+
+/* ---------- greeting scenes ---------- */
+const rays = (cx, cy, r1, r2, color, n = 10) => Array.from({ length: n }, (_, i) => {
+  const a = (Math.PI * 2 * i) / n;
+  return <path key={i} d={`M${(cx + r1 * Math.cos(a)).toFixed(1)} ${(cy + r1 * Math.sin(a)).toFixed(1)}L${(cx + r2 * Math.cos(a)).toFixed(1)} ${(cy + r2 * Math.sin(a)).toFixed(1)}`} stroke={color} strokeWidth="2" strokeLinecap="round" />;
+});
+const cloud = (x, y) => `M${x} ${y}h20a5 5 0 0 0-3.5-8.6 7 7 0 0 0-12.6-2.2A5 5 0 0 0 ${x} ${y}z`;
+const Bird = ({ cls = '' }) => <g className={`sc-bird ${cls}`}><g className="sc-wing"><path d="M0 0q3-3 6 0q3-3 6 0" stroke="#2E211B" fill="none" strokeWidth="1.6" strokeLinecap="round" /></g></g>;
+function Scene({ part, id }) {
+  const sky = stops => <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1">{stops.map(([o, c]) => <stop key={o} offset={o} stopColor={c} />)}</linearGradient></defs>;
+  const svg = kids => <svg viewBox="0 0 80 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{kids}</svg>;
+  if (part === 'morning') return svg(<>
+    {sky([[0, '#F3D5CE'], [1, '#F2D7A7']])}
+    <rect width="80" height="56" fill={`url(#${id})`} />
+    <g className="sc-rise">
+      <g className="sc-rays" style={{ transformOrigin: '40px 40px' }}>{rays(40, 40, 14.5, 20.5, '#E8997B')}</g>
+      <circle cx="40" cy="40" r="10.5" fill="#E8997B" />
+    </g>
+    <path d="M0 45Q18 38 38 44T80 42V56H0Z" fill="#D8A39D" />
+    <path d="M0 51Q24 44 48 50T80 48V56H0Z" fill="#A3A57C" />
+  </>);
+  if (part === 'afternoon') return svg(<>
+    {sky([[0, '#FFFDFB'], [1, '#F3D5CE']])}
+    <rect width="80" height="56" fill={`url(#${id})`} />
+    <g className="sc-rays" style={{ transformOrigin: '58px 17px', animationDuration: '24s' }}>{rays(58, 17, 11.5, 15.5, '#F2D7A7', 8)}</g>
+    <circle cx="58" cy="17" r="8.5" fill="#F2D7A7" stroke="#E8997B" strokeWidth="1.5" />
+    <path className="sc-cloud" d={cloud(0, 22)} fill="#FFFDFB" stroke="#EDE2D9" />
+    <path className="sc-cloud c2" d={cloud(0, 34)} fill="#FFFDFB" stroke="#EDE2D9" />
+    <path d="M0 48Q20 42 42 47T80 45V56H0Z" fill="#A3A57C" opacity=".85" />
+  </>);
+  if (part === 'evening') return svg(<>
+    {sky([[0, '#8C5C6B'], [0.55, '#D8A39D'], [1, '#F2D7A7']])}
+    <rect width="80" height="56" fill={`url(#${id})`} />
+    <circle cx="40" cy="50" r="13" fill="#C96F4F" />
+    <circle cx="40" cy="50" r="19" fill="#E8997B" opacity=".3" />
+    <Bird /><Bird cls="b2" />
+    <path d="M0 50Q22 45 44 49T80 47V56H0Z" fill="#2E211B" opacity=".75" />
+  </>);
+  return svg(<>
+    {sky([[0, '#2E211B'], [1, '#8C5C6B']])}
+    <rect width="80" height="56" fill={`url(#${id})`} />
+    {[[10, 12, 2.2, 0], [24, 30, 1.6, .7], [36, 9, 1.8, 1.3], [70, 38, 2, .4], [16, 44, 1.4, 1.7], [46, 26, 1.3, 1]].map(([x, y, r, d], i) =>
+      <path key={i} className="sc-star" d={star4(x, y, r)} fill="#F2D7A7" style={{ animationDelay: `${d}s` }} />)}
+    <path className="sc-moon" d="M58 7A11 11 0 1 0 68 25A8.5 8.5 0 0 1 58 7Z" fill="#F2D7A7" />
+  </>);
+}
+const dayPart = h => (h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'afternoon' : h >= 17 && h < 21 ? 'evening' : 'night');
+function Greeting({ name, now, todayTasks }) {
+  const part = dayPart(new Date(now).getHours());
+  const n = name ? `, ${name}` : '';
+  const text = part === 'night' ? `still up${n}?` : `good ${part}${n}`;
+  const left = todayTasks.filter(t => !t.done).length;
+  const sub = todayTasks.length === 0 ? 'a fresh page for today' : left === 0 ? 'today is all wrapped up ✨' : `${left} flow${left > 1 ? 's' : ''} left today`;
+  const id = 'sc' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <div className="greet">
+      <div className="scene" key={part}><Scene part={part} id={id} /></div>
+      <div style={{ minWidth: 0 }}><h2>{text}</h2><p>{sub}</p></div>
+    </div>
+  );
+}
+
+const TeaCup = () => (
+  <svg className="tea" viewBox="0 0 120 90" aria-hidden="true">
+    <path className="stm" d="M48 34c-4-4 4-8 0-12s4-8 0-12" fill="none" stroke="#D8A39D" strokeWidth="2.6" strokeLinecap="round" />
+    <path className="stm" d="M59 32c-4-4 4-8 0-12s4-8 0-12" fill="none" stroke="#D8A39D" strokeWidth="2.6" strokeLinecap="round" />
+    <path className="stm" d="M70 34c-4-4 4-8 0-12s4-8 0-12" fill="none" stroke="#D8A39D" strokeWidth="2.6" strokeLinecap="round" />
+    <ellipse cx="60" cy="80" rx="36" ry="5.5" fill="#F3D5CE" />
+    <g className="cup">
+      <path d="M85 49h4a8 8 0 0 1 0 16h-7" fill="none" stroke="#3B2B23" strokeWidth="2.4" />
+      <path d="M34 42H86V56A20 20 0 0 1 66 76H54A20 20 0 0 1 34 56Z" fill="#FFFDFB" stroke="#3B2B23" strokeWidth="2.4" strokeLinejoin="round" />
+      <ellipse cx="60" cy="44.5" rx="23.5" ry="2.6" fill="#A87C63" />
+      <path d="M73 44L79 30" stroke="#857065" strokeWidth="1.3" />
+      <rect x="75" y="21" width="10" height="10" rx="2.5" fill="#F2D7A7" stroke="#3B2B23" strokeWidth="1.6" />
+      <circle cx="51" cy="57" r="1.9" fill="#3B2B23" />
+      <circle cx="69" cy="57" r="1.9" fill="#3B2B23" />
+      <path d="M56 61.5q4 3.2 8 0" fill="none" stroke="#3B2B23" strokeWidth="1.8" strokeLinecap="round" />
+      <ellipse cx="46.5" cy="61" rx="3" ry="1.8" fill="#F3D5CE" />
+      <ellipse cx="73.5" cy="61" rx="3" ry="1.8" fill="#F3D5CE" />
+    </g>
+  </svg>
+);
+
+function Welcome({ onDone }) {
+  const [name, setName] = useState('');
+  const [out, setOut] = useState(false);
+  const finish = v => { if (out) return; setOut(true); setTimeout(() => onDone(v), 360); };
+  const shown = name.trim() ? [...name.replace(/^\s+/, '')] : null;
+  return (
+    <div className={`welcome ${out ? 'out' : ''}`} role="dialog" aria-modal="true" aria-label="Welcome to DayFlow">
+      <form className="w-card" onSubmit={e => { e.preventDefault(); finish(name.trim()); }}>
+        <span className="wave-hand" aria-hidden="true">👋</span>
+        <h1 aria-live="polite">{shown ? <>hi, {shown.map((ch, i) => <span className="lt" key={i}>{ch === ' ' ? ' ' : ch}</span>)}</> : 'welcome to dayflow'}</h1>
+        <p>what should we call you?</p>
+        <input className="w-input" autoFocus maxLength={30} value={name} onChange={e => setName(e.target.value)} placeholder="your name" aria-label="Your name" autoComplete="given-name" />
+        <button className="w-go" type="submit">let's flow</button>
+        <button className="w-skip" type="button" onClick={() => finish('')}>skip for now</button>
+      </form>
+    </div>
+  );
+}
+
+function DayComplete({ info, name, today, onClose }) {
+  const [out, setOut] = useState(false);
+  const close = () => { if (out) return; setOut(true); setTimeout(onClose, 280); };
+  useEffect(() => { const t = setTimeout(close, 3800); return () => clearTimeout(t); }, []);
+  return (
+    <div className={`complete ${out ? 'out' : ''}`} onClick={close} role="alert">
+      <div className="cp-card">
+        <div className="cp-badge"><Ico.sparkle size={34} /></div>
+        <div className="big">you did it{name ? `, ${name}` : ''} ✨</div>
+        <p>all {info.n} flow{info.n > 1 ? 's' : ''} achieved · {relLabel(info.k, today).toLowerCase()}</p>
+      </div>
+    </div>
+  );
+}
 
 /* =========================================================================
    Progress ring
@@ -798,12 +1335,16 @@ function RepeatPicker({ value, onChange }) {
   );
 }
 
-function TaskCard({ task, dayKey, today, now, habit, streak, delay, fresh, act, burst, onGripDown, dragStyle, dragging, shifting, shellRef }) {
+function TaskCard({ task, dayKey, today, now, habit, streak, delay, fresh, celebrate, act, burst, onGripDown, dragStyle, dragging, shifting, shellRef }) {
   const [phase, setPhase] = useState('idle');
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(task.text);
   const [panel, setPanel] = useState(null); // 'time' | 'repeat' | 'delete'
   const [dotPop, setDotPop] = useState(0);
+  const [menu, setMenu] = useState(false);
+  const kind = iconFor(task.text, task.cat);
+  const firstKind = useRef(kind);
+  const lp = useRef(null), suppress = useRef(false), lastOpen = useRef(0);
   const boxRef = useRef();
   const isPast = dayKey < today;
   const isToday = dayKey === today;
@@ -836,6 +1377,34 @@ function TaskCard({ task, dayKey, today, now, habit, streak, delay, fresh, act, 
   };
   const togglePanel = p => setPanel(cur => (cur === p ? null : p));
 
+  // long-press (touch) / right-click (mouse) → playful bounce + quick actions
+  const openMenu = () => {
+    if (Date.now() - lastOpen.current < 400 || phase !== 'idle') return;
+    lastOpen.current = Date.now();
+    setPanel(null); setMenu(true);
+    const el = cardRef.current;
+    if (el && !REDUCED) { el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce'); }
+    try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+  };
+  useEffect(() => {
+    if (!menu) return;
+    const off = e => { if (cardRef.current && !cardRef.current.contains(e.target)) setMenu(false); };
+    const esc = e => { if (e.key === 'Escape') setMenu(false); };
+    document.addEventListener('pointerdown', off); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', esc); };
+  }, [menu]);
+  const pressStart = e => {
+    suppress.current = false;
+    if (e.pointerType === 'mouse' || phase !== 'idle') return;
+    if (e.target.closest('.grip,.check,input,.qmenu,.expand')) return;
+    const x = e.clientX, y = e.clientY;
+    if (lp.current) clearTimeout(lp.current.t);
+    lp.current = { x, y, t: setTimeout(() => { lp.current = null; suppress.current = true; openMenu(); }, 480) };
+  };
+  const pressMove = e => { const st = lp.current; if (st && Math.hypot(e.clientX - st.x, e.clientY - st.y) > 8) { clearTimeout(st.t); lp.current = null; } };
+  const pressEnd = () => { if (lp.current) { clearTimeout(lp.current.t); lp.current = null; } };
+  const quick = fn => () => { setMenu(false); fn(); };
+
   let countdown = null;
   if (task.time && !task.done) {
     const due = dueAt(dayKey, task.time);
@@ -849,18 +1418,22 @@ function TaskCard({ task, dayKey, today, now, habit, streak, delay, fresh, act, 
   return (
     <div ref={shellRef} className={`shell ${phase === 'leaving' ? 'leaving' : ''} ${dragging ? 'dragging' : ''} ${shifting ? 'shifting' : ''}`} style={dragStyle}>
       <div className="inner">
-        <article ref={cardRef} className={`card ${task.done ? 'done' : ''} ${phase === 'checking' ? 'checking' : ''} ${fresh ? 'fresh' : ''}`} style={{ '--cat': catColor(task.cat), animationDelay: fresh ? '0ms' : `${delay}ms` }}>
+        <article ref={cardRef} className={`card ${task.done ? 'done' : ''} ${phase === 'checking' ? 'checking' : ''} ${fresh ? 'fresh' : ''} ${menu ? 'menu-open' : ''}`} style={{ '--cat': catColor(task.cat), animationDelay: fresh ? '0ms' : `${delay}ms` }}
+          onPointerDown={pressStart} onPointerMove={pressMove} onPointerUp={pressEnd} onPointerCancel={pressEnd}
+          onContextMenu={e => { if (e.target.closest('input')) return; e.preventDefault(); openMenu(); }}
+          onClickCapture={e => { if (suppress.current) { suppress.current = false; e.stopPropagation(); e.preventDefault(); } }}
+          onAnimationEnd={e => { if (e.animationName === 'cardBounce') e.currentTarget.classList.remove('bounce'); }}>
           <div className="row">
             <button className="check" onClick={check} role="checkbox" aria-checked={checked} aria-label={`${checked ? 'Unmark' : 'Mark'} “${task.text}” as achieved`}>
               <span ref={boxRef} className={`box ${checked ? 'on' : ''}`}>
                 <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFDFB" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </span>
             </button>
+            <button className="ibtn" onClick={cycleCat} aria-label={`Category: ${(CATS[task.cat] || CATS.other).name}. Tap to change`} title={`${(CATS[task.cat] || CATS.other).name} · tap to change`}>
+              <TaskIcon key={`${kind}-${dotPop}`} kind={kind} done={task.done} celebrate={celebrate} morph={dotPop > 0 || kind !== firstKind.current} />
+            </button>
             <div className="body">
               <div className="title-line">
-                <button className="dot" onClick={cycleCat} aria-label={`Category: ${(CATS[task.cat] || CATS.other).name}. Tap to change`} title={(CATS[task.cat] || CATS.other).name}>
-                  <i key={dotPop} className={dotPop ? 'pop' : ''} style={dotStyle(task.cat)} />
-                </button>
                 {editing ? (
                   <input className="edit-input" autoFocus value={draft} onChange={e => setDraft(e.target.value)} onBlur={saveEdit}
                     onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { setDraft(task.text); setEditing(false); } }} aria-label="Edit task" />
@@ -869,7 +1442,7 @@ function TaskCard({ task, dayKey, today, now, habit, streak, delay, fresh, act, 
                 )}
               </div>
               <div className="meta">
-                {habit && streak > 0 && <span className="streak" title={`${streak} scheduled days in a row`}>🔥 {streak}</span>}
+                {habit && streak > 0 && <Flame n={streak} title={`${streak} scheduled days in a row`} />}
                 {task.done ? (
                   <span style={{ fontSize: 12.5, color: '#A87C63', fontWeight: 600 }}>Achieved{task.doneAt ? ` · ${fmtClock(task.doneAt)}` : ''}</span>
                 ) : (
@@ -893,6 +1466,14 @@ function TaskCard({ task, dayKey, today, now, habit, streak, delay, fresh, act, 
               <span className="grip" onPointerDown={onGripDown} aria-label="Drag to reorder" title="Drag to reorder"><Ico.grip size={18} /></span>
             )}
           </div>
+
+          {menu && (
+            <div className="qmenu" role="menu" aria-label="Quick actions">
+              <button role="menuitem" onClick={quick(() => { setDraft(task.text); setEditing(true); })}><Ico.edit size={18} />Edit</button>
+              <button role="menuitem" onClick={quick(() => setPanel('time'))}><Ico.clock size={18} />Change time</button>
+              <button role="menuitem" className="danger" onClick={quick(() => setPanel('delete'))}><Ico.trash size={18} />Delete</button>
+            </div>
+          )}
 
           <div className={`expand ${panel === 'time' ? 'open' : ''}`}><div>
             <div className="drawer-in">
@@ -990,7 +1571,7 @@ function PendingList({ tasks, renderCard, onReorder }) {
 /* =========================================================================
    Day panel
    ========================================================================= */
-function DayPanel({ dayKey, today, tasks, habits, data, now, dir, exiting, freshId, act, burst, onSwipe }) {
+function DayPanel({ dayKey, today, tasks, habits, data, now, dir, exiting, freshId, celebrateId, name, act, burst, onSwipe }) {
   const mountedAt = useRef(Date.now());
   const touch = useRef(null);
   const pending = tasks.filter(t => !t.done);
@@ -1006,7 +1587,7 @@ function DayPanel({ dayKey, today, tasks, habits, data, now, dir, exiting, fresh
 
   const card = (t, i, extra = {}) => (
     <TaskCard key={t.id} task={t} dayKey={dayKey} today={today} now={now} habit={t.habitId ? habits[t.habitId] : null}
-      streak={streaks[t.habitId] || 0} delay={delayFor(i)} fresh={t.id === freshId} act={act} burst={burst} {...extra} />
+      streak={streaks[t.habitId] || 0} delay={delayFor(i)} fresh={t.id === freshId} celebrate={t.id === celebrateId} act={act} burst={burst} {...extra} />
   );
 
   return (
@@ -1030,20 +1611,16 @@ function DayPanel({ dayKey, today, tasks, habits, data, now, dir, exiting, fresh
 
       {total === 0 && (
         <div className="empty">
-          <div className="art" aria-hidden="true">
-            <i style={{ width: 54, height: 54, left: 8, top: 14, background: '#F3D5CE' }} />
-            <i style={{ width: 38, height: 38, left: 52, top: 4, background: '#E8997B', opacity: .85, animationDelay: '-1.5s' }} />
-            <i style={{ width: 22, height: 22, left: 80, top: 44, background: '#A87C63', opacity: .7, animationDelay: '-3s' }} />
-          </div>
-          <h3>{diff < 0 ? 'A quiet day in the log' : diff === 0 ? 'A blank, calm canvas' : 'Room to plan ahead'}</h3>
-          <p>{diff < 0 ? 'Log something you did — it stays here forever.' : 'Type below — try “gym”, “coo” or “vid”.'}</p>
+          <TeaCup />
+          <h3>nothing planned yet.</h3>
+          <p>add your first flow 🌱</p>
         </div>
       )}
 
       {pending.length > 0 && <h3 className="section-t">{diff < 0 ? 'Unfinished' : 'Flow'}<span className="n">{pending.length}</span></h3>}
       <PendingList tasks={pending} onReorder={ids => act.reorder(dayKey, ids)} renderCard={card} />
       {total > 0 && pending.length === 0 && (
-        <div className="allclear"><Ico.sparkle size={18} />Everything achieved. Beautiful.</div>
+        <div className="allclear"><Ico.sparkle size={18} />you did it{name ? `, ${name}` : ''} ✨</div>
       )}
 
       {achieved.length > 0 && <h3 className="section-t">{diff === 0 ? 'Achieved Today' : 'Achieved'}<span className="n">{achieved.length}</span></h3>}
@@ -1153,9 +1730,9 @@ function Composer({ dayKey, today, learned, onAdd }) {
           </div>
         )}
         <div className="bar" ref={barRef} onAnimationEnd={e => e.currentTarget.classList.remove('snap', 'shake')}>
-          <button className="opt" onClick={() => { const c = CAT_ORDER[(CAT_ORDER.indexOf(cat) + 1) % CAT_ORDER.length]; setCatOverride(c); }}
+          <button className="opt ic" onClick={() => { const c = CAT_ORDER[(CAT_ORDER.indexOf(cat) + 1) % CAT_ORDER.length]; setCatOverride(c); }}
             aria-label={`Category: ${(CATS[cat] || CATS.other).name}. Tap to change`} title={(CATS[cat] || CATS.other).name}>
-            <i key={cat} style={{ width: 12, height: 12, borderRadius: '50%', display: 'block', animation: REDUCED ? 'none' : 'dotPop .45s var(--spring)', ...dotStyle(cat) }} />
+            <TaskIcon key={iconFor(text, cat)} kind={iconFor(text, cat)} morph size={40} />
           </button>
           <input ref={inputRef} className="main" value={text} placeholder={placeholder} onChange={onChange} onKeyDown={onKey}
             onKeyUp={updateCaret} onClick={updateCaret} onSelect={updateCaret} onInput={updateCaret}
@@ -1247,7 +1824,7 @@ function PastLogs({ open, onClose, data, today, onJump }) {
                 <div className="habit-row" key={h.id} style={{ animationDelay: `${220 + i * 50}ms` }}>
                   <i style={{ width: 10, height: 10, borderRadius: '50%', flex: 'none', ...dotStyle(h.cat) }} />
                   <div className="t">{h.text}<div className="s">{repeatLabel(h.repeat)}</div></div>
-                  <span className="streak">🔥 {s}</span>
+                  <Flame n={s} />
                 </div>
               ))}
             </div>
@@ -1286,8 +1863,16 @@ function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toas
   const [render, closing] = useClosable(open);
   const [pendingImport, setPendingImport] = useState(null);
   const [leaving, setLeaving] = useState({});
+  const [nameDraft, setNameDraft] = useState(data.name || '');
   const fileRef = useRef();
+  useEffect(() => { if (open) setNameDraft(data.name || ''); }, [open]);
   if (!render) return null;
+  const saveName = () => {
+    const v = nameDraft.trim().slice(0, 30);
+    if (v === (data.name || '')) return;
+    setData(d => ({ ...d, name: v || null, welcomed: true }));
+    toast(v ? `nice to meet you, ${v} 👋` : 'name cleared');
+  };
 
   const learned = Object.entries(data.learned).sort((a, b) => b[1].count - a[1].count);
   const habits = Object.values(data.habits);
@@ -1333,6 +1918,18 @@ function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toas
         </div>
         <div className="d-body">
           <div className="set-row">
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="t">Your name</div><div className="s">Used in greetings · leave blank for none</div>
+              <input className="name-input" value={nameDraft} maxLength={30} placeholder="your name" aria-label="Your name"
+                onChange={e => setNameDraft(e.target.value)} onBlur={saveName} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+            </div>
+          </div>
+          <div className="set-row">
+            <div><div className="t">Sounds</div><div className="s">Soft pop, tick chime & a little melody</div></div>
+            <button className={`toggle ${data.sound ? 'on' : ''}`} role="switch" aria-checked={!!data.sound} aria-label="Sounds"
+              onClick={() => { const on = !data.sound; setData(d => ({ ...d, sound: on })); if (on) sfx.pop(true); }} />
+          </div>
+          <div className="set-row">
             <div><div className="t">Browser notifications</div><div className="s">Alerts for task times while DayFlow is open</div></div>
             <button className={`toggle ${notifyOn ? 'on' : ''}`} onClick={onToggleNotify} role="switch" aria-checked={notifyOn} aria-label="Browser notifications" />
           </div>
@@ -1351,7 +1948,7 @@ function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toas
                 <div className="confirm" style={{ padding: '10px 0 0', width: '100%' }}>
                   <span>Replace current data with {Object.keys(pendingImport.days).length} days, {Object.keys(pendingImport.habits).length} habits and {Object.keys(pendingImport.learned).length} cues from this backup?</span>
                   <button className="small-btn" onClick={() => setPendingImport(null)}>Cancel</button>
-                  <button className="small-btn ink" onClick={() => { setData({ ...pendingImport, notify: data.notify, lastSeen: Date.now() }); setPendingImport(null); toast('Backup restored'); }}>Replace</button>
+                  <button className="small-btn ink" onClick={() => { setData({ ...pendingImport, notify: data.notify, lastSeen: Date.now(), welcomed: true }); setPendingImport(null); toast('Backup restored'); }}>Replace</button>
                 </div>
               )}
             </div>
@@ -1445,6 +2042,8 @@ function App() {
   const [view, setView] = useState({ key: today, prev: null, dir: 'none' });
   const selected = view.key, dir = view.dir;
   const [freshId, setFreshId] = useState(null);
+  const [celebrateId, setCelebrateId] = useState(null);
+  const [complete, setComplete] = useState(null);
   const [now, setNow] = useState(Date.now());
   const [bursts, setBursts] = useState([]);
   const [banners, setBanners] = useState([]);
@@ -1456,6 +2055,7 @@ function App() {
   const sessionStart = useRef(Date.now());
   const missedBuf = useRef([]);
   const dataRef = useRef(data); dataRef.current = data;
+  SOUND.on = !!data.sound;
 
   // persist
   useEffect(() => { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} }, [data]);
@@ -1497,7 +2097,7 @@ function App() {
     return { ...d.learned, [k]: { label: text.trim(), cat, count: (prev ? prev.count : 0) + 1, last: Date.now() } };
   };
   const act = {
-    add: ({ text, cat, time, repeat }) => { const id = uid(); setFreshId(id); setTimeout(() => setFreshId(f => (f === id ? null : f)), 1200); setData(d => {
+    add: ({ text, cat, time, repeat }) => { const id = uid(); sfx.pop(); setFreshId(id); setTimeout(() => setFreshId(f => (f === id ? null : f)), 1200); setData(d => {
       const k = selected;
       const learned = learn(d, text, cat);
       const task = { id, text, cat, time: time || null, done: false, createdAt: Date.now() };
@@ -1515,6 +2115,17 @@ function App() {
       if (!t) return;
       const done = !t.done;
       updateDay(k, l => l.map(x => (x.id === id ? { ...x, done, doneAt: done ? Date.now() : null } : x)));
+      if (done) {
+        sfx.tick();
+        setCelebrateId(id); setTimeout(() => setCelebrateId(c => (c === id ? null : c)), 1800);
+        const list = dataRef.current.days[k] || [];
+        if (list.length && list.every(x => x.id === id || x.done)) {
+          setTimeout(() => {
+            setComplete({ id: uid(), k, n: list.length }); sfx.complete();
+            if (!REDUCED) for (let i = 0; i < 6; i++) setTimeout(() => burst(window.innerWidth * (0.15 + Math.random() * 0.7), window.innerHeight * (0.18 + Math.random() * 0.45)), i * 130);
+          }, 260);
+        }
+      }
       if (done) toast(`Achieved “${t.text}”`, { label: 'Undo', fn: () => updateDay(k, l => l.map(x => (x.id === id ? { ...x, done: false, doneAt: null } : x))) }, 4000);
     },
     update: (k, id, patch) => setData(d => {
@@ -1636,13 +2247,14 @@ function App() {
           </div>
         </div>
         <div className="top-actions">
-          {streak > 0 && <span className="streak-chip" title="Days in a row with something achieved">🔥 {streak}</span>}
+          {streak > 0 && <Flame n={streak} chip title="Days in a row with something achieved" />}
           <button className="pill-btn" onClick={() => setLogsOpen(true)} aria-label="Past logs"><Ico.book size={18} /><span className="lbl">Past Logs</span></button>
           <button className="icon-btn" onClick={() => setSettingsOpen(true)} aria-label="Settings"><Ico.gear /></button>
         </div>
       </header>
 
       <DaySwitcher today={today} selected={selected} onSelect={goTo} />
+      <Greeting name={data.name} now={now} todayTasks={data.days[today] || []} />
 
       <div className="viewport">
         {/* one keyed array so the outgoing day keeps its instance (no re-entrance) while it slides out */}
@@ -1651,7 +2263,7 @@ function App() {
             <DayPanel key={view.prev} exiting dayKey={view.prev} today={today} tasks={data.days[view.prev] || []} habits={data.habits} data={data} now={now} dir={dir}
               act={act} burst={burst} onSwipe={() => {}} />
           ) : null,
-          <DayPanel key={selected} dayKey={selected} today={today} tasks={tasks} habits={data.habits} data={data} now={now} dir={dir} freshId={freshId}
+          <DayPanel key={selected} dayKey={selected} today={today} tasks={tasks} habits={data.habits} data={data} now={now} dir={dir} freshId={freshId} celebrateId={celebrateId} name={data.name}
             act={act} burst={burst} onSwipe={n => goTo(addDays(selected, n))} />,
         ].filter(Boolean)}
       </div>
@@ -1669,7 +2281,9 @@ function App() {
         ))}
       </div>
       <div className="toasts">{toasts.map(t => <Toast key={t.id} t={t} onClose={id => setToasts(s => s.filter(x => x.id !== id))} />)}</div>
+      {complete && <DayComplete key={complete.id} info={complete} name={data.name} today={today} onClose={() => setComplete(null)} />}
       <Confetti bursts={bursts} />
+      {!data.welcomed && <Welcome onDone={v => setData(d => ({ ...d, name: v || null, welcomed: true }))} />}
     </div>
   );
 }
