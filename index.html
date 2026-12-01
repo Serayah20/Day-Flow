@@ -498,6 +498,44 @@ h1,h2,h3,p{margin:0}
 
 @media (max-width:520px){.drawer-in,.confirm{padding-left:14px}}
 
+
+/* ---------- accounts & sync ---------- */
+.brand h1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sync{height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;animation:popIn .35s var(--spring) both}
+.sync.saved{background:var(--almond);color:var(--cocoa)}
+.sync.saving{background:var(--blush);color:var(--ink)}
+.sync.saving i{width:6px;height:6px;border-radius:50%;background:var(--peach);animation:blink 1s ease-in-out infinite}
+.sync.offline{background:rgba(242,215,167,.6);color:var(--ink)}
+.sync.error{background:var(--card);border:1px solid var(--peach);color:var(--sienna)}
+.auth{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;position:relative}
+.auth-card{position:relative}
+.auth-card.shake{animation:shake .4s ease}
+.auth-view{animation:authIn .45s var(--spring) both;display:flex;flex-direction:column;align-items:stretch}
+.auth-view>h1,.auth-view>p,.auth-view>.wave-hand,.auth-view>.a-logo{align-self:center}
+.auth-view>p{max-width:300px}
+.a-input{text-align:left;font-size:16px;margin-top:10px}
+.pw-wrap{position:relative}
+.pw-wrap .a-input{padding-right:64px}
+.pw-eye{position:absolute;right:6px;top:10px;height:52px;min-width:52px;padding:0 10px;font-size:12.5px;font-weight:600;color:var(--mocha);border-radius:12px}
+.pw-eye:hover{color:var(--ink)}
+.a-link{align-self:flex-end;min-height:40px;padding:0 4px;font-size:13px;font-weight:600;color:var(--sienna)}
+.w-skip b,.a-link b{color:var(--sienna)}
+.w-go:disabled{opacity:.8;cursor:default}
+.auth-err{margin:2px 0 4px;padding:11px 14px;border-radius:14px;background:rgba(216,163,157,.22);border:1px solid rgba(201,111,79,.25);color:var(--ink);font-size:13.5px;font-weight:600;text-align:left;animation:popIn .35s var(--spring) both}
+.a-logo{width:58px;height:58px;border-radius:20px;background:var(--grad);color:var(--card);display:grid;place-items:center;box-shadow:var(--glow);animation:badgeSpin .5s var(--spring) both}
+.a-logo.mail{font-size:28px;background:var(--almond);box-shadow:none;animation:popIn .45s var(--spring) both}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--card);animation:blink .9s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.splash{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;color:var(--mocha);font-size:14px;max-width:280px;animation:fadeUp .45s var(--ease) both}
+.logo.big{width:64px;height:64px;border-radius:21px;animation:breathe 1.6s ease-in-out infinite}
+.migrate{display:flex;align-items:center;gap:6px;margin:14px 2px 0;animation:popIn .45s var(--spring) both}
+.migrate-pill{flex:1;min-height:44px;padding:9px 18px;line-height:1.25;border-radius:22px;background:var(--grad);color:var(--card);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--glow);transition:transform .3s var(--spring),box-shadow .25s;text-align:center}
+.migrate-pill:hover{box-shadow:var(--glow-lg);transform:translateY(-1px)}
+.migrate-pill:active{transform:scale(.96)}
+.migrate-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mocha);flex:none}
+.migrate-x:hover{background:var(--almond);color:var(--ink)}
+
 /* ---------- keyframes ---------- */
 @keyframes morph{0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
 @keyframes swing{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
@@ -549,6 +587,7 @@ h1,h2,h3,p{margin:0}
 @keyframes letterPop{0%{opacity:0;transform:translateY(12px) scale(.3) rotate(-14deg)}100%{opacity:1;transform:none}}
 @keyframes cpIn{0%{opacity:0;transform:scale(.6) translateY(30px)}100%{opacity:1;transform:none}}
 @keyframes badgeSpin{from{transform:rotate(-180deg) scale(0)}}
+@keyframes authIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes logoIn{from{transform:scale(.4) rotate(-30deg);opacity:0}}
 @keyframes popIn{from{transform:scale(.7);opacity:0}}
 @keyframes fade{from{opacity:0}}
@@ -596,7 +635,8 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:.15s!important;transition-timing-function:ease!important}
   .blobs i,.day-head::before{animation:none!important}
-  .ticon *,.scene *,.tea *,.fl,.wave-hand,.card.bounce{animation:none!important}
+  .ticon *,.scene *,.tea *,.fl,.wave-hand,.card.bounce,.auth-card.shake,.logo.big{animation:none!important}
+  .auth-view,.auth-err,.a-logo,.sync,.migrate,.splash{animation:fade .25s ease both!important}
   .k-sleep .z{opacity:.8}.k-cook .steam path{opacity:.6}.k-code .td{opacity:1}.tea .stm{opacity:.6}
   .ticon.morph,.w-card,.cp-card,.cp-badge,.welcome,.greet,.scene,.qmenu,.qmenu button,.w-card h1 .lt{animation:fade .25s ease both!important}
   .welcome.out,.complete.out{animation:fadeOut .2s ease forwards!important}
@@ -623,6 +663,9 @@ h1,h2,h3,p{margin:0}
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js" crossorigin></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" crossorigin></script>
+<!-- Filled in at build time from SUPABASE_URL / SUPABASE_ANON_KEY (see scripts/build.mjs). Without them DayFlow runs in local-only mode. -->
+<script>window.DAYFLOW_CONFIG = { supabaseUrl: "%%SUPABASE_URL%%", supabaseAnonKey: "%%SUPABASE_ANON_KEY%%" };</script>
 
 <script type="text/babel" data-presets="react">
 const { useState, useEffect, useRef, useMemo, useCallback, useLayoutEffect } = React;
@@ -771,23 +814,62 @@ function inferCat(text, learned) {
 }
 
 /* =========================================================================
-   Storage
+   Storage helpers — every localStorage access is wrapped in try/catch
    ========================================================================= */
-const STORE = 'dayflow:v1';
+const STORE = 'dayflow:v1';                 // local-only mode + data from before accounts
+const ls = {
+  get(k) { try { const r = localStorage.getItem(k); return r == null ? null : JSON.parse(r); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const cacheKey = id => `dayflow:cache:${id}`;
 const emptyData = () => ({ days: {}, habits: {}, learned: {}, notify: false, lastSeen: null, name: null, welcomed: false, sound: false });
+
+// uuids (the database uses uuid primary keys)
+const newId = () => {
+  try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+};
+// Deterministic id for a habit's task on a given day, so two devices generate the same row.
+function instId(habitId, day) {
+  const s = habitId + '|' + day;
+  let h1 = 1779033703, h2 = 3144134277, h3 = 1013904242, h4 = 2773480762;
+  for (let i = 0; i < s.length; i++) {
+    const k = s.charCodeAt(i);
+    h1 = h2 ^ Math.imul(h1 ^ k, 597399067); h2 = h3 ^ Math.imul(h2 ^ k, 2869860233);
+    h3 = h4 ^ Math.imul(h3 ^ k, 951274213); h4 = h1 ^ Math.imul(h4 ^ k, 2716044179);
+  }
+  h1 = Math.imul(h3 ^ (h1 >>> 18), 597399067); h2 = Math.imul(h4 ^ (h2 >>> 22), 2869860233);
+  h3 = Math.imul(h1 ^ (h3 >>> 17), 951274213); h4 = Math.imul(h2 ^ (h4 >>> 19), 2716044179);
+  h1 ^= h2 ^ h3 ^ h4; h2 ^= h1; h3 ^= h1; h4 ^= h1;
+  const x = [h1, h2, h3, h4].map(n => (n >>> 0).toString(16).padStart(8, '0')).join('');
+  return `${x.slice(0, 8)}-${x.slice(8, 12)}-4${x.slice(13, 16)}-${'89ab'[parseInt(x[16], 16) & 3]}${x.slice(17, 20)}-${x.slice(20, 32)}`;
+}
+const isUuid = s => typeof s === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
+
+// task ordering & carried-forward rows
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || (a.createdAt || 0) - (b.createdAt || 0);
+const nextOrder = list => list.reduce((m, t) => Math.max(m, t.order ?? 0), -1) + 1;
+const shown = list => (list.some(t => t.carriedTo) ? list.filter(t => !t.carriedTo) : list);
+
 function loadData() {
-  try {
-    const raw = localStorage.getItem(STORE);
-    if (raw) return sanitize(JSON.parse(raw));
-  } catch (e) {}
-  return null;
+  const raw = ls.get(STORE);
+  if (!raw) return null;
+  try { return sanitize(raw); } catch (e) { return null; }
 }
 function sanitize(p) {
   const d = emptyData();
   if (!p || typeof p !== 'object') throw new Error('Not a DayFlow file');
   const src = p.data && p.data.days ? p.data : p;
   if (!src.days || typeof src.days !== 'object') throw new Error('Not a DayFlow file');
-  for (const [k, list] of Object.entries(src.days)) if (isKey(k) && Array.isArray(list)) d.days[k] = list.filter(t => t && t.id && typeof t.text === 'string');
+  for (const [k, list] of Object.entries(src.days)) {
+    if (!isKey(k) || !Array.isArray(list)) continue;
+    d.days[k] = list.filter(t => t && t.id && typeof t.text === 'string').map((t, i) => ({
+      ...t, order: typeof t.order === 'number' ? t.order : i, createdAt: t.createdAt || parseKey(k).getTime() + i,
+    }));
+  }
   if (src.habits && typeof src.habits === 'object') d.habits = src.habits;
   if (src.learned && typeof src.learned === 'object') d.learned = src.learned;
   d.notify = !!src.notify;
@@ -797,27 +879,342 @@ function sanitize(p) {
   d.sound = !!src.sound;
   return d;
 }
+const hasContent = d => !!d && (Object.values(d.days).some(l => l.length) || Object.keys(d.habits).length > 0);
 function seedData(today) {
   const d = emptyData();
   const now = Date.now();
   d.days[today] = [
-    { id: uid(), text: 'Morning Run', cat: 'fitness', time: null, done: true, doneAt: now - 3600e3, createdAt: now - 7200e3 },
-    { id: uid(), text: 'Content & Posts', cat: 'content', time: '17:00', done: false, createdAt: now - 5000 },
-    { id: uid(), text: 'Read 20 Pages', cat: 'life', time: null, done: false, createdAt: now - 4000 },
+    { id: newId(), text: 'Morning Run', cat: 'fitness', time: null, done: true, doneAt: now - 3600e3, createdAt: now - 7200e3, order: 0 },
+    { id: newId(), text: 'Content & Posts', cat: 'content', time: '17:00', done: false, createdAt: now - 5000, order: 1 },
+    { id: newId(), text: 'Read 20 Pages', cat: 'life', time: null, done: false, createdAt: now - 4000, order: 2 },
   ];
   d.days[addDays(today, -1)] = [
-    { id: uid(), text: 'Gym Session', cat: 'fitness', time: null, done: true, doneAt: now - 86400e3, createdAt: now - 90000e3 },
-    { id: uid(), text: 'Revise Notes', cat: 'study', time: null, done: true, doneAt: now - 86000e3, createdAt: now - 90000e3 },
-    { id: uid(), text: 'Grocery Run', cat: 'life', time: null, done: false, createdAt: now - 90000e3 },
+    { id: newId(), text: 'Gym Session', cat: 'fitness', time: null, done: true, doneAt: now - 86400e3, createdAt: now - 90000e3, order: 0 },
+    { id: newId(), text: 'Revise Notes', cat: 'study', time: null, done: true, doneAt: now - 86000e3, createdAt: now - 90000e3, order: 1 },
+    { id: newId(), text: 'Grocery Run', cat: 'life', time: null, done: false, createdAt: now - 90000e3, order: 2 },
   ];
   return d;
+}
+
+// Convert any local/backup data into uuid-keyed data that fits the database,
+// then merge it into the current state (used for "bring my tasks" and JSON import).
+function toCloudShape(src) {
+  const hmap = {};
+  const habits = {};
+  for (const h of Object.values(src.habits || {})) {
+    if (!h || !h.id || !h.repeat) continue;
+    const id = isUuid(h.id) ? h.id : newId();
+    hmap[h.id] = id;
+    habits[id] = { id, text: String(h.text || 'Habit'), cat: h.cat || 'life', time: h.time || null, repeat: h.repeat, skip: h.skip || [], start: isKey(h.start) ? h.start : keyOf(), archived: !!h.archived };
+  }
+  const days = {};
+  for (const [k, list] of Object.entries(src.days || {})) {
+    const seen = new Set();
+    days[k] = [];
+    list.forEach((t, i) => {
+      const hid = t.habitId && hmap[t.habitId];
+      const id = hid ? instId(hid, k) : isUuid(t.id) ? t.id : newId();
+      if (seen.has(id)) return; seen.add(id);
+      days[k].push({
+        id, text: t.text, cat: t.cat || 'life', time: t.time || null, done: !!t.done, doneAt: t.done ? t.doneAt || null : null,
+        createdAt: t.createdAt || parseKey(k).getTime() + i, order: typeof t.order === 'number' ? t.order : i,
+        habitId: hid || undefined, carriedTo: t.carriedTo || undefined,
+      });
+    });
+  }
+  return { days, habits, learned: src.learned || {}, name: src.name || null };
+}
+function mergeInto(d, add) {
+  const days = { ...d.days };
+  let n = 0;
+  for (const [k, list] of Object.entries(add.days)) {
+    const cur = days[k] || [];
+    const ids = new Set(cur.map(t => t.id));
+    const base = nextOrder(cur);
+    const extra = list.filter(t => !ids.has(t.id)).map((t, i) => ({ ...t, order: cur.length ? base + i : t.order }));
+    n += extra.length;
+    if (extra.length) days[k] = [...cur, ...extra];
+  }
+  const learned = { ...d.learned };
+  for (const [k, l] of Object.entries(add.learned)) {
+    const p = learned[k];
+    learned[k] = p ? { ...p, count: (p.count || 0) + (l.count || 0), last: Math.max(p.last || 0, l.last || 0) } : l;
+  }
+  return { data: { ...d, days, habits: { ...add.habits, ...d.habits }, learned, name: d.name || add.name }, count: n };
+}
+
+/* =========================================================================
+   Cloud row mapping (matches the Supabase schema exactly)
+   ========================================================================= */
+const parseTs = s => { if (!s) return null; const t = Date.parse(String(s).replace(' ', 'T').replace(/(\.\d{3})\d+/, '$1')); return isNaN(t) ? null : t; };
+const iso = ms => (ms ? new Date(ms).toISOString() : null);
+const taskToRow = (t, day) => ({
+  id: t.id, day, title: t.text, category: t.cat || null, time: t.time || null, done: !!t.done,
+  done_at: t.done && t.doneAt ? iso(t.doneAt) : null, sort_order: Math.round(t.order ?? 0),
+  habit_id: t.habitId || null, carried_to: t.carriedTo || null, created_at: iso(t.createdAt),
+});
+const rowToTask = r => ({
+  id: r.id, text: r.title, cat: r.category || 'life', time: r.time || null, done: !!r.done,
+  doneAt: r.done ? parseTs(r.done_at) : null, createdAt: parseTs(r.created_at) || parseKey(r.day).getTime(),
+  order: r.sort_order ?? 0, habitId: r.habit_id || undefined, carriedTo: r.carried_to || undefined,
+});
+const habitToRow = h => ({
+  id: h.id, title: h.text, category: h.cat || null, time: h.time || null,
+  repeat: { type: h.repeat.type, days: h.repeat.days || [], skip: h.skip || [] },
+  created_on: h.start, archived: !!h.archived,
+});
+const rowToHabit = r => {
+  const rp = r.repeat || {};
+  return {
+    id: r.id, text: r.title, cat: r.category || 'life', time: r.time || null,
+    repeat: rp.type === 'custom' ? { type: 'custom', days: rp.days || [] } : { type: rp.type === 'weekdays' ? 'weekdays' : 'daily' },
+    skip: rp.skip || [], start: r.created_on, archived: !!r.archived,
+  };
+};
+const profileToRow = (d, uid) => ({
+  id: uid, name: d.name || null, settings: { sound: !!d.sound },
+  learned_cues: Object.values(d.learned).map(l => ({ label: l.label, cat: l.cat, count: l.count || 1, last: l.last || 0 })),
+});
+const learnedFromRows = arr => {
+  const out = {};
+  for (const l of Array.isArray(arr) ? arr : []) if (l && l.label) out[norm(l.label)] = { label: l.label, cat: l.cat || 'life', count: l.count || 1, last: l.last || 0 };
+  return out;
+};
+const sig = row => JSON.stringify(row);
+
+/* =========================================================================
+   Sync engine: optimistic local state → durable outbox → Supabase
+   - every change is first written to a localStorage outbox, then sent
+   - failures stay queued and retry with backoff; one bad row never blocks others
+   - `rows` remembers the last known version of each row, so only real changes are sent
+   ========================================================================= */
+function createSync(sb, uid, onStatus) {
+  const OKEY = 'dayflow:outbox:' + uid;
+  const saved = ls.get(OKEY);
+  const outbox = new Map(Array.isArray(saved) ? saved.filter(i => i && i.key).map(i => [i.key, i]) : []);
+  const rows = new Map();        // key → sig of last known/queued row
+  const stamp = new Map();       // key → ms of the newest version we know about
+  const tomb = new Map();        // key → ms when deleted locally
+  const flushedAt = new Map();   // key → ms when our write was confirmed
+  let flushing = false, again = false, timer = null, fails = 0, status = null, stopped = false, seq = 0, channel = null;
+  for (const it of outbox.values()) {
+    if (it.op === 'del') tomb.set(it.key, it.t || Date.now());
+    else if (it.row && it.row.updated_at) stamp.set(it.key, parseTs(it.row.updated_at));
+  }
+  const setStatus = s => { if (s !== status) { status = s; onStatus(s); } };
+  const persist = () => ls.set(OKEY, [...outbox.values()]);
+  const schedule = ms => { clearTimeout(timer); if (!stopped) timer = setTimeout(flush, ms); };
+  const isNet = r => !navigator.onLine || !r.status || r.status === 401 || r.status === 408 || r.status === 429 || r.status >= 500
+    || /fetch|network|load failed|timed? ?out|abort/i.test(String((r.error && (r.error.message || r.error.details)) || r.error));
+
+  function enqueue(items) {
+    const now = Date.now();
+    for (const it of items) {
+      const key = `${it.table}:${it.id}`;
+      const prev = outbox.get(key);
+      let op = it.op;
+      if (op === 'gen' && prev && prev.op !== 'gen') op = prev.op;
+      const ts = new Date(now).toISOString();
+      const row = it.row ? { ...it.row, updated_at: ts } : null;
+      outbox.set(key, { key, table: it.table, op, id: it.id, row, v: `${now}-${++seq}`, t: now });
+      if (op === 'del') { tomb.set(key, now); stamp.delete(key); } else { stamp.set(key, now); tomb.delete(key); }
+    }
+    const ok = persist();
+    setStatus(navigator.onLine ? 'saving' : 'offline');
+    schedule(200);
+    return ok;
+  }
+  async function send(chunk) {
+    try {
+      const { table, op } = chunk[0];
+      let q;
+      if (op === 'del') q = sb.from(table).delete().in('id', chunk.map(c => c.id));
+      else if (op === 'gen') q = sb.from(table).upsert(chunk.map(c => c.row), { onConflict: 'habit_id,day', ignoreDuplicates: true });
+      else q = sb.from(table).upsert(chunk.map(c => c.row));
+      const { error, status: st } = await q;
+      return { error, status: st };
+    } catch (e) { return { error: e, status: 0 }; }
+  }
+  const confirm = chunk => {
+    const now = Date.now();
+    for (const it of chunk) { const cur = outbox.get(it.key); if (cur && cur.v === it.v) outbox.delete(it.key); flushedAt.set(it.key, now); }
+    persist();
+  };
+  async function flush() {
+    if (stopped) return;
+    if (flushing) { again = true; return; }
+    if (!outbox.size) { fails = 0; setStatus(navigator.onLine ? 'saved' : 'offline'); return; }
+    if (!navigator.onLine) { setStatus('offline'); return; }
+    flushing = true; again = false; setStatus('saving');
+    let net = false, hard = false;
+    try {
+      const items = [...outbox.values()];
+      const order = [['profiles', 'up'], ['habits', 'up'], ['tasks', 'gen'], ['tasks', 'up'], ['tasks', 'del']];
+      outer: for (const [table, op] of order) {
+        const group = items.filter(i => i.table === table && i.op === op);
+        for (let i = 0; i < group.length; i += 400) {
+          const chunk = group.slice(i, i + 400);
+          const res = await send(chunk);
+          if (!res.error) { confirm(chunk); continue; }
+          if (isNet(res)) { net = true; break outer; }
+          // a data problem: send rows one by one so a single bad row can't block the rest
+          for (const it of chunk) {
+            const r = chunk.length > 1 ? await send([it]) : res;
+            if (!r.error) confirm([it]);
+            else if (isNet(r)) { net = true; break outer; }
+            else { hard = true; console.warn('DayFlow: could not save', it.key, r.error); }
+          }
+        }
+      }
+    } finally { flushing = false; }
+    if (net) { fails++; setStatus('offline'); schedule(Math.min(60000, 1500 * 2 ** Math.min(fails, 6))); }
+    else if (hard) { fails++; setStatus('error'); schedule(Math.min(300000, 5000 * 2 ** Math.min(fails, 6))); }
+    else { fails = 0; if (again || outbox.size) schedule(50); else setStatus('saved'); }
+  }
+  async function fetchAll(table) {
+    const out = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb.from(table).select('*').eq('user_id', uid).order('id').range(from, from + 999);
+      if (error) throw error;
+      out.push(...data);
+      if (data.length < 1000) return out;
+    }
+  }
+  async function pull() {
+    const started = Date.now();
+    const [p, habits, tasks] = await Promise.all([sb.from('profiles').select('*').eq('id', uid).maybeSingle(), fetchAll('habits'), fetchAll('tasks')]);
+    if (p.error) throw p.error;
+    return { profile: p.data, habits, tasks, started };
+  }
+  function subscribe(onRow, onReconnect) {
+    let wasDown = false;
+    channel = sb.channel('dayflow-' + uid)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'tasks', filter: 'user_id=eq.' + uid }, p => onRow('tasks', p))
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'tasks', filter: 'user_id=eq.' + uid }, p => onRow('tasks', p))
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'tasks' }, p => onRow('tasks', p)) // deletes can't be filtered
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'habits', filter: 'user_id=eq.' + uid }, p => onRow('habits', p))
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'habits', filter: 'user_id=eq.' + uid }, p => onRow('habits', p))
+      .subscribe(st => {
+        if (st === 'SUBSCRIBED') { if (wasDown) onReconnect(); wasDown = false; }
+        else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') wasDown = true;
+      });
+  }
+  function stop() { stopped = true; clearTimeout(timer); try { channel && sb.removeChannel(channel); } catch (e) {} }
+  return { outbox, rows, stamp, tomb, flushedAt, enqueue, flush, pull, subscribe, stop, pending: () => outbox.size, get status() { return status; } };
+}
+
+// Remember the current version of every row (so the next diff only sends real changes).
+function primeRows(sync, d, uid, withProfile) {
+  sync.rows.clear();
+  for (const [k, list] of Object.entries(d.days)) for (const t of list) sync.rows.set('tasks:' + t.id, sig(taskToRow(t, k)));
+  for (const h of Object.values(d.habits)) sync.rows.set('habits:' + h.id, sig(habitToRow(h)));
+  if (withProfile) sync.rows.set('profiles:' + uid, sig(profileToRow(d, uid)));
+}
+
+// Server snapshot + anything newer on this device → next state. Supabase wins unless we hold a newer change.
+function buildFromServer(srv, base, sync, user) {
+  const RECENT = 120000;
+  const local = new Map();
+  for (const [k, l] of Object.entries(base.days)) for (const t of l) local.set(t.id, { t, k });
+  const keepLocal = (key, serverTs) => {
+    const s = sync.stamp.get(key);
+    return sync.outbox.has(key) || (s && serverTs != null && s > serverTs);
+  };
+  const d = { ...emptyData(), notify: base.notify, lastSeen: base.lastSeen, welcomed: true };
+  const seen = new Set();
+  for (const r of srv.tasks) {
+    const key = 'tasks:' + r.id; seen.add(r.id);
+    const rts = parseTs(r.updated_at);
+    const tb = sync.tomb.get(key);
+    if (tb && (rts == null || tb >= rts)) continue;                      // deleted here after that version
+    const loc = local.get(r.id);
+    if (loc && keepLocal(key, rts)) { (d.days[loc.k] ||= []).push(loc.t); continue; }
+    const t = rowToTask(r);
+    if (loc && loc.t.reminded) t.reminded = true;
+    (d.days[r.day] ||= []).push(t);
+    if (rts) sync.stamp.set(key, Math.max(rts, sync.stamp.get(key) || 0));
+  }
+  for (const [id, { t, k }] of local) {                                  // ours, not on the server yet
+    if (seen.has(id)) continue;
+    const key = 'tasks:' + id;
+    if (sync.outbox.has(key) || Date.now() - (sync.flushedAt.get(key) || 0) < RECENT) (d.days[k] ||= []).push(t);
+  }
+  for (const k in d.days) d.days[k].sort(byOrder);
+  const hseen = new Set();
+  for (const r of srv.habits) {
+    const key = 'habits:' + r.id; hseen.add(r.id);
+    const rts = parseTs(r.updated_at);
+    d.habits[r.id] = base.habits[r.id] && keepLocal(key, rts) ? base.habits[r.id] : rowToHabit(r);
+    if (rts) sync.stamp.set(key, Math.max(rts, sync.stamp.get(key) || 0));
+  }
+  for (const h of Object.values(base.habits)) {
+    const key = 'habits:' + h.id;
+    if (!hseen.has(h.id) && (sync.outbox.has(key) || Date.now() - (sync.flushedAt.get(key) || 0) < RECENT)) d.habits[h.id] = h;
+  }
+  const profKey = 'profiles:' + user.id;
+  const p = srv.profile;
+  if (sync.outbox.has(profKey) || !p) {
+    d.name = base.name || (p && p.name) || user.name || null; d.sound = base.sound; d.learned = base.learned;
+  } else {
+    d.name = p.name || null; d.sound = !!(p.settings && p.settings.sound); d.learned = learnedFromRows(p.learned_cues);
+  }
+  primeRows(sync, d, user.id, !!p && !sync.outbox.has(profKey));
+  return d;
+}
+
+// What changed between two states → rows to write.
+function diffRows(prev, next, sync, uid) {
+  const items = [];
+  if (prev.days !== next.days) {
+    const removed = new Set();
+    const keys = new Set([...Object.keys(prev.days), ...Object.keys(next.days)]);
+    for (const k of keys) {
+      const a = prev.days[k] || [], b = next.days[k] || [];
+      if (a === b) continue;
+      const bIds = new Set();
+      for (const t of b) {
+        bIds.add(t.id);
+        const key = 'tasks:' + t.id;
+        const row = taskToRow(t, k), s = sig(row);
+        if (sync.rows.get(key) === s) continue;
+        const isNew = !sync.rows.has(key);
+        sync.rows.set(key, s);
+        items.push({ table: 'tasks', id: t.id, op: isNew && t._gen ? 'gen' : 'up', row });
+      }
+      for (const t of a) if (!bIds.has(t.id)) removed.add(t.id);
+    }
+    if (removed.size) {
+      const still = new Set();
+      for (const l of Object.values(next.days)) for (const t of l) if (removed.has(t.id)) still.add(t.id);
+      for (const id of removed) {
+        const key = 'tasks:' + id;
+        if (still.has(id) || !sync.rows.has(key)) continue;
+        sync.rows.delete(key);
+        items.push({ table: 'tasks', id, op: 'del' });
+      }
+    }
+  }
+  if (prev.habits !== next.habits) {
+    for (const h of Object.values(next.habits)) {
+      if (prev.habits[h.id] === h) continue;
+      const key = 'habits:' + h.id, row = habitToRow(h), s = sig(row);
+      if (sync.rows.get(key) === s) continue;
+      sync.rows.set(key, s);
+      items.push({ table: 'habits', id: h.id, op: 'up', row });
+    }
+  }
+  if (prev.name !== next.name || prev.sound !== next.sound || prev.learned !== next.learned || !sync.rows.has('profiles:' + uid)) {
+    const row = profileToRow(next, uid), s = sig(row), key = 'profiles:' + uid;
+    if (sync.rows.get(key) !== s) { sync.rows.set(key, s); items.push({ table: 'profiles', id: uid, op: 'up', row }); }
+  }
+  return items;
 }
 
 /* =========================================================================
    Habits (recurring tasks)
    ========================================================================= */
 function habitOn(h, key) {
-  if (!h || key < h.start) return false;
+  if (!h || h.archived || key < h.start) return false;
   if (h.skip && h.skip.includes(key)) return false;
   const dow = parseKey(key).getDay();
   if (h.repeat.type === 'daily') return true;
@@ -827,9 +1224,11 @@ function habitOn(h, key) {
 function materialize(d, key) {
   const list = d.days[key] || [];
   const add = [];
+  let o = nextOrder(list);
   for (const h of Object.values(d.habits)) {
     if (!habitOn(h, key) || list.some(t => t.habitId === h.id)) continue;
-    add.push({ id: uid(), text: h.text, cat: h.cat, time: h.time || null, done: false, createdAt: Date.now(), habitId: h.id });
+    // same id on every device + upsert on (habit_id, day) → never duplicated
+    add.push({ id: instId(h.id, key), text: h.text, cat: h.cat, time: h.time || null, done: false, createdAt: Date.now(), habitId: h.id, order: o++, _gen: true });
   }
   return add.length ? { ...d, days: { ...d.days, [key]: [...list, ...add] } } : d;
 }
@@ -1574,19 +1973,20 @@ function PendingList({ tasks, renderCard, onReorder }) {
 function DayPanel({ dayKey, today, tasks, habits, data, now, dir, exiting, freshId, celebrateId, name, act, burst, onSwipe }) {
   const mountedAt = useRef(Date.now());
   const touch = useRef(null);
-  const pending = tasks.filter(t => !t.done);
+  const pending = tasks.filter(t => !t.done).sort(byOrder);
+  const hab = id => { const h = id && habits[id]; return h && !h.archived ? h : null; };
   const achieved = tasks.filter(t => t.done).sort((a, b) => (a.doneAt || 0) - (b.doneAt || 0));
   const total = tasks.length, done = achieved.length;
   const diff = diffDays(dayKey, today);
   const delayFor = i => (Date.now() - mountedAt.current < 800 ? Math.min(i, 12) * 60 + 60 : 0);
   const streaks = useMemo(() => {
     const m = {};
-    for (const t of tasks) if (t.habitId && habits[t.habitId]) m[t.habitId] = habitStreak(data, habits[t.habitId], today);
+    for (const t of tasks) if (hab(t.habitId)) m[t.habitId] = habitStreak(data, habits[t.habitId], today);
     return m;
   }, [tasks, habits, data.days, today]);
 
   const card = (t, i, extra = {}) => (
-    <TaskCard key={t.id} task={t} dayKey={dayKey} today={today} now={now} habit={t.habitId ? habits[t.habitId] : null}
+    <TaskCard key={t.id} task={t} dayKey={dayKey} today={today} now={now} habit={hab(t.habitId)}
       streak={streaks[t.habitId] || 0} delay={delayFor(i)} fresh={t.id === freshId} celebrate={t.id === celebrateId} act={act} burst={burst} {...extra} />
   );
 
@@ -1794,7 +2194,7 @@ function PastLogs({ open, onClose, data, today, onJump }) {
   const avg = rates.length ? Math.round((rates.reduce((a, b) => a + b, 0) / rates.length) * 100) : 0;
   const streak = dayStreak(days, today);
   const last14 = Array.from({ length: 14 }, (_, i) => addDays(today, i - 13));
-  const habits = Object.values(data.habits).map(h => ({ h, s: habitStreak(data, h, today) })).sort((a, b) => b.s - a.s);
+  const habits = Object.values(data.habits).filter(h => !h.archived).map(h => ({ h, s: habitStreak(data, h, today) })).sort((a, b) => b.s - a.s);
 
   return (
     <>
@@ -1859,13 +2259,14 @@ function PastLogs({ open, onClose, data, today, onJump }) {
 /* =========================================================================
    Settings sheet
    ========================================================================= */
-function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toast, today }) {
+function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toast, today, cloud, user, onImport, onStopHabit, onLogOut, pending }) {
   const [render, closing] = useClosable(open);
   const [pendingImport, setPendingImport] = useState(null);
   const [leaving, setLeaving] = useState({});
   const [nameDraft, setNameDraft] = useState(data.name || '');
+  const [confirmOut, setConfirmOut] = useState(false);
   const fileRef = useRef();
-  useEffect(() => { if (open) setNameDraft(data.name || ''); }, [open]);
+  useEffect(() => { if (open) { setNameDraft(data.name || ''); setConfirmOut(false); } }, [open]);
   if (!render) return null;
   const saveName = () => {
     const v = nameDraft.trim().slice(0, 30);
@@ -1875,7 +2276,7 @@ function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toas
   };
 
   const learned = Object.entries(data.learned).sort((a, b) => b[1].count - a[1].count);
-  const habits = Object.values(data.habits);
+  const habits = Object.values(data.habits).filter(h => !h.archived);
   const removeCue = k => {
     setLeaving(l => ({ ...l, [k]: true }));
     setTimeout(() => {
@@ -1883,12 +2284,8 @@ function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toas
       setLeaving(l => { const n = { ...l }; delete n[k]; return n; });
     }, 240);
   };
-  const stopHabit = id => setData(d => {
-    const habits = { ...d.habits }; delete habits[id];
-    const days = {};
-    for (const [k, l] of Object.entries(d.days)) days[k] = k > today ? l.filter(t => !(t.habitId === id && !t.done)) : l;
-    return { ...d, habits, days };
-  });
+  const stopHabit = id => onStopHabit(id);
+  const logOut = () => { if (pending() > 0 && !confirmOut) { setConfirmOut(true); return; } onLogOut(); };
   const exportData = () => {
     const blob = new Blob([JSON.stringify({ app: 'DayFlow', version: 1, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -1917,6 +2314,19 @@ function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toas
           <button className="icon-btn" onClick={onClose} aria-label="Close"><Ico.x /></button>
         </div>
         <div className="d-body">
+          {cloud && (
+            <div className="set-row" style={{ flexWrap: 'wrap' }}>
+              <div style={{ minWidth: 0 }}><div className="t">Account</div><div className="s" style={{ overflowWrap: 'anywhere' }}>{user.email}</div></div>
+              <button className="small-btn" onClick={logOut}>Log out</button>
+              {confirmOut && (
+                <div className="confirm" style={{ padding: '10px 0 0', width: '100%' }}>
+                  <span>{pending()} change{pending() === 1 ? " hasn't" : "s haven't"} synced yet. They stay saved on this device and sync next time you log in here.</span>
+                  <button className="small-btn" onClick={() => setConfirmOut(false)}>Stay</button>
+                  <button className="small-btn ink" onClick={onLogOut}>Log out anyway</button>
+                </div>
+              )}
+            </div>
+          )}
           <div className="set-row">
             <div style={{ flex: 1, minWidth: 0 }}>
               <div className="t">Your name</div><div className="s">Used in greetings · leave blank for none</div>
@@ -1941,14 +2351,14 @@ function Settings({ open, onClose, data, setData, notifyOn, onToggleNotify, toas
               <button className="small-btn primary" onClick={exportData}><span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Ico.download size={16} />Export</span></button>
             </div>
             <div className="set-row" style={{ flexWrap: 'wrap' }}>
-              <div><div className="t">Import</div><div className="s">Restore from a DayFlow backup file</div></div>
+              <div><div className="t">Import</div><div className="s">{cloud ? 'Add a DayFlow backup file to your account' : 'Restore from a DayFlow backup file'}</div></div>
               <button className="small-btn" onClick={() => fileRef.current.click()}><span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Ico.upload size={16} />Import</span></button>
               <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={pickFile} />
               {pendingImport && (
                 <div className="confirm" style={{ padding: '10px 0 0', width: '100%' }}>
-                  <span>Replace current data with {Object.keys(pendingImport.days).length} days, {Object.keys(pendingImport.habits).length} habits and {Object.keys(pendingImport.learned).length} cues from this backup?</span>
+                  <span>{cloud ? 'Add' : 'Replace current data with'} {Object.keys(pendingImport.days).length} days, {Object.keys(pendingImport.habits).length} habits and {Object.keys(pendingImport.learned).length} cues from this backup{cloud ? ' to your account' : ''}?</span>
                   <button className="small-btn" onClick={() => setPendingImport(null)}>Cancel</button>
-                  <button className="small-btn ink" onClick={() => { setData({ ...pendingImport, notify: data.notify, lastSeen: Date.now(), welcomed: true }); setPendingImport(null); toast('Backup restored'); }}>Replace</button>
+                  <button className="small-btn ink" onClick={() => { onImport(pendingImport); setPendingImport(null); toast(cloud ? 'Backup added to your account' : 'Backup restored'); }}>{cloud ? 'Add to account' : 'Replace'}</button>
                 </div>
               )}
             </div>
@@ -2034,11 +2444,175 @@ function Toast({ t, onClose }) {
 }
 
 /* =========================================================================
+   Sync indicator, migration pill, auth screens
+   ========================================================================= */
+const SYNC_LABEL = { saved: 'saved ✓', saving: 'saving…', offline: 'offline, will sync', error: 'sync issue, retrying' };
+function SyncPill({ status }) {
+  if (!status) return null;
+  return <span key={status} className={`sync ${status}`} role="status" aria-live="polite">{status === 'saving' && <i />}{SYNC_LABEL[status]}</span>;
+}
+
+function friendlyAuthError(e, view) {
+  const code = String((e && (e.code || e.error_code)) || '');
+  const msg = String((e && (e.message || e.msg || e.error_description)) || '').toLowerCase();
+  if (code === 'user_already_exists' || code === 'email_exists' || /already (been )?registered|already exists/.test(msg)) return 'that email already has an account. try logging in instead.';
+  if (code === 'invalid_credentials' || msg.includes('invalid login credentials')) return "that email and password don't match. try again, or reset your password.";
+  if (code === 'email_not_confirmed' || msg.includes('not confirmed')) return 'almost there! check your inbox and tap the link to confirm your email first.';
+  if (code === 'weak_password' || msg.includes('password should') || msg.includes('weak')) return 'that password is a little weak. try at least 6 characters with letters and numbers.';
+  if (code === 'same_password') return "that's your current password. pick a new one.";
+  if (code.includes('rate_limit') || msg.includes('rate limit') || (e && e.status === 429)) return 'too many tries for now. wait a minute and try again.';
+  if (/fetch|network|load failed/.test(msg)) return "can't reach the server. check your connection and try again.";
+  if (code === 'email_address_invalid' || (msg.includes('email') && msg.includes('invalid'))) return "that email doesn't look quite right.";
+  if (view === 'forgot') return "couldn't send the reset email. try again in a moment.";
+  return 'something went wrong. please try again.';
+}
+
+function AuthScreen({ initial, onRecovered }) {
+  const [view, setView] = useState(initial || (ls.get('dayflow:hasAccount') ? 'login' : 'signup'));
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [pw, setPw] = useState('');
+  const [showPw, setShowPw] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const cardRef = useRef();
+  const go = v => { setErr(null); setPw(''); setView(v); };
+  const fail = m => {
+    setErr(m);
+    const el = cardRef.current;
+    if (el && !REDUCED) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  };
+  const redirect = location.origin + location.pathname;
+
+  async function submit(e) {
+    e.preventDefault();
+    if (busy) return;
+    setErr(null);
+    const em = email.trim();
+    if (!navigator.onLine) return fail("you're offline. connect to the internet to continue.");
+    if (view !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return fail("that email doesn't look quite right.");
+    if (view !== 'forgot' && pw.length < 6) return fail('passwords need at least 6 characters.');
+    setBusy(true);
+    try {
+      if (view === 'signup') {
+        const { data, error } = await sb.auth.signUp({ email: em, password: pw, options: { data: { name: name.trim() || null }, emailRedirectTo: redirect } });
+        if (error) throw error;
+        if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw { code: 'user_already_exists' };
+        ls.set('dayflow:hasAccount', true);
+        if (!data.session) go('confirm');          // email confirmation is on → check inbox
+      } else if (view === 'login') {
+        const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+        if (error) throw error;
+        ls.set('dayflow:hasAccount', true);
+      } else if (view === 'forgot') {
+        const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: redirect });
+        if (error) throw error;
+        go('sent');
+      } else if (view === 'reset') {
+        const { error } = await sb.auth.updateUser({ password: pw });
+        if (error) throw error;
+        onRecovered && onRecovered();
+      }
+    } catch (ex) { fail(friendlyAuthError(ex, view)); }
+    finally { setBusy(false); }
+  }
+
+  const letters = name.trim() ? [...name.replace(/^\s+/, '')] : null;
+  const pwField = (ph, ac) => (
+    <div className="pw-wrap">
+      <input className="w-input a-input" type={showPw ? 'text' : 'password'} value={pw} onChange={e => setPw(e.target.value)} placeholder={ph} aria-label={ph} autoComplete={ac} required minLength={6} />
+      <button type="button" className="pw-eye" onClick={() => setShowPw(s => !s)} aria-label={showPw ? 'Hide password' : 'Show password'}>{showPw ? 'hide' : 'show'}</button>
+    </div>
+  );
+  const emailField = <input className="w-input a-input" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="email" aria-label="Email" autoComplete="email" inputMode="email" required />;
+  const head = {
+    signup: <>
+      <span className="wave-hand" aria-hidden="true">👋</span>
+      <h1 aria-live="polite">{letters ? <>hi, {letters.map((ch, i) => <span className="lt" key={i}>{ch === ' ' ? ' ' : ch}</span>)}</> : 'welcome to dayflow'}</h1>
+      <p>create your account so your flows follow you everywhere.</p>
+    </>,
+    login: <><div className="a-logo"><Ico.check size={26} /></div><h1>welcome back</h1><p>log in to pick up your flow.</p></>,
+    forgot: <><div className="a-logo"><Ico.sparkle size={24} /></div><h1>forgot your password?</h1><p>no worries. we'll email you a link to set a new one.</p></>,
+    reset: <><div className="a-logo"><Ico.sparkle size={24} /></div><h1>set a new password</h1><p>choose something you'll remember.</p></>,
+    sent: <><div className="a-logo mail">✉️</div><h1>check your inbox</h1><p>we sent a reset link to <b>{email.trim()}</b>. tap it to choose a new password.</p></>,
+    confirm: <><div className="a-logo mail">✉️</div><h1>check your inbox</h1><p>tap the link we sent to <b>{email.trim()}</b> to confirm your account, then log in here.</p></>,
+  }[view];
+
+  return (
+    <div className="auth">
+      <div className="blobs" aria-hidden="true"><i /><i /><i /></div>
+      <form ref={cardRef} className="w-card auth-card" onSubmit={submit} onAnimationEnd={e => e.currentTarget.classList.remove('shake')} noValidate>
+        <div className="auth-view" key={view}>
+          {head}
+          {err && <div className="auth-err" role="alert">{err}</div>}
+          {view === 'signup' && <>
+            <input className="w-input a-input" value={name} maxLength={30} onChange={e => setName(e.target.value)} placeholder="your name" aria-label="Your name" autoComplete="given-name" autoFocus />
+            {emailField}{pwField('password (6+ characters)', 'new-password')}
+            <button className="w-go" type="submit" disabled={busy}>{busy ? <span className="dots"><i /><i /><i /></span> : "let's flow"}</button>
+            <button className="w-skip" type="button" onClick={() => go('login')}>already have an account? <b>log in</b></button>
+          </>}
+          {view === 'login' && <>
+            {emailField}{pwField('password', 'current-password')}
+            <button className="a-link" type="button" onClick={() => go('forgot')}>forgot password?</button>
+            <button className="w-go" type="submit" disabled={busy}>{busy ? <span className="dots"><i /><i /><i /></span> : 'log in'}</button>
+            <button className="w-skip" type="button" onClick={() => go('signup')}>new here? <b>create an account</b></button>
+          </>}
+          {view === 'forgot' && <>
+            {emailField}
+            <button className="w-go" type="submit" disabled={busy}>{busy ? <span className="dots"><i /><i /><i /></span> : 'send reset link'}</button>
+            <button className="w-skip" type="button" onClick={() => go('login')}>back to log in</button>
+          </>}
+          {view === 'reset' && <>
+            {pwField('new password (6+ characters)', 'new-password')}
+            <button className="w-go" type="submit" disabled={busy}>{busy ? <span className="dots"><i /><i /><i /></span> : 'save password'}</button>
+          </>}
+          {(view === 'sent' || view === 'confirm') && <button className="w-go" type="button" onClick={() => go('login')}>back to log in</button>}
+        </div>
+      </form>
+    </div>
+  );
+}
+
+function Splash({ text }) {
+  return (
+    <div className="auth">
+      <div className="blobs" aria-hidden="true"><i /><i /><i /></div>
+      <div className="splash"><div className="logo big"><Ico.check size={30} /></div>{text && <p>{text}</p>}</div>
+    </div>
+  );
+}
+
+/* =========================================================================
    App
    ========================================================================= */
-function App() {
+function App({ mode = 'local', user = null }) {
+  const cloud = mode === 'cloud';
+  const uidc = user && user.id;
   const [today, setToday] = useState(keyOf());
-  const [data, setData] = useState(() => loadData() || seedData(keyOf()));
+  const boot = useRef(null);
+  if (!boot.current) {
+    if (cloud) {
+      let cached = null;
+      try { const c = ls.get(cacheKey(uidc)); if (c) cached = sanitize(c); } catch (e) {}
+      boot.current = { data: cached || { ...emptyData(), welcomed: true, name: user.name || null }, ready: !!cached };
+    } else boot.current = { data: loadData() || seedData(keyOf()), ready: true };
+  }
+  const [data, setData] = useState(boot.current.data);
+  const [ready, setReady] = useState(boot.current.ready);
+  const [syncStatus, setSyncStatus] = useState(null);
+  const [loadIssue, setLoadIssue] = useState(false);
+  const syncRef = useRef(null);
+  if (cloud && !syncRef.current) {
+    syncRef.current = createSync(sb, uidc, setSyncStatus);
+    if (boot.current.ready) primeRows(syncRef.current, boot.current.data, uidc, true);
+  }
+  const sync = syncRef.current;
+  const [legacy, setLegacy] = useState(() => {
+    if (!cloud) return null;
+    const l = loadData();
+    return hasContent(l) ? l : null;
+  });
+  const clearLegacy = useRef(false);
   const [view, setView] = useState({ key: today, prev: null, dir: 'none' });
   const selected = view.key, dir = view.dir;
   const [freshId, setFreshId] = useState(null);
@@ -2055,20 +2629,104 @@ function App() {
   const sessionStart = useRef(Date.now());
   const missedBuf = useRef([]);
   const dataRef = useRef(data); dataRef.current = data;
+  const prevRef = useRef(data);
   SOUND.on = !!data.sound;
 
-  // persist
-  useEffect(() => { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} }, [data]);
+  // ---- persistence: only after the initial load finished, never an empty default over saved data
+  const storeKey = cloud ? cacheKey(uidc) : STORE;
+  useEffect(() => { if (ready) ls.set(storeKey, data); }, [data, ready]);
+  // ---- cloud: every change → outbox → Supabase
+  useEffect(() => {
+    const prev = prevRef.current; prevRef.current = data;
+    if (!cloud || !ready || prev === data) return;
+    const items = diffRows(prev, data, sync, uidc);
+    if (items.length) {
+      const ok = sync.enqueue(items);
+      if (clearLegacy.current && ok) { ls.del(STORE); clearLegacy.current = false; }
+    }
+  }, [data, ready]);
+  // ---- cloud: load from Supabase, then stay live
+  const lastPull = useRef(0);
+  const refresh = useCallback(async () => {
+    if (!cloud) return;
+    lastPull.current = Date.now();
+    try {
+      const srv = await sync.pull();
+      setData(d => buildFromServer(srv, d, sync, user));
+      setReady(true); setLoadIssue(false);
+      sync.flush();
+    } catch (e) {
+      console.warn('DayFlow: load failed', e);
+      setLoadIssue(true);
+      setSyncStatus(navigator.onLine ? 'error' : 'offline');
+    }
+  }, []);
+  useEffect(() => {
+    if (!cloud) return;
+    refresh();
+    const onRow = (table, p) => {
+      const type = p.eventType;
+      if (type === 'DELETE') {
+        const id = p.old && p.old.id; const key = table + ':' + id;
+        if (!id || sync.outbox.has(key)) return;
+        sync.rows.delete(key); sync.tomb.set(key, Date.now());
+        setData(d => {
+          for (const [k, l] of Object.entries(d.days)) if (l.some(t => t.id === id)) return { ...d, days: { ...d.days, [k]: l.filter(t => t.id !== id) } };
+          return d;
+        });
+        return;
+      }
+      const r = p.new; if (!r || !r.id) return;
+      const key = table + ':' + r.id;
+      const rts = parseTs(r.updated_at);
+      if (sync.outbox.has(key)) return;                                  // our newer change is on its way
+      if (rts != null && (sync.stamp.get(key) || 0) >= rts) return;       // already have this (or newer) — incl. our own echo
+      if (rts != null) sync.stamp.set(key, rts);
+      if (table === 'habits') {
+        const h = rowToHabit(r);
+        sync.rows.set(key, sig(habitToRow(h)));
+        setData(d => ({ ...d, habits: { ...d.habits, [h.id]: h } }));
+        return;
+      }
+      const t = rowToTask(r);
+      sync.rows.set(key, sig(taskToRow(t, r.day)));
+      setData(d => {
+        const days = { ...d.days };
+        let prevT = null;
+        for (const [k, l] of Object.entries(days)) {
+          const i = l.findIndex(x => x.id === t.id);
+          if (i >= 0) { prevT = l[i]; if (k !== r.day) days[k] = l.filter(x => x.id !== t.id); }
+        }
+        if (prevT && prevT.reminded) t.reminded = true;
+        const list = days[r.day] || [];
+        days[r.day] = list.some(x => x.id === t.id) ? list.map(x => (x.id === t.id ? t : x)) : [...list, t];
+        return { ...d, days };
+      });
+    };
+    sync.subscribe(onRow, refresh);
+    const online = () => { sync.flush(); refresh(); };
+    const offline = () => setSyncStatus('offline');
+    const visible = () => { if (document.visibilityState === 'visible') { sync.flush(); if (Date.now() - lastPull.current > 30000) refresh(); } };
+    window.addEventListener('online', online);
+    window.addEventListener('offline', offline);
+    document.addEventListener('visibilitychange', visible);
+    const tick = setInterval(() => { if (sync.pending()) sync.flush(); }, 30000);
+    return () => { sync.stop(); clearInterval(tick); window.removeEventListener('online', online); window.removeEventListener('offline', offline); document.removeEventListener('visibilitychange', visible); };
+  }, []);
+  // ask the browser to keep our storage (helps Safari not evict it)
+  useEffect(() => { try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} }, []);
   // keep lastSeen fresh (every 30s and when leaving)
   useEffect(() => {
     const stamp = () => setData(d => ({ ...d, lastSeen: Date.now() }));
     const id = setInterval(stamp, 30000);
-    const onHide = () => { try { localStorage.setItem(STORE, JSON.stringify({ ...dataRef.current, lastSeen: Date.now() })); } catch (e) {} };
+    const onHide = () => { if (readyRef.current) ls.set(storeKey, { ...dataRef.current, lastSeen: Date.now() }); };
+    const onVis = () => document.visibilityState === 'hidden' && onHide();
     window.addEventListener('pagehide', onHide);
-    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && onHide());
+    document.addEventListener('visibilitychange', onVis);
     stamp();
-    return () => { clearInterval(id); window.removeEventListener('pagehide', onHide); };
+    return () => { clearInterval(id); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onVis); };
   }, []);
+  const readyRef = useRef(ready); readyRef.current = ready;
   // unlock audio on first gesture
   useEffect(() => { const u = () => unlockAudio(); window.addEventListener('pointerdown', u, { once: true }); window.addEventListener('keydown', u, { once: true }); }, []);
   // clock
@@ -2080,8 +2738,8 @@ function App() {
     if (k !== today) { setView(v => (v.key === today ? { ...v, key: k } : v)); setToday(k); }
   }, [now]);
 
-  // habits appear on matching days (only the days the user looks at, plus today)
-  useEffect(() => { setData(d => materialize(materialize(d, today), selected)); }, [today, selected, data.habits]);
+  // habits appear on matching days (only the days the user looks at, plus today) — after loading
+  useEffect(() => { if (ready) setData(d => materialize(materialize(d, today), selected)); }, [today, selected, data.habits, ready]);
 
   const toast = useCallback((text, action, ms = 2600) => setToasts(t => [...t.slice(-2), { id: uid(), text, action, ms }]), []);
   const burst = useCallback((x, y) => {
@@ -2096,20 +2754,29 @@ function App() {
     const k = norm(text); const prev = d.learned[k];
     return { ...d.learned, [k]: { label: text.trim(), cat, count: (prev ? prev.count : 0) + 1, last: Date.now() } };
   };
+  const archiveHabit = (d, hid) => {
+    const h = d.habits[hid]; if (!h) return d;
+    const days = {};
+    for (const [dk, l] of Object.entries(d.days)) days[dk] = dk > today && l.some(x => x.habitId === hid && !x.done) ? l.filter(x => !(x.habitId === hid && !x.done)) : l;
+    return { ...d, habits: { ...d.habits, [hid]: { ...h, archived: true } }, days };
+  };
   const act = {
-    add: ({ text, cat, time, repeat }) => { const id = uid(); sfx.pop(); setFreshId(id); setTimeout(() => setFreshId(f => (f === id ? null : f)), 1200); setData(d => {
+    add: ({ text, cat, time, repeat }) => {
       const k = selected;
-      const learned = learn(d, text, cat);
-      const task = { id, text, cat, time: time || null, done: false, createdAt: Date.now() };
-      let habits = d.habits;
-      if (repeat) {
-        const h = { id: uid(), text, cat, time: time || null, repeat, start: k, skip: [] };
-        habits = { ...habits, [h.id]: h };
-        if (!habitOn(h, k)) return { ...d, learned, habits }; // will appear on the next matching day
-        task.habitId = h.id;
-      }
-      return { ...d, learned, habits, days: { ...d.days, [k]: [...(d.days[k] || []), task] } };
-    }); },
+      const h = repeat ? { id: newId(), text, cat, time: time || null, repeat, start: k, skip: [] } : null;
+      const showsHere = !h || habitOn(h, k);           // a habit may start on its next matching day
+      const id = h ? instId(h.id, k) : newId();
+      sfx.pop();
+      if (showsHere) { setFreshId(id); setTimeout(() => setFreshId(f => (f === id ? null : f)), 1200); }
+      setData(d => {
+        const learned = learn(d, text, cat);
+        const habits = h ? { ...d.habits, [h.id]: h } : d.habits;
+        if (!showsHere) return { ...d, learned, habits };
+        const list = d.days[k] || [];
+        const task = { id, text, cat, time: time || null, done: false, createdAt: Date.now(), order: nextOrder(list), habitId: h ? h.id : undefined };
+        return { ...d, learned, habits, days: { ...d.days, [k]: [...list, task] } };
+      });
+    },
     toggle: (k, id) => {
       const t = (dataRef.current.days[k] || []).find(x => x.id === id);
       if (!t) return;
@@ -2118,7 +2785,7 @@ function App() {
       if (done) {
         sfx.tick();
         setCelebrateId(id); setTimeout(() => setCelebrateId(c => (c === id ? null : c)), 1800);
-        const list = dataRef.current.days[k] || [];
+        const list = shown(dataRef.current.days[k] || []);
         if (list.length && list.every(x => x.id === id || x.done)) {
           setTimeout(() => {
             setComplete({ id: uid(), k, n: list.length }); sfx.complete();
@@ -2131,7 +2798,7 @@ function App() {
     update: (k, id, patch) => setData(d => {
       const list = d.days[k] || []; const t = list.find(x => x.id === id); if (!t) return d;
       let habits = d.habits;
-      if (t.habitId && habits[t.habitId]) {
+      if (t.habitId && habits[t.habitId] && !habits[t.habitId].archived) {
         const hp = {}; ['text', 'cat', 'time'].forEach(f => f in patch && (hp[f] = patch[f]));
         if (Object.keys(hp).length) habits = { ...habits, [t.habitId]: { ...habits[t.habitId], ...hp } };
       }
@@ -2144,29 +2811,29 @@ function App() {
       if (t.habitId && habits[t.habitId]) { const h = habits[t.habitId]; habits = { ...habits, [h.id]: { ...h, skip: [...(h.skip || []), k] } }; }
       return { ...d, habits, days: { ...d.days, [k]: d.days[k].filter(x => x.id !== id) } };
     }),
-    reorder: (k, ids) => updateDay(k, l => [...ids.map(id => l.find(t => t.id === id)).filter(Boolean), ...l.filter(t => !ids.includes(t.id))]),
+    reorder: (k, ids) => updateDay(k, l => l.map(t => { const i = ids.indexOf(t.id); return i < 0 || t.order === i ? t : { ...t, order: i }; })),
     moveToToday: (k, id) => {
       setData(d => {
         const t = (d.days[k] || []).find(x => x.id === id); if (!t) return d;
-        return { ...d, days: { ...d.days, [k]: d.days[k].filter(x => x.id !== id), [today]: [...(d.days[today] || []), { ...t, reminded: false, movedFrom: k }] } };
+        const tl = d.days[today] || [];
+        const copy = { id: newId(), text: t.text, cat: t.cat, time: t.time, done: false, doneAt: null, createdAt: Date.now(), order: nextOrder(tl) };
+        return { ...d, days: { ...d.days, [k]: d.days[k].map(x => (x.id === id ? { ...x, carriedTo: today } : x)), [today]: [...tl, copy] } };
       });
       toast('Moved to today', { label: 'Open', fn: () => goTo(today) }, 3500);
     },
     setRepeat: (k, id, repeat) => setData(d => {
       const list = d.days[k] || []; const t = list.find(x => x.id === id); if (!t) return d;
-      const existing = t.habitId && d.habits[t.habitId];
+      const existing = t.habitId && d.habits[t.habitId] && !d.habits[t.habitId].archived ? d.habits[t.habitId] : null;
       if (!repeat) {
         if (!existing) return d;
-        const habits = { ...d.habits }; delete habits[t.habitId];
-        const days = {};
-        for (const [dk, l] of Object.entries(d.days)) days[dk] = dk > today ? l.filter(x => !(x.habitId === t.habitId && !x.done)) : l;
-        days[k] = (days[k] || []).map(x => (x.id === id ? { ...x, habitId: undefined } : x));
-        return { ...d, habits, days };
+        const nd = archiveHabit(d, existing.id);
+        return { ...nd, days: { ...nd.days, [k]: (nd.days[k] || []).map(x => (x.id === id ? { ...x, habitId: undefined } : x)) } };
       }
       if (existing) return { ...d, habits: { ...d.habits, [existing.id]: { ...existing, repeat } } };
-      const h = { id: uid(), text: t.text, cat: t.cat, time: t.time || null, repeat, start: k, skip: [] };
+      const h = { id: newId(), text: t.text, cat: t.cat, time: t.time || null, repeat, start: k, skip: [] };
       return { ...d, habits: { ...d.habits, [h.id]: h }, days: { ...d.days, [k]: list.map(x => (x.id === id ? { ...x, habitId: h.id } : x)) } };
     }),
+    stopHabit: hid => setData(d => archiveHabit(d, hid)),
   };
 
   const goTo = useCallback(k => {
@@ -2189,14 +2856,23 @@ function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [logsOpen, settingsOpen]);
 
+  // carried-forward rows stay in the log but aren't shown on their old day
+  const viewDays = useMemo(() => {
+    let changed = false; const out = {};
+    for (const [k, l] of Object.entries(data.days)) { const s = shown(l); out[k] = s; if (s !== l) changed = true; }
+    return changed ? out : data.days;
+  }, [data.days]);
+  const viewData = useMemo(() => (viewDays === data.days ? data : { ...data, days: viewDays }), [data, viewDays]);
+
   /* ---------- reminders: only while open; missed ones are summarised honestly ---------- */
   const notifyOn = data.notify && perm === 'granted';
   useEffect(() => {
+    if (!ready) return;
     const d = dataRef.current;
     const fired = [], missed = [], silent = [];
     for (let i = 0; i < 7; i++) {
       const k = addDays(today, -i);
-      for (const t of d.days[k] || []) {
+      for (const t of shown(d.days[k] || [])) {
         if (!t.time || t.done || t.reminded) continue;
         const due = dueAt(k, t.time);
         if (due > now) continue;
@@ -2221,7 +2897,7 @@ function App() {
       missedBuf.current.push(...missed.map(({ k, t }) => ({ id: t.id, dayKey: k, text: t.text, time: t.time })));
       setBanners(b => [...b.filter(x => !x.missed), { id: 'missed', missed: true, items: [...missedBuf.current] }]);
     }
-  }, [now, today]);
+  }, [now, today, ready]);
 
   const toggleNotify = async () => {
     if (perm === 'unsupported') return toast('Notifications aren’t supported in this browser');
@@ -2232,8 +2908,32 @@ function App() {
     else toast('Notifications are blocked — enable them in browser settings');
   };
 
-  const tasks = data.days[selected] || [];
-  const streak = useMemo(() => dayStreak(data.days, today), [data.days, today]);
+  // bring data from before accounts into the account (then clear the old local-only copy)
+  const bringLegacy = () => {
+    if (!legacy) return;
+    const conv = toCloudShape(legacy);
+    clearLegacy.current = true;
+    let count = 0;
+    setData(d => { const r = mergeInto(d, conv); count = r.count; return r.data; });
+    setLegacy(null);
+    setTimeout(() => toast(`brought ${count} task${count === 1 ? '' : 's'} into your account ✨`), 50);
+  };
+  const importBackup = imported => {
+    if (!cloud) { setData({ ...imported, notify: data.notify, lastSeen: Date.now(), welcomed: true }); return; }
+    setData(d => mergeInto(d, toCloudShape(imported)).data);
+  };
+  const logOut = async () => {
+    try { await sync.flush(); } catch (e) {}
+    ls.del(cacheKey(uidc));
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+  };
+
+  const tasks = viewDays[selected] || [];
+  const streak = useMemo(() => dayStreak(viewDays, today), [viewDays, today]);
+
+  if (cloud && !ready) {
+    return <Splash text={loadIssue ? (navigator.onLine ? "couldn't load your flows. retrying…" : "you're offline. your flows will load as soon as you're back online.") : 'getting your flows…'} />;
+  }
 
   return (
     <div className="app">
@@ -2242,7 +2942,7 @@ function App() {
         <div className="brand">
           <div className="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDFB" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
           <div style={{ minWidth: 0 }}>
-            <h1>DayFlow</h1>
+            <h1>DayFlow {cloud && <SyncPill status={syncStatus} />}</h1>
             <p>{longDate(today)}</p>
           </div>
         </div>
@@ -2254,24 +2954,31 @@ function App() {
       </header>
 
       <DaySwitcher today={today} selected={selected} onSelect={goTo} />
-      <Greeting name={data.name} now={now} todayTasks={data.days[today] || []} />
+      <Greeting name={data.name} now={now} todayTasks={viewDays[today] || []} />
+      {legacy && (
+        <div className="migrate">
+          <button className="migrate-pill" onClick={bringLegacy}><Ico.upload size={16} />bring my existing tasks into my account</button>
+          <button className="migrate-x" onClick={() => setLegacy(null)} aria-label="Not now"><Ico.x size={14} /></button>
+        </div>
+      )}
 
       <div className="viewport">
         {/* one keyed array so the outgoing day keeps its instance (no re-entrance) while it slides out */}
         {[
           view.prev && view.prev !== selected ? (
-            <DayPanel key={view.prev} exiting dayKey={view.prev} today={today} tasks={data.days[view.prev] || []} habits={data.habits} data={data} now={now} dir={dir}
+            <DayPanel key={view.prev} exiting dayKey={view.prev} today={today} tasks={viewDays[view.prev] || []} habits={data.habits} data={viewData} now={now} dir={dir}
               act={act} burst={burst} onSwipe={() => {}} />
           ) : null,
-          <DayPanel key={selected} dayKey={selected} today={today} tasks={tasks} habits={data.habits} data={data} now={now} dir={dir} freshId={freshId} celebrateId={celebrateId} name={data.name}
+          <DayPanel key={selected} dayKey={selected} today={today} tasks={tasks} habits={data.habits} data={viewData} now={now} dir={dir} freshId={freshId} celebrateId={celebrateId} name={data.name}
             act={act} burst={burst} onSwipe={n => goTo(addDays(selected, n))} />,
         ].filter(Boolean)}
       </div>
 
       <Composer dayKey={selected} today={today} learned={data.learned} onAdd={act.add} />
 
-      <PastLogs open={logsOpen} onClose={() => setLogsOpen(false)} data={data} today={today} onJump={k => { setLogsOpen(false); goTo(k); }} />
-      <Settings open={settingsOpen} onClose={() => setSettingsOpen(false)} data={data} setData={setData} notifyOn={notifyOn} onToggleNotify={toggleNotify} toast={toast} today={today} />
+      <PastLogs open={logsOpen} onClose={() => setLogsOpen(false)} data={viewData} today={today} onJump={k => { setLogsOpen(false); goTo(k); }} />
+      <Settings open={settingsOpen} onClose={() => setSettingsOpen(false)} data={data} setData={setData} notifyOn={notifyOn} onToggleNotify={toggleNotify} toast={toast} today={today}
+        cloud={cloud} user={user} onImport={importBackup} onStopHabit={act.stopHabit} onLogOut={logOut} pending={() => (sync ? sync.pending() : 0)} />
 
       <div className="banners">
         {banners.map(b => (
@@ -2283,12 +2990,55 @@ function App() {
       <div className="toasts">{toasts.map(t => <Toast key={t.id} t={t} onClose={id => setToasts(s => s.filter(x => x.id !== id))} />)}</div>
       {complete && <DayComplete key={complete.id} info={complete} name={data.name} today={today} onClose={() => setComplete(null)} />}
       <Confetti bursts={bursts} />
-      {!data.welcomed && <Welcome onDone={v => setData(d => ({ ...d, name: v || null, welcomed: true }))} />}
+      {!cloud && !data.welcomed && <Welcome onDone={v => setData(d => ({ ...d, name: v || null, welcomed: true }))} />}
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+/* =========================================================================
+   Root: accounts when Supabase is configured, otherwise local-only mode
+   ========================================================================= */
+const CONFIG = window.DAYFLOW_CONFIG || {};
+const SB_URL = typeof CONFIG.supabaseUrl === 'string' && /^https?:\/\//.test(CONFIG.supabaseUrl) ? CONFIG.supabaseUrl : '';
+const SB_KEY = typeof CONFIG.supabaseAnonKey === 'string' && !CONFIG.supabaseAnonKey.startsWith('%%') ? CONFIG.supabaseAnonKey : '';
+const sb = SB_URL && SB_KEY && window.supabase
+  ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'dayflow-auth' } })
+  : null;
+const userOf = s => ({ id: s.user.id, email: s.user.email, name: (s.user.user_metadata && s.user.user_metadata.name) || null });
+
+function CloudRoot() {
+  const [auth, setAuth] = useState(() => {
+    const last = ls.get('dayflow:lastUser');
+    return last && last.id ? { status: 'in', user: last } : { status: 'loading' };   // open instantly from cache
+  });
+  const [recovery, setRecovery] = useState(() => /type=recovery/.test(location.hash));
+  useEffect(() => {
+    const { data } = sb.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true);
+      if (session && session.user) {
+        const u = userOf(session);
+        ls.set('dayflow:lastUser', u); ls.set('dayflow:hasAccount', true);
+        setAuth(a => (a.status === 'in' && a.user.id === u.id ? a : { status: 'in', user: u }));
+      } else if (event === 'SIGNED_OUT' || event === 'INITIAL_SESSION') {
+        if (event === 'INITIAL_SESSION' && !navigator.onLine && ls.get('dayflow:lastUser')) return; // offline: keep the cached account
+        ls.del('dayflow:lastUser');
+        setAuth({ status: 'out' });
+      }
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+  if (recovery) return <AuthScreen initial="reset" onRecovered={() => { setRecovery(false); try { history.replaceState(null, '', location.pathname); } catch (e) {} }} />;
+  if (auth.status === 'loading') return <Splash />;
+  if (auth.status === 'out') return <AuthScreen />;
+  return <App key={auth.user.id} mode="cloud" user={auth.user} />;
+}
+
+function Root() { return sb ? <CloudRoot /> : <App mode="local" />; }
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && location.hostname !== 'localhost') {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Root />);
 </script>
 </body>
 </html>
