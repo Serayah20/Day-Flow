@@ -18,6 +18,10 @@
   --shadow-lg:0 2px 6px rgba(59,43,35,.06), 0 24px 48px -20px rgba(59,43,35,.28);
   --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.22,1,.36,1);
   --r:16px;
+  --espresso:#2E211B; --sienna:#C96F4F; --rose:#D8A39D; --butter:#F2D7A7; --sage:#A3A57C; --plum:#8C5C6B;
+  --grad:linear-gradient(135deg,#E8997B 0%,#C96F4F 100%);
+  --glow:0 10px 24px -8px rgba(201,111,79,.6),0 2px 6px -2px rgba(201,111,79,.35);
+  --glow-lg:0 14px 32px -8px rgba(201,111,79,.7),0 2px 8px -2px rgba(201,111,79,.4);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--canvas);color:var(--ink)}
@@ -27,12 +31,22 @@ button{cursor:pointer;background:none;border:0;padding:0}
 input::placeholder{color:var(--mocha);opacity:.75}
 :focus-visible{outline:2px solid var(--peach);outline-offset:2px;border-radius:12px}
 h1,h2,h3,p{margin:0}
-.app{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 200px}
+.app{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 250px;position:relative}
+
+/* ---------- living background ---------- */
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(72px);opacity:.4;will-change:transform}
+.blobs i:nth-child(1){width:62vmax;height:62vmax;background:#E8997B;top:-24vmax;left:-20vmax;animation:drift1 20s ease-in-out infinite}
+.blobs i:nth-child(2){width:52vmax;height:52vmax;background:#F3D5CE;top:22vh;right:-22vmax;animation:drift2 20s ease-in-out infinite}
+.blobs i:nth-child(3){width:48vmax;height:48vmax;background:#F2D7A7;bottom:-24vmax;left:4vw;animation:drift3 20s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(16vw,10vh) scale(1.12)}66%{transform:translate(4vw,22vh) scale(.92)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-18vw,14vh) scale(.9)}66%{transform:translate(-8vw,-12vh) scale(1.1)}}
+@keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(14vw,-16vh) scale(1.08)}66%{transform:translate(-10vw,-6vh) scale(.94)}}
 
 /* ---------- header ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{width:40px;height:40px;border-radius:13px;background:var(--peach);display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -8px var(--peach);animation:logoIn .9s var(--spring) both}
+.logo{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -8px var(--peach);animation:logoIn .9s var(--spring) both}
 .brand h1{font-size:21px;font-weight:700;letter-spacing:-.035em;line-height:1.1}
 .brand p{font-size:13px;color:var(--mocha);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-actions{display:flex;align-items:center;gap:6px;flex:none}
@@ -49,7 +63,7 @@ h1,h2,h3,p{margin:0}
 .switcher{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px;box-shadow:var(--shadow)}
 .strip{position:relative;display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;min-width:0}
 .strip::-webkit-scrollbar{display:none}
-.ind{position:absolute;top:0;bottom:0;left:0;border-radius:15px;background:var(--peach);box-shadow:0 6px 16px -8px var(--peach-h);transition:transform .55s var(--spring),width .55s var(--spring),opacity .25s;z-index:0}
+.ind{position:absolute;top:0;bottom:0;left:0;border-radius:15px;background:var(--grad);box-shadow:var(--glow);transition:transform .45s var(--spring),width .45s var(--spring),opacity .25s;z-index:0}
 .day-pill{position:relative;z-index:1;flex:1 0 auto;min-height:48px;padding:4px 12px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:color .3s,transform .3s var(--spring);white-space:nowrap}
 .day-pill .l{font-size:13px;font-weight:600;letter-spacing:-.02em}
 .day-pill .d{font-size:11px;color:var(--mocha);transition:color .3s}
@@ -76,22 +90,31 @@ h1,h2,h3,p{margin:0}
 }
 
 /* ---------- day panel ---------- */
-.viewport{overflow-x:clip;margin:0 -16px;padding:18px 16px 0}
+.viewport{overflow-x:clip;margin:0 -48px;padding:18px 48px 0;position:relative}
 .panel{will-change:transform}
-.panel.next{animation:slideNext .6s var(--spring) both}
-.panel.prev{animation:slidePrev .6s var(--spring) both}
-.panel.none{animation:fadeUp .5s var(--ease) both}
-.day-head{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 18px 18px 22px;box-shadow:var(--shadow)}
-.day-head h2{font-size:28px;font-weight:700;letter-spacing:-.045em;line-height:1.05}
-.day-head .sub{font-size:13px;color:var(--mocha);margin-top:4px}
+.panel.next{animation:slideNext .45s var(--spring) both}
+.panel.prev{animation:slidePrev .45s var(--spring) both}
+.panel.none{animation:fadeUp .45s var(--ease) both}
+.panel.exit-next,.panel.exit-prev{position:absolute;top:18px;left:48px;right:48px;pointer-events:none;z-index:0}
+.panel.exit-next{animation:exitNext .28s cubic-bezier(.4,0,.6,1) forwards}
+.panel.exit-prev{animation:exitPrev .28s cubic-bezier(.4,0,.6,1) forwards}
+.day-head{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--espresso);color:var(--canvas);border-radius:26px;padding:22px 20px 22px 24px;box-shadow:0 2px 6px rgba(46,33,27,.12),0 26px 50px -22px rgba(46,33,27,.6)}
+.day-head::before{content:'';position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(232,153,123,.45),rgba(232,153,123,0) 70%);animation:heroGlow 8s ease-in-out infinite alternate;pointer-events:none}
+.day-head::after{content:'';position:absolute;width:180px;height:180px;left:-60px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(242,215,167,.25),rgba(242,215,167,0) 70%);pointer-events:none}
+.day-head>*{position:relative;z-index:1}
+.day-head h2{font-size:30px;font-weight:700;letter-spacing:-.045em;line-height:1.05;color:var(--canvas)}
+.day-head .sub{font-size:13px;color:rgba(250,245,240,.62);margin-top:4px}
 .day-head .count{margin-top:12px;font-size:14px;font-weight:600;display:flex;align-items:baseline;gap:5px}
-.count b{display:inline-block;font-weight:700;color:var(--ink);animation:countPop .5s var(--spring)}
-.count .muted{color:var(--mocha);font-weight:400}
+.count b{display:inline-block;font-weight:700;font-size:20px;color:var(--peach);animation:countPop .45s var(--spring)}
+.count span{color:rgba(250,245,240,.85)}
+.count .muted{color:rgba(250,245,240,.6);font-weight:400}
 .ring{flex:none;position:relative;width:84px;height:84px}
 .ring svg{transform:rotate(-90deg)}
-.ring .arc{transition:stroke-dashoffset .9s var(--spring),stroke .4s}
+.ring .arc{transition:stroke-dashoffset .5s var(--spring)}
+.ring .glowarc{filter:drop-shadow(0 0 6px rgba(232,153,123,.65))}
 .ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;letter-spacing:-.04em}
-.ring.full{animation:ringPop .7s var(--spring)}
+.ring.full{animation:ringPop .5s var(--spring)}
+.ring .pct{color:var(--canvas)}
 .section-t{display:flex;align-items:center;gap:10px;margin:26px 4px 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mocha)}
 .section-t::after{content:'';flex:1;height:1px;background:var(--line)}
 .section-t .n{background:var(--almond);color:var(--cocoa);border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:0}
@@ -103,10 +126,12 @@ h1,h2,h3,p{margin:0}
 .shell.leaving>.inner{overflow:hidden}
 .shell.dragging{z-index:5;position:relative;transition:none}
 .shell.shifting{transition:transform .28s var(--ease)}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:cardIn .6s var(--spring) both;transition:box-shadow .25s,transform .3s var(--spring),background .4s,border-color .4s}
-.card:hover{box-shadow:var(--shadow-lg)}
-.dragging .card{box-shadow:var(--shadow-lg);transform:scale(1.025) rotate(-.4deg)}
-.card.done{background:var(--almond);border-color:var(--almond);box-shadow:none}
+.card{--cat:#857065;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 4px 0 0 var(--cat),var(--shadow);animation:cardIn .5s var(--spring) backwards;transition:box-shadow .3s,transform .35s var(--spring),background .4s,border-color .4s}
+.card:hover{box-shadow:inset 4px 0 0 var(--cat),var(--shadow-lg);transform:translateY(-3px)}
+.card.fresh{animation:dropIn2 .5s var(--spring) backwards,glowPulse .5s ease-out .15s}
+.dragging .card{box-shadow:inset 4px 0 0 var(--cat),var(--shadow-lg);transform:scale(1.04) rotate(-1deg)}
+.card.done{background:var(--almond);border-color:var(--almond);box-shadow:inset 4px 0 0 var(--cat)}
+.card.done:hover{box-shadow:inset 4px 0 0 var(--cat),var(--shadow)}
 .card.checking{overflow:hidden}
 .card.checking::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(217,178,124,.38) 45%,rgba(243,213,206,.6) 52%,transparent 66%);transform:translateX(-100%);animation:shimmer .8s var(--ease) forwards;pointer-events:none}
 .row{display:flex;align-items:flex-start;gap:2px;padding:6px 4px 6px 4px}
@@ -115,7 +140,7 @@ h1,h2,h3,p{margin:0}
 .check:hover .box{border-color:var(--peach)}
 .check:active .box{transform:scale(.82)}
 .box svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s var(--ease) .08s}
-.box.on{background:var(--cocoa);border-color:var(--cocoa);transform:scale(1.08)}
+.box.on{background:var(--cocoa);border-color:var(--cocoa);transform:scale(1.08);animation:boxPop .45s var(--spring)}
 .box.on svg path{stroke-dashoffset:0}
 .body{flex:1;min-width:0;padding:10px 4px 6px}
 .title-line{display:flex;align-items:flex-start;gap:10px}
@@ -133,8 +158,8 @@ h1,h2,h3,p{margin:0}
 .chip:hover{background:var(--almond);color:var(--ink)}
 .chip.solid{background:var(--blush);border-color:var(--blush);color:var(--ink)}
 .chip.time{background:var(--almond);border-color:var(--almond);color:var(--ink)}
-.chip.peach{background:var(--peach);border-color:var(--peach);color:var(--card)}
-.chip.peach:hover{background:var(--peach-h)}
+.chip.peach{background:var(--grad);border-color:transparent;color:var(--card);box-shadow:var(--glow)}
+.chip.peach:hover{background:var(--grad);box-shadow:var(--glow-lg)}
 .chip.ghost{opacity:.5;border-style:dashed}
 .card:hover .chip.ghost,.card:focus-within .chip.ghost,.chip.ghost:focus-visible{opacity:1}
 @media (hover:none){.chip.ghost{opacity:.8}}
@@ -153,16 +178,16 @@ h1,h2,h3,p{margin:0}
 .drawer-in{padding:4px 14px 14px 50px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg{display:inline-flex;background:var(--almond);border-radius:13px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{min-height:38px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mocha);transition:background .25s,color .25s,transform .3s var(--spring)}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px rgba(59,43,35,.25)}
+.seg button.on{background:var(--card);color:var(--sienna);box-shadow:0 4px 12px -4px rgba(201,111,79,.45);animation:chipPop .4s var(--spring)}
 .seg button:active{transform:scale(.92)}
 .dows{display:flex;gap:4px;flex-wrap:wrap}
 .dows button{width:38px;height:38px;border-radius:12px;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--mocha);transition:all .25s var(--spring)}
-.dows button.on{background:var(--peach);border-color:var(--peach);color:var(--card);transform:scale(1.04)}
+.dows button.on{background:var(--grad);border-color:transparent;color:var(--card);box-shadow:var(--glow);animation:chipPop .4s var(--spring)}
 .time-input{height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 10px;font-weight:600;font-size:14px;color:var(--ink)}
 .small-btn{min-height:40px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:600;background:var(--almond);color:var(--ink);transition:transform .3s var(--spring),background .2s}
 .small-btn:active{transform:scale(.92)}
-.small-btn.primary{background:var(--peach);color:var(--card)}
-.small-btn.primary:hover{background:var(--peach-h)}
+.small-btn.primary{background:var(--grad);color:var(--card);box-shadow:var(--glow)}
+.small-btn.primary:hover{box-shadow:var(--glow-lg)}
 .small-btn.ink{background:var(--ink);color:var(--card)}
 .confirm{padding:2px 14px 14px 50px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--mocha)}
 .confirm span{flex:1 0 100%;margin-bottom:2px}
@@ -175,7 +200,7 @@ h1,h2,h3,p{margin:0}
 .allclear{display:flex;align-items:center;gap:10px;justify-content:center;padding:18px;color:var(--cocoa);font-weight:600;font-size:14px;animation:popIn .6s var(--spring) both}
 
 /* ---------- composer ---------- */
-.composer-wrap{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 12px max(14px,env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(to top,var(--canvas) 55%,rgba(250,245,240,0))}
+.composer-wrap{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 12px max(12px,env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(to top,rgba(250,245,240,.97) 60%,rgba(250,245,240,0))}
 .composer{max-width:616px;margin:0 auto;position:relative;pointer-events:auto;padding-top:26px}
 .bar{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:var(--shadow-lg);transition:border-color .25s,box-shadow .25s}
 .bar:focus-within{border-color:var(--peach);box-shadow:var(--shadow-lg),0 0 0 4px rgba(232,153,123,.14)}
@@ -187,8 +212,8 @@ h1,h2,h3,p{margin:0}
 .bar .opt.on{background:var(--blush);color:var(--ink)}
 .bar .opt:active{transform:scale(.88)}
 .bar .opt .tag{position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--peach);border:2px solid var(--card)}
-.add{width:48px;height:44px;border-radius:15px;background:var(--peach);color:var(--card);display:grid;place-items:center;flex:none;transition:background .2s,transform .4s var(--spring),opacity .2s}
-.add:hover{background:var(--peach-h)}
+.add{width:48px;height:44px;border-radius:15px;background:var(--grad);color:var(--card);display:grid;place-items:center;flex:none;box-shadow:var(--glow);transition:box-shadow .25s,transform .4s var(--spring),opacity .2s}
+.add:hover{box-shadow:var(--glow-lg);transform:translateY(-1px) scale(1.05)}
 .add:active{transform:scale(.86)}
 .add:disabled{opacity:.45;cursor:default}
 .add.pop{animation:addPop .5s var(--spring)}
@@ -200,46 +225,56 @@ h1,h2,h3,p{margin:0}
 .cue{min-height:40px;max-width:100%;padding:0 8px 0 14px;border-radius:999px;background:var(--blush);color:var(--ink);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 20px -10px rgba(59,43,35,.35);animation:cueIn .45s var(--spring) both;transition:transform .3s var(--spring),background .2s,box-shadow .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cue:hover{transform:translateY(-2px) scale(1.02)}
 .cue:active{transform:scale(.94)}
-.cue.hl{background:var(--peach);color:var(--card)}
+.cue.hl{background:var(--grad);color:var(--card);box-shadow:var(--glow)}
 .cue .k{font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;background:rgba(255,253,251,.6);color:var(--ink)}
 .cue.hl .k{background:rgba(255,253,251,.25);color:var(--card)}
 .cue .yours{font-size:11px;font-weight:600;opacity:.8}
 .cue .cd{width:8px;height:8px;border-radius:50%;flex:none}
 .cue .txt{overflow:hidden;text-overflow:ellipsis}
 .cue.out{animation:cueOut .2s ease forwards}
-.ctx{font-size:12px;color:var(--mocha);text-align:center;margin-top:7px;min-height:18px}
+.ctx{font-size:12px;color:var(--mocha);text-align:center;margin-top:6px;min-height:18px}
+.cats{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.cats::-webkit-scrollbar{display:none}
+.cat{position:relative;flex:1 0 auto;height:36px;padding:0 12px 0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink);background:var(--tint);border:1.5px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s,transform .3s var(--spring)}
+.cat::before{content:'';position:absolute;inset:-4px 0}
+.cat i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;transition:transform .35s var(--spring)}
+.cat:hover{transform:translateY(-2px)}
+.cat:active{transform:scale(.9)}
+.cat.on{border-color:var(--c);background:var(--tint-on);box-shadow:0 8px 18px -10px var(--c);animation:chipPop .4s var(--spring)}
+.cat.on i{transform:scale(1.35)}
+@media (max-width:520px){.ctx{display:none}.cats{gap:5px}.cat{flex:1 1 0;min-width:0;padding:0 6px;gap:5px;font-size:12.5px}}
 
 /* ---------- overlay / drawer / sheet ---------- */
 .scrim{position:fixed;inset:0;background:rgba(59,43,35,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:50;animation:fade .3s ease both}
 .scrim.out{animation:fadeOut .3s ease forwards}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--canvas);z-index:51;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:drawerIn .55s var(--spring) both;border-left:1px solid var(--line)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--canvas);z-index:51;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:drawerIn .45s var(--spring) both;border-left:1px solid var(--line)}
 .drawer.out{animation:drawerOut .32s var(--ease) forwards}
-.sheet{position:fixed;left:50%;bottom:0;width:min(560px,100vw);max-height:88vh;background:var(--canvas);z-index:51;border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:sheetIn .55s var(--spring) both;border:1px solid var(--line);border-bottom:0}
+.sheet{position:fixed;left:50%;bottom:0;width:min(560px,100vw);max-height:88vh;background:var(--canvas);z-index:51;border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;animation:sheetIn .45s var(--spring) both;border:1px solid var(--line);border-bottom:0}
 .sheet.out{animation:sheetOut .3s var(--ease) forwards}
 .d-head{display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 16px 12px 22px}
 .d-head h2{font-size:22px;font-weight:700;letter-spacing:-.04em}
 .d-body{overflow-y:auto;padding:4px 16px max(28px,env(safe-area-inset-bottom));flex:1}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;animation:cardIn .55s var(--spring) both}
-.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.04em}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;animation:cardIn .45s var(--spring) both}
+.stat b{display:block;font-size:22px;font-weight:700;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:12px;color:var(--mocha)}
 .spark{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-sizing:content-box}
 .spark i{flex:1;border-radius:5px;background:var(--almond);min-height:4px;transform-origin:bottom;animation:grow .7s var(--spring) both;position:relative}
-.spark i.hit{background:var(--peach)}
-.spark i.today{background:var(--ink)}
+.spark i.hit{background:linear-gradient(to top,#C96F4F,#E8997B)}
+.spark i.today{background:linear-gradient(to top,#2E211B,#8C5C6B)}
 .blk{margin-top:22px}
 .blk h3{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mocha);margin:0 4px 10px}
-.log{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;animation:cardIn .55s var(--spring) both}
+.log{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;animation:cardIn .45s var(--spring) both}
 .log-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .log-top b{font-size:15px;font-weight:700;letter-spacing:-.02em}
 .log-top .r{font-size:13px;color:var(--mocha);font-weight:600}
 .bar-track{height:6px;border-radius:99px;background:var(--almond);margin:10px 0 10px;overflow:hidden}
-.bar-fill{height:100%;border-radius:99px;background:var(--peach);transform-origin:left;animation:barGrow .9s var(--spring) both}
-.bar-fill.full{background:var(--ink)}
+.bar-fill{height:100%;border-radius:99px;background:var(--grad);transform-origin:left;animation:barGrow .9s var(--spring) both}
+.bar-fill.full{background:linear-gradient(90deg,#C96F4F,#8C5C6B)}
 .done-list{display:flex;flex-wrap:wrap;gap:6px}
 .done-chip{font-size:12.5px;font-weight:600;color:var(--cocoa);background:var(--almond);border-radius:999px;padding:4px 10px 4px 7px;display:inline-flex;align-items:center;gap:5px}
 .log .open{margin-top:10px}
-.habit-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;animation:cardIn .55s var(--spring) both}
+.habit-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px;animation:cardIn .45s var(--spring) both}
 .habit-row .t{flex:1;min-width:0;font-weight:600;font-size:14.5px}
 .habit-row .s{font-size:12px;color:var(--mocha);font-weight:400}
 .muted-note{color:var(--mocha);font-size:13.5px;padding:6px 4px}
@@ -255,14 +290,14 @@ h1,h2,h3,p{margin:0}
 .set-row .s{font-size:12.5px;color:var(--mocha)}
 .toggle{width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .3s}
 .toggle::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--card);box-shadow:0 2px 6px rgba(59,43,35,.2);transition:transform .45s var(--spring)}
-.toggle.on{background:var(--peach)}
+.toggle.on{background:var(--grad);box-shadow:var(--glow)}
 .toggle.on::after{transform:translateX(20px)}
 
 /* ---------- banners & toasts ---------- */
 .banners{position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;pointer-events:none}
-.banner{pointer-events:auto;width:min(480px,100%);background:var(--ink);color:var(--card);border-radius:20px;padding:14px 14px 14px 16px;box-shadow:var(--shadow-lg);display:flex;gap:12px;align-items:flex-start;animation:dropIn .6s var(--spring) both}
+.banner{pointer-events:auto;width:min(480px,100%);background:var(--espresso);color:var(--card);border-radius:20px;padding:14px 14px 14px 16px;box-shadow:var(--shadow-lg);display:flex;gap:12px;align-items:flex-start;animation:dropIn .5s var(--spring) both}
 .banner.out{animation:liftOut .3s var(--ease) forwards}
-.banner .bell{width:38px;height:38px;border-radius:12px;background:var(--peach);display:grid;place-items:center;flex:none;animation:ring 1.2s ease .25s 2}
+.banner .bell{width:38px;height:38px;border-radius:12px;background:var(--grad);box-shadow:var(--glow);display:grid;place-items:center;flex:none;animation:ring 1.2s ease .25s 2}
 .banner .bt{flex:1;min-width:0}
 .banner .bt b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em}
 .banner .bt span{font-size:13px;color:var(--blush)}
@@ -272,19 +307,19 @@ h1,h2,h3,p{margin:0}
 .banner .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .banner .acts button{min-height:36px;padding:0 12px;border-radius:11px;font-size:13px;font-weight:600;background:rgba(255,253,251,.12);transition:background .2s,transform .3s var(--spring)}
 .banner .acts button:active{transform:scale(.92)}
-.banner .acts button.p{background:var(--peach)}
-.toasts{position:fixed;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
-.toast{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--card);border-radius:16px;padding:6px 6px 6px 16px;min-height:48px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:600;max-width:min(440px,100%);animation:toastIn .5s var(--spring) both}
+.banner .acts button.p{background:var(--grad);box-shadow:var(--glow)}
+.toasts{position:fixed;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 150px);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.toast{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:var(--espresso);color:var(--card);border-radius:16px;padding:6px 6px 6px 16px;min-height:48px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:600;max-width:min(440px,100%);animation:toastIn .5s var(--spring) both}
 .toast.out{animation:toastOut .25s var(--ease) forwards}
 .toast .msg{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 0}
-.toast button{min-height:36px;padding:0 14px;border-radius:11px;background:var(--peach);font-weight:700;font-size:13px;flex:none;transition:transform .3s var(--spring)}
+.toast button{min-height:36px;padding:0 14px;border-radius:11px;background:var(--grad);box-shadow:var(--glow);font-weight:700;font-size:13px;flex:none;transition:transform .3s var(--spring)}
 .toast button:active{transform:scale(.9)}
 .toast .timer{position:absolute;left:0;bottom:0;height:3px;background:var(--peach);animation:timer linear forwards;transform-origin:left;width:100%}
 
 /* ---------- confetti ---------- */
 .fx{position:fixed;inset:0;pointer-events:none;z-index:70}
 .fx i{position:absolute;display:block;animation:burst var(--t,.9s) cubic-bezier(.12,.75,.3,1) forwards}
-.fx .halo{position:absolute;width:20px;height:20px;border-radius:50%;border:2px solid var(--gold);transform:translate(-50%,-50%);animation:halo .7s var(--ease) forwards}
+.fx .halo{position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid var(--gold);transform:translate(-50%,-50%);animation:halo .7s var(--ease) forwards}
 
 /* ---------- keyframes ---------- */
 @keyframes logoIn{from{transform:scale(.4) rotate(-30deg);opacity:0}}
@@ -292,11 +327,18 @@ h1,h2,h3,p{margin:0}
 @keyframes fade{from{opacity:0}}
 @keyframes fadeOut{to{opacity:0}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
-@keyframes slideNext{from{opacity:0;transform:translateX(64px) scale(.985)}}
-@keyframes slidePrev{from{opacity:0;transform:translateX(-64px) scale(.985)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
-@keyframes countPop{from{transform:scale(1.6) translateY(-3px);color:var(--peach)}}
-@keyframes ringPop{40%{transform:scale(1.1)}}
+@keyframes slideNext{from{opacity:0;transform:translateX(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes slidePrev{from{opacity:0;transform:translateX(-40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes exitNext{to{opacity:0;transform:translateX(-40px) scale(.97)}}
+@keyframes exitPrev{to{opacity:0;transform:translateX(40px) scale(.97)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes dropIn2{0%{opacity:0;transform:translateY(60px) scale(.9)}60%{opacity:1;transform:translateY(-4px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes glowPulse{0%{box-shadow:inset 4px 0 0 var(--cat),0 0 0 0 rgba(232,153,123,.75)}100%{box-shadow:inset 4px 0 0 var(--cat),0 0 0 16px rgba(232,153,123,0)}}
+@keyframes chipPop{0%{transform:scale(1)}35%{transform:scale(1.18)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes boxPop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1.08)}}
+@keyframes heroGlow{from{transform:translate(0,0) scale(1)}to{transform:translate(-40px,30px) scale(1.25)}}
+@keyframes countPop{from{transform:scale(1.8) translateY(-4px);color:var(--butter)}}
+@keyframes ringPop{40%{transform:scale(1.16) rotate(6deg)}}
 @keyframes shimmer{to{transform:translateX(100%)}}
 @keyframes dotPop{0%{transform:scale(.2)}60%{transform:scale(1.6)}100%{transform:scale(1)}}
 @keyframes breathe{50%{transform:scale(1.06)}}
@@ -306,7 +348,7 @@ h1,h2,h3,p{margin:0}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @keyframes addPop{40%{transform:scale(1.18) rotate(90deg)}}
 @keyframes sheetUp{from{opacity:0;transform:translateY(14px) scale(.96)}}
-@keyframes cueIn{from{opacity:0;transform:translateY(12px) scale(.6)}}
+@keyframes cueIn{from{opacity:0;transform:translateY(12px) scale(.6)}to{opacity:1;transform:none}}
 @keyframes cueOut{to{opacity:0;transform:scale(.7)}}
 @keyframes drawerIn{from{transform:translateX(100%)}}
 @keyframes drawerOut{to{transform:translateX(100%)}}
@@ -326,6 +368,11 @@ h1,h2,h3,p{margin:0}
 /* ---------- reduced motion: springs & confetti become simple fades ---------- */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition-duration:.15s!important;transition-timing-function:ease!important}
+  .blobs i,.day-head::before{animation:none!important}
+  .panel.exit-next,.panel.exit-prev{animation:fadeOut .2s ease forwards!important}
+  .card.fresh{animation:fade .25s ease both!important}
+  .cat.on,.dows button.on,.seg button.on,.box.on{animation:none!important}
+  .card:hover,.cat:hover,.add:hover{transform:none}
   .panel.next,.panel.prev,.panel.none,.card,.cue,.opts,.stat,.log,.habit-row,.cue-chip,.empty,.allclear,.day-pill.jump,.logo,.toast,.banner{animation:fade .25s ease both!important}
   .drawer{animation:fade .25s ease both!important}
   .sheet{animation:fade .25s ease both!important;transform:translateX(-50%)}
@@ -382,14 +429,16 @@ const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion:
    Categories & starter cue dictionary
    ========================================================================= */
 const CATS = {
-  life:    { name: 'Life',    color: '#E8997B' },
-  fitness: { name: 'Fitness', color: '#A87C63' },
-  content: { name: 'Content', color: '#F3D5CE' },
-  study:   { name: 'Study',   color: '#3B2B23' },
-  other:   { name: 'Other',   color: '#857065' },
+  fitness: { name: 'Gym',     color: '#A3A57C', tint: 'rgba(163,165,124,.18)', on: 'rgba(163,165,124,.32)' },
+  content: { name: 'Content', color: '#D8A39D', tint: 'rgba(216,163,157,.2)',  on: 'rgba(216,163,157,.38)' },
+  build:   { name: 'Build',   color: '#C96F4F', tint: 'rgba(201,111,79,.13)',  on: 'rgba(201,111,79,.24)' },
+  life:    { name: 'Life',    color: '#F2D7A7', tint: 'rgba(242,215,167,.38)', on: 'rgba(242,215,167,.7)' },
+  study:   { name: 'Study',   color: '#8C5C6B', tint: 'rgba(140,92,107,.13)',  on: 'rgba(140,92,107,.24)' },
+  other:   { name: 'Other',   color: '#857065', tint: 'rgba(133,112,101,.12)', on: 'rgba(133,112,101,.22)' }, // legacy only
 };
-const CAT_ORDER = Object.keys(CATS);
-const dotStyle = cat => ({ background: CATS[cat]?.color || CATS.other.color, boxShadow: cat === 'content' ? 'inset 0 0 0 1.5px #E8997B' : 'none' });
+const CAT_ORDER = ['fitness', 'content', 'build', 'life', 'study'];
+const catColor = cat => (CATS[cat] || CATS.other).color;
+const dotStyle = cat => ({ background: catColor(cat), boxShadow: cat === 'life' ? 'inset 0 0 0 1.5px rgba(201,111,79,.35)' : 'none' });
 
 const D = (label, cat, keys) => ({ label, cat, keys });
 const DICT = [
@@ -432,13 +481,20 @@ const DICT = [
   D('Batch Reels', 'content', ['reel', 'batch', 'short']),
   D('Newsletter Draft', 'content', ['newsletter', 'blog', 'draft']),
   D('Story Updates', 'content', ['story', 'stories']),
+  // build
+  D('Code / Build Feature', 'build', ['code', 'build', 'feature', 'dev']),
+  D('Fix Bugs', 'build', ['bug', 'fix', 'debug']),
+  D('Ship Side Project', 'build', ['ship', 'side', 'project', 'launch']),
+  D('Design Mockups', 'build', ['design', 'mockup', 'figma', 'wirefram']),
+  D('Write Docs', 'build', ['docs', 'document', 'readme']),
+  D('Deploy & Test', 'build', ['deploy', 'test', 'release']),
   // study
   D('Study Session', 'study', ['study', 'focus', 'deep']),
   D('Revise Notes', 'study', ['revis', 'notes', 'review']),
   D('Practice Problems', 'study', ['practice', 'problem', 'exercise', 'math']),
   D('Flashcards Review', 'study', ['flash', 'cards', 'anki']),
   D('Lecture Catch-up', 'study', ['lecture', 'class', 'course']),
-  D('Assignment Due', 'study', ['assign', 'homework', 'essay', 'due']),
+  D('Assignment Due', 'study', ['assign', 'homework', 'essay']),
   D('Read Research Paper', 'study', ['paper', 'research', 'article']),
   D('Language Practice', 'study', ['language', 'spanish', 'french', 'duolingo', 'vocab']),
   D('Exam Prep', 'study', ['exam', 'test', 'quiz']),
@@ -648,11 +704,16 @@ function ProgressRing({ done, total }) {
   return (
     <div className={`ring ${full ? 'full' : ''}`} role="img" aria-label={`${done} of ${total} achieved`}>
       <svg width="84" height="84" viewBox="0 0 84 84">
-        <circle cx="42" cy="42" r={r} fill="none" stroke="#F5ECE6" strokeWidth="9" />
-        <circle className="arc" cx="42" cy="42" r={r} fill="none" stroke={full ? '#3B2B23' : '#E8997B'} strokeWidth="9" strokeLinecap="round"
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#E8997B" /><stop offset="100%" stopColor="#C96F4F" />
+          </linearGradient>
+        </defs>
+        <circle cx="42" cy="42" r={r} fill="none" stroke="rgba(250,245,240,.12)" strokeWidth="9" />
+        <circle className="arc glowarc" cx="42" cy="42" r={r} fill="none" stroke="url(#ringGrad)" strokeWidth="9" strokeLinecap="round"
           strokeDasharray={C} strokeDashoffset={C * (1 - pct)} />
       </svg>
-      <div className="pct">{Math.round(pct * 100)}<span style={{ fontSize: 11, fontWeight: 600, color: '#857065', marginLeft: 1 }}>%</span></div>
+      <div className="pct">{Math.round(pct * 100)}<span style={{ fontSize: 11, fontWeight: 600, color: 'rgba(250,245,240,.6)', marginLeft: 1 }}>%</span></div>
     </div>
   );
 }
@@ -737,7 +798,7 @@ function RepeatPicker({ value, onChange }) {
   );
 }
 
-function TaskCard({ task, dayKey, today, now, habit, streak, delay, act, burst, onGripDown, dragStyle, dragging, shifting, shellRef }) {
+function TaskCard({ task, dayKey, today, now, habit, streak, delay, fresh, act, burst, onGripDown, dragStyle, dragging, shifting, shellRef }) {
   const [phase, setPhase] = useState('idle');
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(task.text);
@@ -747,7 +808,9 @@ function TaskCard({ task, dayKey, today, now, habit, streak, delay, act, burst, 
   const isPast = dayKey < today;
   const isToday = dayKey === today;
   const timers = useRef([]);
+  const cardRef = useRef();
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => { if (fresh && cardRef.current) cardRef.current.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); }, []);
 
   const check = () => {
     if (phase !== 'idle') return;
@@ -768,7 +831,7 @@ function TaskCard({ task, dayKey, today, now, habit, streak, delay, act, burst, 
     setEditing(false);
   };
   const cycleCat = () => {
-    const next = CAT_ORDER[(CAT_ORDER.indexOf(task.cat) + 1) % CAT_ORDER.length];
+    const next = CAT_ORDER[(CAT_ORDER.indexOf(task.cat) + 1) % CAT_ORDER.length]; // legacy 'other' → first
     act.update(dayKey, task.id, { cat: next }); setDotPop(p => p + 1);
   };
   const togglePanel = p => setPanel(cur => (cur === p ? null : p));
@@ -786,7 +849,7 @@ function TaskCard({ task, dayKey, today, now, habit, streak, delay, act, burst, 
   return (
     <div ref={shellRef} className={`shell ${phase === 'leaving' ? 'leaving' : ''} ${dragging ? 'dragging' : ''} ${shifting ? 'shifting' : ''}`} style={dragStyle}>
       <div className="inner">
-        <article className={`card ${task.done ? 'done' : ''} ${phase === 'checking' ? 'checking' : ''}`} style={{ animationDelay: `${delay}ms` }}>
+        <article ref={cardRef} className={`card ${task.done ? 'done' : ''} ${phase === 'checking' ? 'checking' : ''} ${fresh ? 'fresh' : ''}`} style={{ '--cat': catColor(task.cat), animationDelay: fresh ? '0ms' : `${delay}ms` }}>
           <div className="row">
             <button className="check" onClick={check} role="checkbox" aria-checked={checked} aria-label={`${checked ? 'Unmark' : 'Mark'} “${task.text}” as achieved`}>
               <span ref={boxRef} className={`box ${checked ? 'on' : ''}`}>
@@ -795,7 +858,7 @@ function TaskCard({ task, dayKey, today, now, habit, streak, delay, act, burst, 
             </button>
             <div className="body">
               <div className="title-line">
-                <button className="dot" onClick={cycleCat} aria-label={`Category: ${CATS[task.cat]?.name || 'Other'}. Tap to change`} title={CATS[task.cat]?.name}>
+                <button className="dot" onClick={cycleCat} aria-label={`Category: ${(CATS[task.cat] || CATS.other).name}. Tap to change`} title={(CATS[task.cat] || CATS.other).name}>
                   <i key={dotPop} className={dotPop ? 'pop' : ''} style={dotStyle(task.cat)} />
                 </button>
                 {editing ? (
@@ -927,14 +990,14 @@ function PendingList({ tasks, renderCard, onReorder }) {
 /* =========================================================================
    Day panel
    ========================================================================= */
-function DayPanel({ dayKey, today, tasks, habits, data, now, dir, act, burst, onSwipe }) {
+function DayPanel({ dayKey, today, tasks, habits, data, now, dir, exiting, freshId, act, burst, onSwipe }) {
   const mountedAt = useRef(Date.now());
   const touch = useRef(null);
   const pending = tasks.filter(t => !t.done);
   const achieved = tasks.filter(t => t.done).sort((a, b) => (a.doneAt || 0) - (b.doneAt || 0));
   const total = tasks.length, done = achieved.length;
   const diff = diffDays(dayKey, today);
-  const delayFor = i => (Date.now() - mountedAt.current < 800 ? Math.min(i, 10) * 55 + 80 : 0);
+  const delayFor = i => (Date.now() - mountedAt.current < 800 ? Math.min(i, 12) * 60 + 60 : 0);
   const streaks = useMemo(() => {
     const m = {};
     for (const t of tasks) if (t.habitId && habits[t.habitId]) m[t.habitId] = habitStreak(data, habits[t.habitId], today);
@@ -943,11 +1006,11 @@ function DayPanel({ dayKey, today, tasks, habits, data, now, dir, act, burst, on
 
   const card = (t, i, extra = {}) => (
     <TaskCard key={t.id} task={t} dayKey={dayKey} today={today} now={now} habit={t.habitId ? habits[t.habitId] : null}
-      streak={streaks[t.habitId] || 0} delay={delayFor(i)} act={act} burst={burst} {...extra} />
+      streak={streaks[t.habitId] || 0} delay={delayFor(i)} fresh={t.id === freshId} act={act} burst={burst} {...extra} />
   );
 
   return (
-    <section className={`panel ${dir}`}
+    <section className={`panel ${exiting ? `exit-${dir}` : dir}`} aria-hidden={exiting || undefined}
       onTouchStart={e => { if (e.target.closest('.grip,input,.strip')) return; const p = e.touches[0]; touch.current = { x: p.clientX, y: p.clientY }; }}
       onTouchEnd={e => {
         const s = touch.current; touch.current = null; if (!s) return;
@@ -1091,7 +1154,7 @@ function Composer({ dayKey, today, learned, onAdd }) {
         )}
         <div className="bar" ref={barRef} onAnimationEnd={e => e.currentTarget.classList.remove('snap', 'shake')}>
           <button className="opt" onClick={() => { const c = CAT_ORDER[(CAT_ORDER.indexOf(cat) + 1) % CAT_ORDER.length]; setCatOverride(c); }}
-            aria-label={`Category: ${CATS[cat].name}. Tap to change`} title={CATS[cat].name}>
+            aria-label={`Category: ${(CATS[cat] || CATS.other).name}. Tap to change`} title={(CATS[cat] || CATS.other).name}>
             <i key={cat} style={{ width: 12, height: 12, borderRadius: '50%', display: 'block', animation: REDUCED ? 'none' : 'dotPop .45s var(--spring)', ...dotStyle(cat) }} />
           </button>
           <input ref={inputRef} className="main" value={text} placeholder={placeholder} onChange={onChange} onKeyDown={onKey}
@@ -1104,6 +1167,15 @@ function Composer({ dayKey, today, learned, onAdd }) {
           <button ref={addRef} className="add" onClick={submit} aria-label="Add task" onAnimationEnd={e => e.currentTarget.classList.remove('pop')}>
             <Ico.plus />
           </button>
+        </div>
+        <div className="cats" role="radiogroup" aria-label="Category">
+          {CAT_ORDER.map(c => (
+            <button key={c} role="radio" aria-checked={cat === c} className={`cat ${cat === c ? 'on' : ''}`}
+              style={{ '--c': CATS[c].color, '--tint': CATS[c].tint, '--tint-on': CATS[c].on }}
+              onMouseDown={e => e.preventDefault()} onClick={() => setCatOverride(c)}>
+              <i style={c === 'life' ? { boxShadow: 'inset 0 0 0 1.5px rgba(201,111,79,.35)' } : undefined} />{CATS[c].name}
+            </button>
+          ))}
         </div>
         <p className="ctx">
           {time || repeat ? <>{time ? fmtTime(time) : ''}{time && repeat ? ' · ' : ''}{repeat ? `Repeats ${repeatLabel(repeat).toLowerCase()}` : ''}</>
@@ -1370,8 +1442,9 @@ function Toast({ t, onClose }) {
 function App() {
   const [today, setToday] = useState(keyOf());
   const [data, setData] = useState(() => loadData() || seedData(keyOf()));
-  const [selected, setSelected] = useState(today);
-  const [dir, setDir] = useState('none');
+  const [view, setView] = useState({ key: today, prev: null, dir: 'none' });
+  const selected = view.key, dir = view.dir;
+  const [freshId, setFreshId] = useState(null);
   const [now, setNow] = useState(Date.now());
   const [bursts, setBursts] = useState([]);
   const [banners, setBanners] = useState([]);
@@ -1404,7 +1477,7 @@ function App() {
   // midnight roll-over
   useEffect(() => {
     const k = keyOf(new Date(now));
-    if (k !== today) { setSelected(s => (s === today ? k : s)); setToday(k); }
+    if (k !== today) { setView(v => (v.key === today ? { ...v, key: k } : v)); setToday(k); }
   }, [now]);
 
   // habits appear on matching days (only the days the user looks at, plus today)
@@ -1424,10 +1497,10 @@ function App() {
     return { ...d.learned, [k]: { label: text.trim(), cat, count: (prev ? prev.count : 0) + 1, last: Date.now() } };
   };
   const act = {
-    add: ({ text, cat, time, repeat }) => setData(d => {
+    add: ({ text, cat, time, repeat }) => { const id = uid(); setFreshId(id); setTimeout(() => setFreshId(f => (f === id ? null : f)), 1200); setData(d => {
       const k = selected;
       const learned = learn(d, text, cat);
-      const task = { id: uid(), text, cat, time: time || null, done: false, createdAt: Date.now() };
+      const task = { id, text, cat, time: time || null, done: false, createdAt: Date.now() };
       let habits = d.habits;
       if (repeat) {
         const h = { id: uid(), text, cat, time: time || null, repeat, start: k, skip: [] };
@@ -1436,7 +1509,7 @@ function App() {
         task.habitId = h.id;
       }
       return { ...d, learned, habits, days: { ...d.days, [k]: [...(d.days[k] || []), task] } };
-    }),
+    }); },
     toggle: (k, id) => {
       const t = (dataRef.current.days[k] || []).find(x => x.id === id);
       if (!t) return;
@@ -1486,8 +1559,10 @@ function App() {
   };
 
   const goTo = useCallback(k => {
-    setSelected(cur => { if (k === cur) return cur; setDir(k > cur ? 'next' : 'prev'); return k; });
+    setView(v => (k === v.key ? v : { key: k, prev: v.key, dir: k > v.key ? 'next' : 'prev' }));
   }, []);
+  // drop the exiting copy of the previous day once its slide-out finishes
+  useEffect(() => { if (!view.prev) return; const t = setTimeout(() => setView(v => ({ ...v, prev: null })), 300); return () => clearTimeout(t); }, [view.key]);
 
   // ← / → keyboard switching (when not typing)
   useEffect(() => {
@@ -1496,8 +1571,8 @@ function App() {
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
       if (logsOpen || settingsOpen) { if (e.key === 'Escape') { setLogsOpen(false); setSettingsOpen(false); } return; }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); setSelected(s => { setDir('prev'); return addDays(s, -1); }); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); setSelected(s => { setDir('next'); return addDays(s, 1); }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setView(v => ({ key: addDays(v.key, -1), prev: v.key, dir: 'prev' })); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setView(v => ({ key: addDays(v.key, 1), prev: v.key, dir: 'next' })); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -1551,6 +1626,7 @@ function App() {
 
   return (
     <div className="app">
+      <div className="blobs" aria-hidden="true"><i /><i /><i /></div>
       <header className="top">
         <div className="brand">
           <div className="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFDFB" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
@@ -1569,8 +1645,15 @@ function App() {
       <DaySwitcher today={today} selected={selected} onSelect={goTo} />
 
       <div className="viewport">
-        <DayPanel key={selected} dayKey={selected} today={today} tasks={tasks} habits={data.habits} data={data} now={now} dir={dir}
-          act={act} burst={burst} onSwipe={n => goTo(addDays(selected, n))} />
+        {/* one keyed array so the outgoing day keeps its instance (no re-entrance) while it slides out */}
+        {[
+          view.prev && view.prev !== selected ? (
+            <DayPanel key={view.prev} exiting dayKey={view.prev} today={today} tasks={data.days[view.prev] || []} habits={data.habits} data={data} now={now} dir={dir}
+              act={act} burst={burst} onSwipe={() => {}} />
+          ) : null,
+          <DayPanel key={selected} dayKey={selected} today={today} tasks={tasks} habits={data.habits} data={data} now={now} dir={dir} freshId={freshId}
+            act={act} burst={burst} onSwipe={n => goTo(addDays(selected, n))} />,
+        ].filter(Boolean)}
       </div>
 
       <Composer dayKey={selected} today={today} learned={data.learned} onAdd={act.add} />
